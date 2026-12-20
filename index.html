@@ -195,7 +195,8 @@
     #pauseMenu .box,#end .box{max-height:94dvh;overflow:auto}
   }
   .versionStamp{display:inline-block;margin-top:8px;padding:3px 12px;border:1px solid #2a3c7d;border-radius:999px;color:#9fefff;font-weight:800;font-size:13px;letter-spacing:1px;background:#0d1430}
-  #connStatus{border-radius:14px;padding:12px 14px;border:2px solid #8a6d1f;background:#2a1e02;color:#ffe9b0}
+  #connStatus{border-radius:14px;padding:12px 14px;border:2px solid #8a6d1f;background:#2a1e02;color:#ffe9b0;white-space:pre-line;word-break:break-word}
+  #hostAddrLine{text-align:center;font-weight:700;font-size:12.5px;line-height:1.45;color:#8fa8c9;margin:-8px 0 14px;padding:0 8px;overflow-wrap:anywhere;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace}
   #connStatus.ok{border-color:#25d366;background:#0e2a1a;color:#d8ffe6}
   #hostStatusLine{text-align:center;font-weight:800;font-size:16px;color:#cfe6ff;margin:-6px 0 14px}
   #btnRotate{position:absolute;left:74px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:44px;padding:0 14px;border-radius:999px;background:#050a1ed9;color:#9fefff;border:1.5px solid #00e5ff88;font-weight:800;font-size:14px;z-index:6}
@@ -238,7 +239,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-2</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-3</span></p>
   </div>
 
   <div class="card">
@@ -247,7 +248,7 @@
     <label for="roomName" style="margin-top:14px">Nome da sua sala fixa (opcional)</label>
     <input type="text" id="roomName" maxlength="24" placeholder="Ex.: Sala do Brian" autocomplete="off" style="text-transform:none">
     <button class="btn btn-cyan mt" id="btnCreate">CRIAR / ABRIR MINHA SALA</button>
-    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código e o link nunca mudam</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. Ela só fica <b>online enquanto você estiver com o jogo aberto</b> aqui. Até <b>12 jogadores</b>.</p>
+    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código nunca muda</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. O <b>link do convite ganha um endereço novo e confirmado</b> a cada abertura: espera o <b>✅</b> no lobby e manda o <b>convite novo</b> (convite antigo pode apontar pra um endereço que já fechou). Ela só fica <b>online enquanto você estiver com o jogo aberto</b> aqui. Até <b>12 jogadores</b>.</p>
     <button class="btn btn-ghost mt" id="btnDeleteRoomHome" style="display:none">EXCLUIR SALA FIXA (GERA CÓDIGO NOVO)</button>
   </div>
 
@@ -275,14 +276,14 @@
   <details class="card">
     <summary>Como jogar</summary>
     <ol class="steps">
-      <li>Um cria a sala, espera aparecer <b>✅ Sala online</b> e manda o <b>link</b> (botão WhatsApp) para os amigos. Deixa o jogo aberto no lobby enquanto eles entram.</li>
+      <li>Um cria a sala, espera aparecer <b>✅ Sala online</b> (só aparece quando o servidor confirma o endereço do dono) e manda o <b>link do convite</b> (botão WhatsApp) para os amigos — o link já leva o endereço exato do dono. Deixa o jogo aberto no lobby enquanto eles entram. Fechou e reabriu? Manda o convite novo.</li>
       <li>Cada um abre o link no próprio celular, põe o nome e entra.</li>
       <li>No lobby, toque no <b>mapinha</b> para marcar onde você está na casa (ou use o GPS).</li>
       <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: quando a mira ficar rosa, você está apontando para um adversário.</li>
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
       <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b>: gira o celular que o jogo gira junto (precisa da <b>rotação automática ligada</b> no celular). Se a tela não girar, toca no botão <b>⟳ DEITADO</b> na partida que o jogo gira na marra. Quando o adversário de treino morre, ele <b>renasce em outro lugar</b> (frente, lado ou atrás) e o jogo <b>avisa onde</b>. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
       <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
-      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente e todo mundo continua jogando no mesmo código/link.</li>
+      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente, todo mundo que já está dentro reconecta nele e a partida continua no mesmo código (pra quem chegar depois, o novo dono manda o convite novo, com o endereço dele).</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — só posição aproximada, direção da mira, vida e pontos passam entre os celulares.</p>
     <button class="btn btn-ghost mt" id="btnDiag">TESTAR CONEXÃO (2 JOGADORES SIMULADOS)</button>
@@ -292,7 +293,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-2</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-3</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -306,7 +307,8 @@
   </div>
   <div id="connStatus" role="status"></div>
   <p id="hostStatusLine" role="status"></p>
-  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam ao atualizar a página. Ela só fica online enquanto você estiver com o jogo aberto neste aparelho.</p>
+  <p id="hostAddrLine" role="status"></p>
+  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: o código não muda ao atualizar a página. O link leva o endereço confirmado desta abertura — se fechar e reabrir, manda o convite novo. Ela só fica online enquanto você estiver com o jogo aberto neste aparelho.</p>
 
   <div class="card">
     <label>Jogadores (<span id="pcount">1</span>/12)</label>
@@ -475,7 +477,7 @@
     <button class="btn btn-ghost mt" id="btnRotatePause">⟳ JOGAR DEITADO (GIRAR A TELA)</button>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-2</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-3</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
@@ -494,6 +496,11 @@ var phase="home";         // home | lobby | game | end
 var peer=null, conns={}, hostConn=null, botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
 var headingSource="arrastar a tela";
 var roomName="",hostId=null,checkingIncumbent=false,migrating=false;
+/* Endereço EXATO do dono no servidor principal (PeerJS): gerado a cada
+   abertura, só vale depois que o broker confirma o registro (OPEN).
+   O convite carrega esse endereço (?sala=CODIGO&dono=PEERID) e o
+   convidado chama direto nele — nada de adivinhar pelo código. */
+var confirmedHostPeerId="",guestTargetHostPeerId="",pendingInviteHostPeerId="",pendingInviteCode="",preferredHostPeerId="";
 /* Sala fixa salva NESTE aparelho (pedido do Brian): código/link nunca
    mudam ao atualizar ou sair; ao reabrir volta como dono da mesma sala.
    A sala só fica online com o dono com o jogo aberto (P2P, sem servidor). */
@@ -529,20 +536,32 @@ function normDeg(d){d=d%360;return d<0?d+360:d}
 function angDiff(a,b){var d=Math.abs(normDeg(a)-normDeg(b));return d>180?360-d:d}
 function angleTo(from,to){return normDeg(Math.atan2(to.x-from.x,-(to.y-from.y))*180/Math.PI)}
 function genCode(){var c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
-function inviteLink(){return location.href.split("#")[0].split("?")[0]+"?sala="+me.code}
+function validPeerId(v){return typeof v==="string"&&/^[A-Za-z0-9_-]{8,80}$/.test(v)}
+function inviteHostAddress(){return me.isHost?confirmedHostPeerId:guestTargetHostPeerId}
+function inviteLink(){
+  var base=location.href.split("#")[0].split("?")[0]+"?sala="+me.code;
+  var addr=inviteHostAddress();
+  return validPeerId(addr)?base+"&dono="+encodeURIComponent(addr):base;
+}
 function beep(f,d,type){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.15));o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.15))}catch(e){}}
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-2</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-3</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
+  if(me.isHost&&!validPeerId(confirmedHostPeerId)){
+    $("inviteLink").textContent="⏳ Gerando o endereço confirmado do dono… espera o ✅ pra mandar o convite.";
+    $("btnWhats").href="#";
+    return;
+  }
   $("inviteLink").textContent=link;
   var txt="Vem jogar Pulso Neon comigo! Laser tag com a câmera do celular. Entra na minha sala pelo link: "+link+" (código "+me.code+")";
   $("btnWhats").href="https://wa.me/?text="+encodeURIComponent(txt);
 }
 function copyLink(){
+  if(me.isHost&&!validPeerId(confirmedHostPeerId)){toast("Espera o ✅: o endereço do dono ainda não foi confirmado pelo servidor.");return}
   var link=inviteLink();
   function done(){toast("Link copiado! Cola no WhatsApp e manda pros amigos.")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -557,6 +576,7 @@ function copyLink(){
 }
 $("btnCopy").addEventListener("click",copyLink);
 $("btnShare").addEventListener("click",function(){
+  if(me.isHost&&!validPeerId(confirmedHostPeerId)){toast("Espera o ✅: o endereço do dono ainda não foi confirmado pelo servidor.");return}
   var link=inviteLink();
   var data={title:"Pulso Neon Online",text:"Vem jogar Pulso Neon comigo! Entra na sala "+me.code+":",url:link};
   if(navigator.share){navigator.share(data).catch(function(){})}
@@ -597,7 +617,7 @@ function broadcast(msg){
   Object.keys(conns).forEach(function(id){try{conns[id].send(msg)}catch(e){}});
 }
 function hostBroadcastState(){
-  var msg={t:"state",phase:phase,players:snapshot(),hostId:hostId,roomName:roomName};
+  var msg={t:"state",phase:phase,players:snapshot(),hostId:hostId,roomName:roomName,hostPeerId:confirmedHostPeerId};
   broadcast(msg);applySnapshot(msg.players);
 }
 function sendToHost(msg){
@@ -906,6 +926,8 @@ function renderDiag(){
   el.textContent=
     "Transporte: PeerJS principal (WSS 443) + MQTT reserva, em paralelo + WebRTC direto\n"+
     "Papel: "+diag.role+" | Sala: "+(me.code||"-")+" | Etapa: "+diag.stage+"\n"+
+    "Endereço registrado do dono (confirmado pelo servidor): "+(confirmedHostPeerId||"(ainda NÃO confirmado)")+"\n"+
+    "Endereço alvo do convite (dono=): "+(guestTargetHostPeerId||pendingInviteHostPeerId||"(nenhum)")+"\n"+
     "Online: "+(navigator.onLine?"sim":"não")+" | Navegador: "+String(navigator.userAgent||"").slice(0,90)+"\n"+
     diag.log.join("\n");
 }
@@ -997,10 +1019,18 @@ function wrapChannel(peerId,channel){
    da sala; o convidado, ID aleatório. MQTT continua como reserva, e os
    DOIS lados tentam os dois transportes em paralelo — vale o primeiro
    que conectar, sem desencontro. */
-function hostPeerId(code){return "pulso-neon-host-"+String(code).toLowerCase()}
+function hostPeerId(code){return "pulso-neon-host-"+String(code).toLowerCase()} /* legado: só p/ código digitado sem convite */
+function newHostPeerId(code){
+  var suf="";for(var i=0;i<12;i++)suf+="abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random()*36)];
+  return "pulso-neon-host-"+String(code).toLowerCase()+"-"+suf;
+}
+function successorPeerId(code,playerId){
+  return "pulso-neon-host-"+String(code).toLowerCase()+"-suc-"+String(playerId||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24);
+}
 function peerjsClient(id,onMsg,onOpen,onFail){
   var ws=null,opened=false,closed=false,failed=false,hb=null;
   var client={
+    id:id,
     open:false,
     send:function(obj){if(ws&&ws.readyState===1)ws.send(JSON.stringify(obj))},
     close:function(){closed=true;if(hb)clearInterval(hb);try{if(ws)ws.close()}catch(e){}}
@@ -1040,9 +1070,12 @@ function updateConnStatus(){
   if(me.isHost){
     if(checkingIncumbent){el.textContent="⏳ VOCÊ É O DONO — verificando se sua sala já está aberta com outro dono… aguarda.";return}
     var n=sigConnectedCount();
-    if(peerOpen){el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE — pode mandar o convite agora.";el.classList.add("ok")}
-    else if(n>0){el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE ("+n+" de 3 servidores reserva) — pode mandar o convite.";el.classList.add("ok")}
-    else el.textContent="⏳ VOCÊ É O DONO — conectando a sala aos servidores… NÃO manda o convite ainda, espera o ✅.";
+    if(peerOpen&&validPeerId(confirmedHostPeerId)){
+      el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE — pode mandar o convite agora.\nEndereço registrado: "+confirmedHostPeerId;
+      el.classList.add("ok");
+    }
+    else if(n>0)el.textContent="⏳ VOCÊ É O DONO — servidor reserva conectado ("+n+"/3), mas o endereço principal ainda NÃO foi confirmado. NÃO manda o convite ainda, espera o ✅.";
+    else el.textContent="⏳ VOCÊ É O DONO — registrando seu endereço no servidor… NÃO manda o convite ainda, espera o ✅.";
   }else if(guestJoined){
     var host=players[hostId];
     el.textContent="✅ Você entrou! Dono da sala: "+(host?host.name:"—")+". Aguarda ele iniciar a partida.";
@@ -1057,6 +1090,12 @@ function renderHostLine(){
     var host=players[hostId];
     el.textContent=host?("👑 Dono da sala: "+host.name+" — aguarda ele iniciar."):"👑 Aguardando o dono da sala…";
   }
+  var addr=$("hostAddrLine");if(!addr)return;
+  if(me.isHost)addr.textContent=validPeerId(confirmedHostPeerId)
+    ?"📍 Endereço registrado no servidor: "+confirmedHostPeerId+" (é esse endereço que vai no convite)"
+    :"📍 Endereço do dono: aguardando confirmação do servidor…";
+  else addr.textContent=validPeerId(guestTargetHostPeerId)
+    ?"📍 Endereço do dono (do convite): "+guestTargetHostPeerId:"";
 }
 function connectSigBroker(url,onMsg,onReady){
   var entry={url:url,client:null,ready:false},gen=transportGen;
@@ -1096,7 +1135,7 @@ function cleanupAll(){
   if(guestPc){try{guestPc.close()}catch(e){}guestPc=null}
   if(guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
   if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null}
-  peerOpen=false;
+  peerOpen=false;confirmedHostPeerId="";
   sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
   guestJoined=false;guestRemoteSet=false;guestIceQueue=[];
   guestPeerRemoteSet=false;guestPeerIceQueue=[];joinSent=false;activeTransport="";
@@ -1146,17 +1185,25 @@ function createRoom(){
 function hostPeerListen(){
   if(!sigActive||!me.isHost)return;
   var gen=transportGen;
-  sigPeer=peerjsClient(hostPeerId(me.code),hostPeerMsg,
+  var myId=preferredHostPeerId||newHostPeerId(me.code);
+  preferredHostPeerId="";
+  confirmedHostPeerId="";peerOpen=false;refreshShare();updateConnStatus();
+  dlog(diag.stage,"Registrando endereço do dono no servidor principal: "+myId+" …");
+  sigPeer=peerjsClient(myId,hostPeerMsg,
     function(){
-      peerOpen=true;
-      dlog(diag.stage,"Servidor principal conectado (PeerJS, porta 443). Sala "+me.code+" online.");
-      updateConnStatus();
+      if(gen!==transportGen)return;
+      /* OPEN do broker = registro CONFIRMADO desse endereço exato.
+         Só agora o ✅ pode aparecer e o convite pode sair. */
+      peerOpen=true;confirmedHostPeerId=myId;guestTargetHostPeerId=myId;
+      dlog(diag.stage,"✅ Endereço do dono CONFIRMADO pelo servidor: "+myId+". Convite pronto: "+inviteLink());
+      refreshShare();updateConnStatus();publishPresence();
     },
     function(why){
-      peerOpen=false;updateConnStatus();
+      if(confirmedHostPeerId===myId)confirmedHostPeerId="";
+      peerOpen=false;refreshShare();updateConnStatus();
       if(!sigActive||!me.isHost||gen!==transportGen)return;
-      dlog(diag.stage,"Servidor principal: "+why+". Tentando de novo em 4s (reserva MQTT continua).");
-      setTimeout(hostPeerListen,4000);
+      dlog(diag.stage,"Servidor principal: "+why+" (endereço "+myId+"). Gerando endereço novo em 3s — sem ✅ até confirmar.");
+      setTimeout(hostPeerListen,3000);
     });
 }
 function hostPeerMsg(m){
@@ -1207,7 +1254,8 @@ function hostPeerMsg(m){
 }
 function publishPresence(){
   if(!me.isHost||!sigActive)return;
-  sigPublish("host",JSON.stringify({kind:"presence",from:me.id,phase:phase,players:playerList().length,roomName:roomName}));
+  if(checkingIncumbent)return; /* ainda verificando: não anuncio endereço nenhum */
+  sigPublish("host",JSON.stringify({kind:"presence",from:me.id,phase:phase,players:playerList().length,roomName:roomName,peerId:confirmedHostPeerId}));
 }
 function hostSigMsg(entry,t,payload){
   var m;try{m=JSON.parse(payload)}catch(e){return}
@@ -1216,6 +1264,7 @@ function hostSigMsg(entry,t,payload){
     if(checkingIncumbent&&me.isHost){
       /* sala fixa já está aberta com o dono migrado: entro como jogador */
       checkingIncumbent=false;
+      if(validPeerId(m.peerId)){pendingInviteHostPeerId=m.peerId;pendingInviteCode=me.code}
       saveFixedRoom(true);
       var nm=me.name,cd=me.code;
       cleanupAll();
@@ -1282,14 +1331,14 @@ function hostOnConnection(conn){
       conn.playerId=pid;
       if(players[pid]){
         if(!conns[pid]||!conns[pid].open)conns[pid]=conn;
-        conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId});
+        conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId,hostPeerId:confirmedHostPeerId});
         return;
       }
       if(playerList().length>=MAXP){conn.send({t:"full"});return}
       var idx=playerList().length,sp=spawnPos(idx);
       players[pid]={id:pid,name:String(msg.name||"Jogador").slice(0,16),x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:false,color:COLORS[idx%COLORS.length]};
       conns[pid]=conn;
-      conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId});
+      conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId,hostPeerId:confirmedHostPeerId});
       hostBroadcastState();
       toast(players[pid].name+" entrou na sala!");
       beep(740,.12);
@@ -1333,7 +1382,8 @@ function becomeHost(oldHostId){
   if(guestPc){try{guestPc.close()}catch(e){}guestPc=null}
   if(guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
   if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null}
-  peerOpen=false;
+  peerOpen=false;confirmedHostPeerId="";
+  preferredHostPeerId=successorPeerId(me.code,me.id);
   sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
   stopJoinTimers();
   sigActive=true;
@@ -1350,7 +1400,7 @@ function becomeHost(oldHostId){
   $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
   $("btnEndGame").style.display="block";
   refreshShare();refreshDeleteButtons();updateConnStatus();
-  toast("👑 Você é o novo dono da sala! A partida continua.");
+  toast("👑 Você é o novo dono! Espera o ✅ e manda o convite novo pra quem chegar depois.");
   bigMsg("VOCÊ É O NOVO DONO DA SALA 👑",2600);
   dlog("novo dono","Você assumiu como dono da sala "+me.code+".");
   if(phase==="game")startBots();
@@ -1363,7 +1413,7 @@ function reconnectToNewHost(){
   toast("Novo dono assumindo a sala — reconectando…");
   setTimeout(function(){joinRoom(true)},1200);
 }
-function hostGone(oldHostId,announcedSuccessor){
+function hostGone(oldHostId,announcedSuccessor,announcedSuccessorPeerId){
   if(migrating||me.isHost||phase==="home")return;
   migrating=true;
   var succ=announcedSuccessor||successorId();
@@ -1371,6 +1421,8 @@ function hostGone(oldHostId,announcedSuccessor){
     toast("O dono saiu. Você é o jogador mais antigo e assume a sala…");
     setTimeout(function(){becomeHost(oldHostId)},700);
   }else if(succ){
+    pendingInviteHostPeerId=validPeerId(announcedSuccessorPeerId)?announcedSuccessorPeerId:successorPeerId(me.code,succ);
+    pendingInviteCode=me.code;
     reconnectToNewHost();
   }else{
     migrating=false;
@@ -1381,7 +1433,7 @@ function leaveAsHostThen(done){
   /* avisa os convidados quem assume, espera a mensagem sair e sai */
   var succ=successorId();
   if(succ&&playerList().filter(function(p){return !p.bot}).length>1){
-    broadcast({t:"hostleaving",successorId:succ,oldHostId:me.id,players:snapshot(),phase:phase,roomName:roomName});
+    broadcast({t:"hostleaving",successorId:succ,successorPeerId:successorPeerId(me.code,succ),oldHostId:me.id,players:snapshot(),phase:phase,roomName:roomName});
     setTimeout(done,600);
   }else done();
 }
@@ -1401,11 +1453,16 @@ function joinRoom(keepId){
   if(code.length!==6){$("statusHome").textContent="O código tem 6 caracteres. Confere aí.";return}
   cleanupAll();
   me.name=name;me.isHost=false;me.code=code;
-  storeSet("pulsoGuestRoom",{code:code,name:name});
+  if(pendingInviteCode===code&&validPeerId(pendingInviteHostPeerId))guestTargetHostPeerId=pendingInviteHostPeerId;
+  else if(!(keepId&&validPeerId(guestTargetHostPeerId)))guestTargetHostPeerId=hostPeerId(code);
+  storeSet("pulsoGuestRoom",{code:code,name:name,dono:guestTargetHostPeerId});
   if(!(keepId&&me.id))me.id="g"+Math.random().toString(36).slice(2,10);
   migrating=false;
   diag={stage:"conectando ao servidor",log:[],t0:Date.now(),role:"convidado"};
   showDiag(true);
+  dlog("conectando ao servidor",guestTargetHostPeerId===hostPeerId(code)
+    ?"Convite sem endereço do dono (código digitado): chamando pelo endereço antigo derivado do código: "+guestTargetHostPeerId+". Se não entrar, pede o link novo do convite."
+    :"Endereço exato do dono (dono= do convite): "+guestTargetHostPeerId+" — chamando direto nesse endereço.");
   setBusy(true);
   guestJoined=false;joinSent=false;activeTransport="";
   var st={found:false,answered:false,expire:false,attempts:0};
@@ -1460,7 +1517,7 @@ function joinRoom(keepId){
     var conn=wrapChannel("principal",pc.createDataChannel("pulso"));
     wireConn(conn,"principal");
     pc.onicecandidate=function(e){
-      if(e.candidate&&sigPeer&&sigPeer.open)sigPeer.send({type:"CANDIDATE",dst:hostPeerId(me.code),payload:{candidate:e.candidate,connectionId:peerConnId}});
+      if(e.candidate&&sigPeer&&sigPeer.open)sigPeer.send({type:"CANDIDATE",dst:guestTargetHostPeerId,payload:{candidate:e.candidate,connectionId:peerConnId}});
     };
     pc.onconnectionstatechange=function(){
       dlog(st.answered?"abrindo canal direto":"chamando o dono","Canal direto (principal): "+pc.connectionState);
@@ -1482,7 +1539,7 @@ function joinRoom(keepId){
           if(guestPeerRemoteSet)pc.addIceCandidate(m.payload.candidate).catch(function(){});
           else guestPeerIceQueue.push(m.payload.candidate);
         }else if(m.type==="EXPIRE"){
-          if(!st.expire){st.expire=true;dlog("procurando o dono","Servidor principal: dono ainda não apareceu (sala "+me.code+"). Continuando a chamar…")}
+          if(!st.expire){st.expire=true;dlog("procurando o dono","Servidor principal: endereço "+guestTargetHostPeerId+" ainda não apareceu (sala "+me.code+"). Continuando a chamar…")}
         }
       },
       function(){
@@ -1499,7 +1556,7 @@ function joinRoom(keepId){
     function sendPeerOffer(){
       if(guestJoined||joinSent||!peerOffer||!sigPeer||!sigPeer.open)return;
       st.attempts++;
-      sigPeer.send({type:"OFFER",dst:hostPeerId(me.code),payload:{sdp:{type:"offer",sdp:peerOffer},type:"data",connectionId:peerConnId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
+      sigPeer.send({type:"OFFER",dst:guestTargetHostPeerId,payload:{sdp:{type:"offer",sdp:peerOffer},type:"data",connectionId:peerConnId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
       dlog(st.answered?"abrindo canal direto":"chamando o dono","Chamando o dono pelo servidor principal (tentativa "+st.attempts+")…");
     }
     var t=setInterval(sendPeerOffer,5000);joinTimers.push(t);
@@ -1533,9 +1590,15 @@ function joinRoom(keepId){
     connectSigBroker(url,function(entry,t,payload){
       var m;try{m=JSON.parse(payload)}catch(e){return}
       if(!m)return;
-      if(m.kind==="presence"&&!st.found&&!guestJoined){
-        st.found=true;
-        dlog("dono encontrado","Dono da sala encontrado online no reserva ("+m.players+" jogador(es)). Chamando…");
+      if(m.kind==="presence"&&!guestJoined){
+        if(validPeerId(m.peerId)&&m.peerId!==guestTargetHostPeerId){
+          guestTargetHostPeerId=m.peerId;
+          dlog("dono encontrado","Endereço atual do dono recebido: "+m.peerId+" — chamando direto nele.");
+        }
+        if(!st.found){
+          st.found=true;
+          dlog("dono encontrado","Dono da sala encontrado online no reserva ("+m.players+" jogador(es)). Chamando…");
+        }
         sendOffer();
       }else if(m.kind==="answer"&&!guestRemoteSet){
         st.answered=true;st.found=true;
@@ -1571,7 +1634,7 @@ function joinRoom(keepId){
     if(!peerOpen&&sigConnectedCount()===0)return navigator.onLine
       ? "Não consegui falar com nenhum servidor de salas (nem o principal, porta 443). Sua rede pode estar bloqueando — tenta nos dados móveis ou em outro Wi-Fi."
       : "Você está sem internet. Liga o Wi-Fi ou os dados móveis e tenta de novo.";
-    if(!st.found&&!st.answered)return "Não achei o dono da sala "+me.code+". Ele precisa estar com o jogo aberto na tela do lobby, com a sala online ✅, na versão nova do jogo. Confere o código e tenta de novo.";
+    if(!st.found&&!st.answered)return "Não achei o dono da sala "+me.code+" no endereço do convite ("+guestTargetHostPeerId+"). Ele precisa estar com o jogo aberto no lobby, com ✅, na versão v20dez-3 — e se ele fechou e reabriu o jogo, o endereço mudou: pede o convite NOVO e abre pelo link novo.";
     return "Achei o dono da sala, mas o canal direto entre os celulares não abriu. Tentem os dois no mesmo Wi-Fi (ou um deles nos dados móveis) e tenta de novo.";
   }
   function joinFail(msg){
@@ -1588,6 +1651,7 @@ function guestHandleMsg(msg,hooks){
     hooks.welcome();
     roomName=String(msg.roomName||"").slice(0,24);
     if(msg.hostId)hostId=String(msg.hostId).slice(0,80);
+    if(validPeerId(msg.hostPeerId))guestTargetHostPeerId=msg.hostPeerId;
     phase=msg.phase==="game"?"game":"lobby";
     refreshShare();show(phase==="game"?"game":"lobby");
     $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
@@ -1599,7 +1663,7 @@ function guestHandleMsg(msg,hooks){
     toast("Você entrou na sala "+me.code+"!");
   }
   else if(msg.t==="full"){hooks.full();$("statusHome").textContent="Sala cheia (12 jogadores).";show("home")}
-  else if(msg.t==="state"){if(msg.hostId)hostId=String(msg.hostId).slice(0,80);applySnapshot(msg.players);if(msg.phase==="game"&&phase!=="game"){phase="game";enterGame(true)}}
+  else if(msg.t==="state"){if(msg.hostId)hostId=String(msg.hostId).slice(0,80);if(validPeerId(msg.hostPeerId)&&msg.hostPeerId!==guestTargetHostPeerId){guestTargetHostPeerId=msg.hostPeerId;refreshShare()}applySnapshot(msg.players);if(msg.phase==="game"&&phase!=="game"){phase="game";enterGame(true)}}
   else if(msg.t==="start"){phase="game";applySnapshot(msg.players);enterGame()}
   else if(msg.t==="shot"){onShotEvent(msg.shooter,msg.shooterName,msg.hit,msg.hitName,msg.eliminated)}
   else if(msg.t==="botaim"){botAimEvent(msg.botId,msg.botName,msg.targetId,msg.aimMs)}
@@ -1608,7 +1672,7 @@ function guestHandleMsg(msg,hooks){
   else if(msg.t==="end"){phase="end";applySnapshot(msg.players);showEnd()}
   else if(msg.t==="hostleaving"){
     if(msg.players)applySnapshot(msg.players);
-    hostGone(msg.oldHostId,msg.successorId);
+    hostGone(msg.oldHostId,msg.successorId,msg.successorPeerId);
   }
   else if(msg.t==="tolobby"){phase="lobby";$("end").classList.remove("on");show("lobby");applySnapshot(msg.players)}
 }
@@ -2131,13 +2195,15 @@ function showEnd(){
   beep(880,.25);buzz([80,50,80]);
 }
 
-/* ---------- diagnóstico: 2 jogadores simulados, mesmo caminho do jogo ----------
-   Dono e convidado simulados tentam PeerJS (principal, 443) e MQTT
-   (reserva) em paralelo, igual ao jogo de verdade. Vale o primeiro. */
+/* ---------- diagnóstico: 2 jogadores simulados, fluxo EXATO do convite ----------
+   1) dono gera endereço novo e registra no servidor principal;
+   2) só depois da confirmação (OPEN) monta o convite ?sala=CODIGO&dono=PEERID;
+   3) convidado lê o dono= do link e chama DIRETO nesse endereço.
+   É o mesmo caminho de um convidado de verdade na v20dez-3. */
 $("btnDiag").addEventListener("click",function(){
   var out=$("diagOut");
-  out.textContent="Testando: jogador 1 (dono) e jogador 2 (convidado) pelo mesmo caminho do jogo (servidor principal 443 + reserva, em paralelo)…";
-  var code=genCode(),t0=Date.now(),done=false,stage="conectando aos servidores",closers=[];
+  out.textContent="Testando o fluxo exato do convite: dono registra endereço novo, convite leva ?sala=&dono=endereço, convidado chama direto nesse endereço…";
+  var code=genCode(),t0=Date.now(),done=false,stage="registrando endereço do dono simulado",closers=[],simHostAddress="";
   function finish(ok,msg){
     if(done)return;done=true;
     out.textContent=(ok?"✅ ":"❌ ")+msg;
@@ -2164,7 +2230,7 @@ $("btnDiag").addEventListener("click",function(){
     ch.onopen=function(){stage="canal aberto ("+transport+"), entrando";ch.send(JSON.stringify({t:"join",name:"Simulado 2",guestId:"sim2"}))};
     ch.onmessage=function(ev){
       var m;try{m=JSON.parse(ev.data)}catch(err){return}
-      if(m.t==="welcome")finish(true,"Conexão OK pelo transporte "+transport+"! O jogador 2 entrou na sala "+code+" do jogador 1 em "+((Date.now()-t0)/1000).toFixed(1)+"s, pelo mesmo caminho que um convidado usa.");
+        if(m.t==="welcome")finish(true,"Fluxo do convite OK! Dono registrou o endereço "+simHostAddress+", o convite levou ?sala="+code+"&dono="+simHostAddress+", o convidado chamou direto nesse endereço e entrou em "+((Date.now()-t0)/1000).toFixed(1)+"s.");
     };
     bus.onHostMsg=function(m){
       if(m.kind==="offer"){
@@ -2206,74 +2272,61 @@ $("btnDiag").addEventListener("click",function(){
     return bus;
   }
 
-  /* principal: PeerJS */
+  /* principal: PeerJS, pelo link do convite */
   (function(){
-    var hostId=hostPeerId(code),guestId="pulso-neon-guest-sim"+Math.random().toString(36).slice(2,8);
+    var hostAddress=newHostPeerId(code);           /* endereço real, gerado agora */
+    var guestId="pulso-neon-guest-sim"+Math.random().toString(36).slice(2,8);
     var connId="dc_sim"+Math.random().toString(36).slice(2,8);
+    var targetId="",hostClient=null,guestClient=null;
     var bus={onHostMsg:null,onGuestMsg:null,sendOffer:null,
       hostSend:function(m){
-        if(!hostClient.open)return;
+        if(!hostClient||!hostClient.open)return;
         if(m.kind==="answer")hostClient.send({type:"ANSWER",dst:guestId,payload:{sdp:{type:"answer",sdp:m.sdp},connectionId:connId,browser:"pulso"}});
         else if(m.kind==="ice")hostClient.send({type:"CANDIDATE",dst:guestId,payload:{candidate:m.candidate,connectionId:connId}});
       },
       guestSend:function(m){
-        if(!guestClient.open)return;
-        if(m.kind==="offer")guestClient.send({type:"OFFER",dst:hostId,payload:{sdp:{type:"offer",sdp:m.sdp},type:"data",connectionId:connId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
-        else if(m.kind==="ice")guestClient.send({type:"CANDIDATE",dst:hostId,payload:{candidate:m.candidate,connectionId:connId}});
+        if(!guestClient||!guestClient.open||!targetId)return;
+        if(m.kind==="offer")guestClient.send({type:"OFFER",dst:targetId,payload:{sdp:{type:"offer",sdp:m.sdp},type:"data",connectionId:connId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
+        else if(m.kind==="ice")guestClient.send({type:"CANDIDATE",dst:targetId,payload:{candidate:m.candidate,connectionId:connId}});
       }};
     simPair("principal (PeerJS 443)",bus);
-    var hostClient=peerjsClient(hostId,function(m){
+    hostClient=peerjsClient(hostAddress,function(m){
       if(m.type==="OFFER"&&bus.onHostMsg)bus.onHostMsg({kind:"offer",sdp:m.payload.sdp.sdp||m.payload.sdp});
       else if(m.type==="CANDIDATE"&&bus.onHostMsg)bus.onHostMsg({kind:"ice",candidate:m.payload.candidate});
-    },function(){stage="dono simulado online no servidor principal";if(bus.sendOffer)bus.sendOffer()},function(){});
-    var guestClient=peerjsClient(guestId,function(m){
-      if(m.type==="ANSWER"&&bus.onGuestMsg)bus.onGuestMsg({kind:"answer",sdp:m.payload.sdp.sdp||m.payload.sdp});
-      else if(m.type==="CANDIDATE"&&bus.onGuestMsg)bus.onGuestMsg({kind:"ice",candidate:m.payload.candidate});
-    },function(){if(bus.sendOffer)bus.sendOffer()},function(){});
-    closers.push(function(){hostClient.close();guestClient.close()});
-  })();
-
-  /* reserva: MQTT */
-  (function(){
-    var base="pulso-neon/v2/"+code.toLowerCase(),clients=[];
-    function pub(suffix,payload){clients.forEach(function(c){if(c.ready)c.client.publish(base+"/"+suffix,payload)})}
-    var bus={onHostMsg:null,onGuestMsg:null,sendOffer:null,
-      hostSend:function(m){pub("to-guest/sim2",JSON.stringify(m))},
-      guestSend:function(m){pub("to-host",JSON.stringify(m))}};
-    simPair("reserva (MQTT)",bus);
-    BROKERS.forEach(function(url){
-      var entry={client:null,ready:false};clients.push(entry);
-      (function connectDiag(){
-        if(done)return;
-        entry.client=mqttClient(url,function(t,payload){
-          var m;try{m=JSON.parse(payload)}catch(e){return}
-          if(t===base+"/to-host"&&bus.onHostMsg)bus.onHostMsg(m);
-          else if(t===base+"/to-guest/sim2"&&bus.onGuestMsg)bus.onGuestMsg(m);
-        },function(){
-          entry.ready=true;
-          entry.client.subscribe(base+"/to-host");
-          entry.client.subscribe(base+"/to-guest/sim2");
-          if(bus.sendOffer)bus.sendOffer();
-        },function(){entry.ready=false;if(!done)setTimeout(connectDiag,3000)});
-      })();
-    });
-    closers.push(function(){clients.forEach(function(c){c.client.close()})});
+    },function(){
+      /* registro CONFIRMADO: só agora o convite nasce, com o endereço dentro */
+      simHostAddress=hostAddress;
+      var invite=location.href.split("#")[0].split("?")[0]+"?sala="+code+"&dono="+encodeURIComponent(hostAddress);
+      var parsed=invite.match(/[?&]dono=([A-Za-z0-9_-]{8,80})/);
+      targetId=parsed?decodeURIComponent(parsed[1]):"";
+      stage="endereço confirmado ("+hostAddress+"), convidado chamando pelo dono= do link";
+      guestClient=peerjsClient(guestId,function(m){
+        if(m.type==="ANSWER"&&bus.onGuestMsg)bus.onGuestMsg({kind:"answer",sdp:m.payload.sdp.sdp||m.payload.sdp});
+        else if(m.type==="CANDIDATE"&&bus.onGuestMsg)bus.onGuestMsg({kind:"ice",candidate:m.payload.candidate});
+        else if(m.type==="EXPIRE")stage="servidor não achou o endereço "+targetId;
+      },function(){if(bus.sendOffer)bus.sendOffer()},function(why){stage="convidado simulado: "+why});
+      if(bus.sendOffer)bus.sendOffer();
+    },function(why){stage="dono simulado não registrou endereço: "+why});
+    closers.push(function(){if(hostClient)hostClient.close();if(guestClient)guestClient.close()});
   })();
 });
 /* ---------- convite pela URL / sala fixa / reentrada automática ---------- */
 (function(){
   refreshDeleteButtons();
   var m=location.search.match(/[?&]sala=([A-Za-z0-9]{6})/);
+  var dm=location.search.match(/[?&]dono=([A-Za-z0-9_-]{8,80})/);
   var fixed=fixedRoom();
   if(m&&(!fixed||m[1].toUpperCase()!==fixed.code)){
-    /* convite de outra sala tem prioridade sobre reabrir a minha */
+    /* convite de outra sala tem prioridade sobre reabrir a minha;
+       o dono= guarda o endereço exato pra chamar direto nele */
+    if(dm){pendingInviteHostPeerId=decodeURIComponent(dm[1]);pendingInviteCode=m[1].toUpperCase()}
     $("codeIn").value=m[1].toUpperCase();
     var g0=storeGet("pulsoGuestRoom");
     if(g0&&g0.code===m[1].toUpperCase()&&g0.name){
       $("nome").value=g0.name;
       $("statusHome").textContent="Convite para a sala "+g0.code+". Aperta ENTRAR pra entrar — ou CRIAR pra abrir a tua sala.";
     }else{
-      $("statusHome").textContent="Convite recebido para a sala "+m[1].toUpperCase()+"! Põe seu nome e aperta ENTRAR.";
+      $("statusHome").textContent="Convite recebido para a sala "+m[1].toUpperCase()+(dm?" (com o endereço do dono no link)":"")+"! Põe seu nome e aperta ENTRAR.";
       $("nome").focus();
     }
     return;
@@ -2290,6 +2343,7 @@ $("btnDiag").addEventListener("click",function(){
     /* NÃO busca sozinho (era isso que travava a tela inicial procurando
        dono de sala antiga): só deixa o código preenchido pra quem quiser */
     $("nome").value=g.name;$("codeIn").value=g.code;
+    if(validPeerId(g.dono)){pendingInviteHostPeerId=g.dono;pendingInviteCode=g.code}
     $("statusHome").textContent="Sala anterior: "+g.code+". Aperta ENTRAR pra voltar nela, ou CRIAR / ABRIR MINHA SALA pra abrir a tua.";
   }
 })();
