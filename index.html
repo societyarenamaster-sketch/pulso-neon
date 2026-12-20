@@ -639,7 +639,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v20dez-23</span>
+    <span class="versionStamp">VERSÃO v20dez-24</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -676,7 +676,7 @@
     <label for="roomName" style="margin-top:14px">Nome da sua sala fixa (opcional)</label>
     <input type="text" id="roomName" maxlength="24" placeholder="Ex.: Sala do Brian" autocomplete="off" style="text-transform:none">
     <button class="btn btn-cyan mt" id="btnCreate">CRIAR / ABRIR MINHA SALA</button>
-    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código e o link nunca mudam</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. Pode mandar o convite e sair pro WhatsApp: <b>quem abrir o link já entra no lobby</b>, mesmo se você estiver fora do jogo na hora, e <b>sincroniza sozinho quando você voltar</b>. Se você sair e outro assumir a sala, <b>ao voltar você reassume como dono automaticamente</b> — a sala é sua. Até <b>12 jogadores</b>.</p>
+    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código e o link nunca mudam</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. Pode mandar o convite e sair pro WhatsApp: <b>quem abrir o link já entra no lobby</b>, mesmo se você estiver fora do jogo na hora, e <b>sincroniza sozinho quando você voltar</b>. Se você sair e outro assumir a sala, <b>ao voltar você reassume como dono automaticamente</b> pra quem entrou pelo <b>link de convite atualizado</b> (manda o link novo pros amigos) — a sala é sua. Até <b>12 jogadores</b>.</p>
     <button class="btn btn-ghost mt" id="btnDeleteRoomHome" style="display:none">EXCLUIR SALA FIXA</button>
   </div>
 
@@ -708,14 +708,14 @@
       <li>Um cria a sala e manda o <b>link do convite</b> (botão WhatsApp) para os amigos. O link é <b>fixo</b>: pode sair pro WhatsApp pra mandar — quem abrir o link <b>entra no lobby na hora</b>, mesmo com o dono fora do jogo, e tudo <b>sincroniza quando o dono voltar</b> pro jogo.</li>
       <li>Cada um abre o link no próprio celular, põe o nome e entra.</li>
       <li>No lobby, o <b>GPS detecta sua posição sozinho</b> — não precisa marcar nada no mapa (se o celular pedir, libera a localização). Na partida, o <b>radarzinho</b> mostra <b>você no centro</b> (frente pra cima) e o <b>oponente na posição do GPS dele</b>, com a <b>distância em metros</b>, atualizando enquanto vocês andam. Dentro de casa o GPS tem erro — o radar mostra a precisão (± metros).</li>
-      <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Humano contra humano só acerta se a câmera detectar a pessoa</b> com a mira no corpo dela (caixa na tela, mira <b>rosa 🎯 ALVO</b> com a região): <b>atrás de parede não detecta e não acerta</b> — sem ver, sem acerto. <b>Dano por região, vida 100:</b> cabeça mata num tiro só (de raspão, dois), tronco aguenta 5 tiros, braço fere menos e <b>perna só fere e não mata</b> (tela vermelha forte).</li>
+      <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Humano contra humano só acerta se a câmera detectar a pessoa</b> com a mira no corpo dela (caixa na tela, mira <b>rosa 🎯 ALVO</b> com a região): <b>atrás de parede não detecta e não acerta</b> — sem ver, sem acerto. <b>Dano por região, vida 100:</b> cabeça mata num tiro só (de raspão, dois), tronco aguenta 5 tiros, braço fere menos e <b>perna só fere e não mata</b> (tela vermelha forte). <b>Dano por distância:</b> até <b>10 m</b> o dano é <b>cheio</b>; depois cai aos poucos (20 m ≈ ¾ do dano) até o <b>mínimo de metade</b> de 30 m em diante — longe, tronco precisa de mais tiros e cabeça de raspão não mata de primeira. A distância vem do <b>GPS</b> e do <b>tamanho da pessoa na câmera</b> (no treino, da distância do humanoide); dentro de casa é tudo perto, dano cheio.</li>
       <li><b>Jogando com outra pessoa de verdade?</b> Antes de atirar, fiquem <b>frente a frente</b>, apontem a mira pro <b>peito</b> do outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares (no lobby, no ícone 🎯 pequeno no canto da partida ou no menu de pausa ⏸). A calibração guarda a direção <b>e a altura do peito</b> como referência: levantar a mira vai pra cabeça, baixar vai pras pernas. Mudou de cômodo ou a mira ficou estranha? Calibra de novo, frente a frente.</li>
       <li>Aperte <b>ATIRAR</b> — sai <b>som de tiro de verdade</b>, e o tiro dos outros chega <b>abafado, de longe</b>. Quem é atingido vê o flash vermelho, o celular vibra e perde vida conforme a região atingida.</li>
       <li>Na tela inicial dá pra <b>instalar o jogo como aplicativo</b> (botão <b>📲 INSTALAR APP</b>) e criar teu <b>perfil</b> em <b>MEU PERFIL</b>: nome, avatar e cor ficam salvos no aparelho e aparecem no lobby pros outros.</li>
       <li>O <b>humanoide de treino</b> nasce <b>longe, em outro canto</b>, já com a <b>arma apontada pra você</b> — a casa tem espaço, ele não nasce pertinho. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. <b>Baixa a câmera</b> que ele sobe na tela e a mira <b>desce pelo corpo</b> dele (cabeça, tronco, pernas) — <b>acerta em qualquer parte</b>; levanta a câmera que ele desce. Sem sensor, <b>arrasta a tela pra cima/pra baixo</b> que faz o mesmo. O jogo já abre <b>deitado</b>: instalado como app, ele abre deitado sozinho; no navegador, no <b>primeiro toque num botão</b> ele entra em tela cheia deitado. Todas as telas cabem numa <b>tela só, sem rolar</b> — é só clicar. Também funciona em pé: gira o celular que o jogo gira junto (precisa da <b>rotação automática ligada</b> no celular). Se a tela não girar, toca no botão <b>⟳ DEITADO</b> na partida que o jogo gira na marra. Quando o adversário de treino morre, ele <b>renasce em outro lugar</b> (frente, lado ou atrás) e o jogo <b>avisa onde</b>. Ao iniciar tem <b>contagem de 5 segundos</b> esperando os oponentes entrarem. No lobby, <b>🗺 MAPEAR CÔMODOS</b> deixa você apontar a câmera pros cantos/cômodos e marcar <b>pontos de nascimento</b> salvos no aparelho — ele nasce e renasce nesses lugares. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
       <li>Botão <b>⏸</b> no canto abre a pausa (continuar, câmera, calibrar, encerrar, sair). O <b>botão voltar do celular</b> não fecha o jogo: na <b>partida</b> ele volta pro <b>lobby</b> (a partida continua pros outros e dá pra voltar pelo botão <b>VOLTAR PRA PARTIDA</b>); no <b>lobby</b>, ele volta pra <b>tela inicial</b> do jogo.</li>
       <li>Quem <b>sair do jogo</b> some da sala em <b>~20 segundos</b> (sem sinal = fora do lobby e do mapinha). O <b>dono da sala</b> pode apertar <b>REMOVER</b> do lado do nome — no <b>lobby</b> e, durante a partida, no <b>menu de pausa ⏸</b> — pra tirar um participante ou jogador fantasma na hora, com confirmação. Quem é removido sai da sala e <b>não reentra sozinho</b>. O <b>CALIBRAR</b> fica disponível pro <b>dono e pro participante</b> no lobby, no ícone 🎯 pequeno no canto da partida e no menu de pausa; se o adversário estiver sem sinal por instantes, dá pra calibrar em direção a ele mesmo assim.</li>
-      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira <b>dono temporário</b> e a partida continua no <b>mesmo código e mesmo link</b>. Quando o <b>criador da sala voltar</b> (pelo botão da sala fixa ou pelo próprio link, no aparelho onde ele criou), ele <b>reassume como dono automaticamente</b>, quem estava como dono temporário <b>volta a ser participante</b> e aparece um <b>aviso na tela</b> dos dois. A identidade do criador fica <b>salva no aparelho dele</b>.</li>
+      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira <b>dono temporário</b> e a partida continua no <b>mesmo código e mesmo link</b>. Quando o <b>criador da sala voltar</b> (pelo botão da sala fixa ou pelo próprio link, no aparelho onde ele criou), ele <b>reassume como dono automaticamente</b> nos aparelhos de quem entrou pelo <b>link de convite atualizado</b> (o link leva a verificação do dono; quem entrou só <b>digitando o código</b> pode precisar reabrir pelo link novo pra reassunção valer), quem estava como dono temporário <b>volta a ser participante</b> e aparece um <b>aviso na tela</b> dos dois. A identidade do criador fica <b>salva no aparelho dele</b>.</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — a detecção de pessoa roda <b>no próprio aparelho</b> e o vídeo não sai dele — só posição do GPS (relativa, pra sala), direção da mira, vida e pontos passam entre os celulares.</p>
     <button class="btn btn-ghost mt" id="btnDiag">TESTAR CONEXÃO (2 JOGADORES SIMULADOS)</button>
@@ -754,7 +754,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-23</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-24</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -768,7 +768,7 @@
   <div id="connStatus" role="status"></div>
   <p id="hostStatusLine" role="status"></p>
   <p id="hostAddrLine" role="status"></p>
-  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam. Pode sair pra mandar o convite no WhatsApp — quem abrir o link entra no lobby, e quando você voltar reassume como dono automaticamente.</p>
+  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam. Pode sair pra mandar o convite no WhatsApp — quem abrir o link entra no lobby, e quando você voltar reassume como dono automaticamente pra quem entrou pelo link atualizado.</p>
 
   <div class="card" id="playersCard">
     <label>Jogadores (<span id="pcount">1</span>/12)</label>
@@ -1051,7 +1051,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-23</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-24</span></p>
   </div>
 </div>
 
@@ -1117,13 +1117,36 @@ function amRoomCreator(){
 /* chaves do criador: privada só neste aparelho, pública é o verificador
    que os outros guardam pra conferir a assinatura da retomada */
 var creatorPrivKey=null,creatorPrivJwk=null,creatorPubJwk=null;
-var roomCreatorPub=null,roomCreatorPubHint=null;   /* verificador conhecido desta sala */
+var roomCreatorPub=null;   /* verificador fixado neste aparelho (nunca vindo do tráfego da sala) */
+var roomCreatorFp=null,creatorFpCache=null;   /* impressão da chave do criador, vinda do link de convite dele */
 function validPubJwk(j){return !!(j&&j.kty==="EC"&&j.crv==="P-256"&&typeof j.x==="string"&&typeof j.y==="string")}
 function samePub(a,b){return validPubJwk(a)&&validPubJwk(b)&&a.x===b.x&&a.y===b.y}
 function loadPinnedCreatorPub(code){
-  roomCreatorPub=null;roomCreatorPubHint=null;
+  roomCreatorPub=null;roomCreatorFp=null;
   var pinned=storeGet("pulsoCreatorPub:"+String(code||"").toUpperCase());
   if(validPubJwk(pinned))roomCreatorPub=pinned;
+  var fp=storeGet("pulsoCreatorFp:"+String(code||"").toUpperCase());
+  if(typeof fp==="string"&&/^[A-Za-z0-9_-]{22}$/.test(fp))roomCreatorFp=fp;
+}
+/* impressão curta da chave pública do criador (SHA-256, 22 chars):
+   vai no link de convite gerado pelo dono — canal confiável — e é
+   contra ela que a chave apresentada na reassunção é conferida */
+function creatorFingerprint(pub){
+  if(!validPubJwk(pub)||!(window.crypto&&crypto.subtle))return Promise.resolve(null);
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode("pulso-creator-v1|"+pub.x+"|"+pub.y))
+    .then(function(h){return b64url(h).slice(0,22)}).catch(function(){return null});
+}
+function cacheCreatorFp(){
+  if(!validPubJwk(creatorPubJwk))return;
+  creatorFingerprint(creatorPubJwk).then(function(fp){
+    if(!fp)return;
+    creatorFpCache=fp;
+    if(me.isCreator&&me.code){
+      roomCreatorFp=fp;
+      storeSet("pulsoCreatorFp:"+me.code,fp);
+      refreshShare();   /* convite passa a levar a impressão */
+    }
+  });
 }
 function pinCreatorPub(pub){
   if(!validPubJwk(pub)||!me.code)return;
@@ -1158,7 +1181,7 @@ function ensureCreatorKeys(){
   if(f&&f.ownerPrivJwk&&validPubJwk(f.ownerPubJwk)){
     creatorPrivJwk=f.ownerPrivJwk;creatorPubJwk=f.ownerPubJwk;
     return crypto.subtle.importKey("jwk",creatorPrivJwk,{name:"ECDSA",namedCurve:"P-256"},true,["sign"])
-      .then(function(k){creatorPrivKey=k;if(me.isCreator)pinCreatorPub(creatorPubJwk);return true})
+      .then(function(k){creatorPrivKey=k;if(me.isCreator)pinCreatorPub(creatorPubJwk);cacheCreatorFp();return true})
       .catch(function(){creatorPrivKey=null;return false});
   }
   return crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"])
@@ -1171,6 +1194,7 @@ function ensureCreatorKeys(){
     }).then(function(jwks){
       creatorPrivJwk=jwks[0];creatorPubJwk=jwks[1];
       if(me.isCreator&&me.code&&phase!=="home"){pinCreatorPub(creatorPubJwk);saveFixedRoom(false)}
+      cacheCreatorFp();
       return true;
     }).catch(function(){return false});
 }
@@ -1181,10 +1205,13 @@ function signOwnerPayload(payload){
     .then(function(sig){return b64url(sig)})
     .catch(function(){return null});
 }
-/* Confere a prova do criador contra o verificador fixado neste
-   aparelho. O verificador propagado no estado NÃO é confiável por si
-   só. Sem verificador fixado (sala antiga, primeira volta na v9), a
-   primeira prova válida fixa a chave. Retomada exige assinatura
+/* Confere a prova do criador SÓ contra verificador confiável:
+   chave já fixada neste aparelho ou impressão vinda do link de
+   convite gerado pelo dono. Chave apresentada na própria mensagem
+   de reassunção ou propagada no tráfego da sala NUNCA é aceita nem
+   fixada — quem sabe o código publica nos tópicos públicos e se
+   passaria pelo criador com chave auto-assinada. Sem verificador
+   confiável, a reassunção é recusada. Retomada exige assinatura
    fresca e época maior que a conhecida: prova capturada não repete. */
 function verifyOwnerProof(m){
   if(!(window.crypto&&crypto.subtle)||!m||!m.ownerSig||!m.signedTs)return Promise.resolve(false);
@@ -1192,18 +1219,25 @@ function verifyOwnerProof(m){
     if(Math.abs(Date.now()-m.signedTs)>120000)return Promise.resolve(false);
     if(!(Number(m.epoch)>lastEpoch))return Promise.resolve(false);
   }
-  var expected=roomCreatorPub||(validPubJwk(m.ownerPub)?m.ownerPub:null);
-  if(!validPubJwk(expected))return Promise.resolve(false);
-  if(validPubJwk(m.ownerPub)&&!samePub(m.ownerPub,expected))return Promise.resolve(false);
+  var candidate=validPubJwk(m.ownerPub)?m.ownerPub:null;
   var payload=ownerPayload(me.code,m.epoch,m.phase,m.signedTs,m.players);
-  return crypto.subtle.importKey("jwk",expected,{name:"ECDSA",namedCurve:"P-256"},true,["verify"])
-    .then(function(k){
-      return crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,
-        b64urlDecode(m.ownerSig),new TextEncoder().encode(payload));
-    }).then(function(ok){
-      if(ok)pinCreatorPub(expected);
-      return !!ok;
-    }).catch(function(){return false});
+  function check(expected){
+    if(candidate&&!samePub(candidate,expected))return Promise.resolve(false);
+    return crypto.subtle.importKey("jwk",expected,{name:"ECDSA",namedCurve:"P-256"},true,["verify"])
+      .then(function(k){
+        return crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,
+          b64urlDecode(m.ownerSig),new TextEncoder().encode(payload));
+      }).then(function(ok){
+        if(ok)pinCreatorPub(expected);   /* só fixa chave já conferida contra o verificador confiável */
+        return !!ok;
+      }).catch(function(){return false});
+  }
+  if(validPubJwk(roomCreatorPub))return check(roomCreatorPub);
+  if(roomCreatorFp&&candidate)
+    return creatorFingerprint(candidate).then(function(fp){
+      return fp&&fp===roomCreatorFp?check(candidate):false;
+    });
+  return Promise.resolve(false);   /* sem verificador confiável: reassunção recusada */
 }
 function broadcastOwnerReturn(oldHostId){
   var obj={t:"ownerreturn",hostName:me.name,oldHostId:oldHostId,epoch:hostEpoch,
@@ -1240,9 +1274,9 @@ function refreshDeleteButtons(){
 function deleteFixedRoom(){
   var f=fixedRoom();
   storeSet("pulsoFixedRoom",null);
-  if(f)storeSet("pulsoCreatorPub:"+f.code,null);
+  if(f){storeSet("pulsoCreatorPub:"+f.code,null);storeSet("pulsoCreatorFp:"+f.code,null)}
   creatorPrivKey=null;creatorPrivJwk=null;creatorPubJwk=null;
-  roomCreatorPub=null;roomCreatorPubHint=null;
+  roomCreatorPub=null;roomCreatorFp=null;creatorFpCache=null;
   me.isCreator=false;
   leaveRoomCleanup();phase="home";players={};me.code="";roomName="";
   showDiag(false);show("home");refreshDeleteButtons();
@@ -1359,8 +1393,11 @@ function genCode(){var c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<6;
 function inviteLink(){
   /* convite sempre no link oficial fixo do jogo (regra do Brian:
      toda correção no MESMO link) — nunca o endereço interno de
-     onde a página foi aberta */
-  return "https://societyarenamaster-sketch.github.io/pulso-neon/?sala="+me.code;
+     onde a página foi aberta. O &v= leva a impressão da chave do
+     criador: é o canal confiável que permite ao convidado conferir
+     a reassunção do dono sem confiar no tráfego da sala. */
+  var fp=me.isCreator?creatorFpCache:roomCreatorFp;
+  return "https://societyarenamaster-sketch.github.io/pulso-neon/?sala="+me.code+(fp?"&v="+fp:"");
 }
 function ensureAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=="running"){var r=audioCtx.resume();if(r&&r.catch)r.catch(function(){})}loadShotFile(audioCtx);return audioCtx}catch(e){return null}}
 /* v20dez-18 (som de tiro não pegou no celular): o áudio agora é
@@ -1944,7 +1981,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-23</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-24</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -2025,7 +2062,7 @@ function publishRoomState(){
     roomName:roomName,seq:hostSeq,epoch:hostEpoch,matchId:matchId,countdownLeft:Math.max(0,countdownUntil-Date.now()),
     gpsAnchor:gpsAnchor?{gx:gpsAnchor.gx,gy:gpsAnchor.gy,ce:gpsAnchor.ce||null}:null,
     creatorId:creatorIdFor(me.code),creatorHost:!!me.isCreator,
-    creatorPub:me.isCreator?creatorPubJwk:(roomCreatorPub||roomCreatorPubHint),
+    creatorPub:me.isCreator?creatorPubJwk:null,
     ownerPub:me.isCreator?creatorPubJwk:null,signedTs:Date.now()};
   if(me.isCreator&&creatorPrivKey){
     /* estado do criador vai assinado: é a prova que faz o dono
@@ -2105,6 +2142,34 @@ function hostHandle(fromId,msg){
    e pra pessoa. */
 var ZONE_DMG={cabeca:100,cabeca_raspao:55,tronco:22,braco:12,perna:8,nucleo:34};
 var ZONE_LABEL={cabeca:"CABEÇA",cabeca_raspao:"CABEÇA (RASPÃO)",tronco:"TRONCO",braco:"BRAÇO",perna:"PERNA",nucleo:"NÚCLEO"};
+/* DANO POR DISTÂNCIA (v20dez-24, aprovado pelo Brian): dano cheio
+   até 10 m, caindo aos poucos depois (20 m = 75%) até o mínimo de
+   metade do dano de 30 m em diante. Vale pra todas as regiões, no
+   treino e no humano x humano — longe, tronco leva mais tiros e
+   cabeça de raspão não mata de primeira. */
+function distFalloff(distM){
+  if(!(typeof distM==="number"&&isFinite(distM))||distM<=10)return 1;
+  return Math.max(.5,1-(distM-10)*.025);
+}
+/* distância do tiro em metros. Treino: distância do humanoide no
+   mapa do jogo (mesma escala do desenho, dist*12). Pessoa: GPS dos
+   dois aparelhos e tamanho da pessoa detectada na câmera de quem
+   atirou (seen.distM) — vale a MENOR estimativa, pra erro de GPS
+   dentro de casa (ou corpo parcialmente escondido na câmera) não
+   roubar dano de tiro perto. GPS com precisão muito ruim só entra
+   se não houver estimativa da câmera. Sem GPS nem câmera (cliente
+   antigo), cai pra distância no mapa. */
+function shotDistanceM(shooter,t,seen){
+  var dx=t.x-shooter.x,dy=t.y-shooter.y,mapDist=Math.sqrt(dx*dx+dy*dy);
+  if(t.bot||shooter.bot)return Math.max(0,mapDist*12);
+  var cam=(seen&&typeof seen.distM==="number"&&isFinite(seen.distM))?seen.distM:null;
+  var rel=relMeters(shooter,t),gps=rel?rel.dist:null;
+  var accBad=(typeof shooter.acc==="number"&&shooter.acc>25)||(typeof t.acc==="number"&&t.acc>25);
+  if(cam!==null&&gps!==null)return accBad?cam:Math.min(cam,gps);
+  if(cam!==null)return cam;
+  if(gps!==null)return gps;
+  return mapDist*MAP_M;
+}
 /* resultado da detecção de pessoa que veio com o tiro: só vale
    fresco, com a mira no corpo e região conhecida */
 function sanitizeSeen(seen){
@@ -2114,7 +2179,9 @@ function sanitizeSeen(seen){
   if(!isFinite(age)||age<0||age>1500)return null;
   var score=Number(seen.score);
   if(isFinite(score)&&score<0.4)return null;
-  return{onBody:true,zone:seen.zone,age:age,score:isFinite(score)?score:null};
+  var distM=Number(seen.distM);
+  return{onBody:true,zone:seen.zone,age:age,score:isFinite(score)?score:null,
+    distM:(isFinite(distM)&&distM>=0.5&&distM<=80)?distM:null};
 }
 /* região pela altura da mira em relação ao PEITO calibrado
    (calibrar frente a frente com a mira no peito): subir ~6° ou
@@ -2227,7 +2294,7 @@ function aimCandidate(shooter,heading,raw,grace,pitch,seen){
     }
     if(score!==null&&score<bestScore){bestScore=score;best=t;bestZone=zone}
   });
-  if(best){best._zone=bestZone;best._dmg=ZONE_DMG[bestZone]||22}
+  if(best){best._zone=bestZone;best._dmg=ZONE_DMG[bestZone]||22;best._distM=shotDistanceM(shooter,best,seen)}
   return best;
 }
 function resolveShot(shooter,heading,opts){
@@ -2259,7 +2326,12 @@ function resolveShot(shooter,heading,opts){
   }
   if(opts.forceMiss){hit=null;zone=null;dmg=0}
   if(opts.forceTarget){var ft=players[opts.forceTarget];hit=(ft&&ft.alive&&ft.id!==shooter.id)?ft:null;zone=opts.forceZone||"tronco";dmg=ZONE_DMG[zone]||22}
+  var shotDistM=null;
   if(hit){
+    /* dano por distância (v20dez-24): aplicado aqui, num lugar só,
+       pra valer em todo caminho de acerto (mira, trava, robô) */
+    shotDistM=shotDistanceM(shooter,hit,seen);
+    dmg=Math.max(1,Math.round((ZONE_DMG[zone]||dmg||22)*distFalloff(shotDistM)));
     /* perna de PESSOA não mata (v20dez-23): só fere, para em 1 */
     if(zone==="perna"&&!hit.bot)dmg=Math.min(dmg,Math.max(0,hit.hp-1));
     hit.hp=Math.max(0,hit.hp-dmg);
@@ -2269,8 +2341,8 @@ function resolveShot(shooter,heading,opts){
   var reason=null;
   if(!hit&&!shooter.bot&&!seen&&playerList().some(function(t){return t.id!==shooter.id&&!t.bot&&t.alive&&isOnlinePlayer(t)}))
     reason=(opts.seenState==="loading")?"detectando":"sem-ver";
-  broadcast({t:"shot",shooter:shooter.id,shooterName:shooter.name,hit:hit?hit.id:null,hitName:hit?hit.name:null,eliminated:hit?!hit.alive:false,zone:zone,dmg:dmg,hpLeft:hit?hit.hp:null,reason:reason});
-  onShotEvent(shooter.id,shooter.name,hit?hit.id:null,hit?hit.name:null,hit?!hit.alive:false,zone,dmg,hit?hit.hp:null,reason);
+  broadcast({t:"shot",shooter:shooter.id,shooterName:shooter.name,hit:hit?hit.id:null,hitName:hit?hit.name:null,eliminated:hit?!hit.alive:false,zone:zone,dmg:dmg,hpLeft:hit?hit.hp:null,reason:reason,distM:shotDistM!==null?Math.round(shotDistM*10)/10:null});
+  onShotEvent(shooter.id,shooter.name,hit?hit.id:null,hit?hit.name:null,hit?!hit.alive:false,zone,dmg,hit?hit.hp:null,reason,shotDistM);
   hostBroadcastState();
   checkEnd();
   if(hit&&hit.bot&&!hit.alive&&phase==="game")scheduleBotRespawn(hit);
@@ -2564,20 +2636,21 @@ function stopBots(){if(botTimer){clearInterval(botTimer);botTimer=null}}
 /* ---------- shot feedback (all clients) ---------- */
 var msgTimer=null;
 function bigMsg(t,ms){var el=$("msg");el.textContent=t;el.style.opacity="1";clearTimeout(msgTimer);msgTimer=setTimeout(function(){el.style.opacity="0"},ms||1600)}
-function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated,zone,dmg,hpLeft,reason){
+function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated,zone,dmg,hpLeft,reason,distM){
+  var farTxt=(typeof distM==="number"&&isFinite(distM)&&distM>10)?(" · "+Math.round(distM)+"m, dano reduzido"):"";
   var zl=zone?(ZONE_LABEL[zone]||zone):"";
   if(shooterId===me.id){
     if(hitId){var head=(zone==="cabeca"||zone==="cabeca_raspao");sfxHit(eliminated||head);buzz(head?[60,40,60]:40);
       var art=(zone==="cabeca"||zone==="cabeca_raspao"||zone==="perna")?"A ":"O ";
       bigMsg(eliminated?((head?"🎯 HEADSHOT! ":"")+"ELIMINOU "+hitName+"! +300")
-        :("ACERTOU "+(zl?(art+zl+" DE "):"")+hitName+"! -"+dmg+(hpLeft!==null&&hpLeft!==undefined?(" (restam "+hpLeft+")"):"")),1700)}
+        :("ACERTOU "+(zl?(art+zl+" DE "):"")+hitName+"! -"+dmg+farTxt+(hpLeft!==null&&hpLeft!==undefined?(" (restam "+hpLeft+")"):"")),1700)}
     else{sfxMiss();bigMsg(reason==="sem-ver"?"👁 NÃO VIU A PESSOA — SEM ACERTO"
       :(reason==="detectando"?"👁 DETECÇÃO LIGANDO — AGUARDA VER A PESSOA":"ERROU…"),reason?1500:800)}
   }else if(hitId===me.id){
     var d=$("dmg");d.classList.remove("go","leg");void d.offsetWidth;d.classList.add(zone==="perna"?"leg":"go");
     sfxShot(.7);sfxHurt();buzz([120,60,120]);
     bigMsg(eliminated?(((zone==="cabeca"||zone==="cabeca_raspao")?"🎯 HEADSHOT! ":"")+"VOCÊ FOI ELIMINADO!")
-      :("ATINGIDO"+(zl?(" N"+((zone==="perna"||zone==="cabeca"||zone==="cabeca_raspao")?"A ":"O ")+zl):"")+" POR "+shooterName+"! -"+dmg),2000);
+      :("ATINGIDO"+(zl?(" N"+((zone==="perna"||zone==="cabeca"||zone==="cabeca_raspao")?"A ":"O ")+zl):"")+" POR "+shooterName+"! -"+dmg+farTxt),2000);
     updateFireBtn();
   }else{
     sfxShot(.35);   /* tiro de outro jogador / robô, ao longe */
@@ -2774,7 +2847,7 @@ function flushOutbox(){
 function publishPresence(){
   if(!sigActive||checkingIncumbent)return;
   mqttPublish("presence/"+me.id,{kind:"presence",name:me.name,color:profileColor(),avatar:profileAvatar(),role:me.isHost?"host":"guest",
-    creator:!!me.isCreator,ownerPub:me.isCreator?creatorPubJwk:null,online:true},{retain:true,qos:1});
+    creator:!!me.isCreator,online:true},{retain:true,qos:1});
 }
 function clearPresence(){
   mqttPublishRaw("presence/"+me.id,"",{retain:true,qos:1});
@@ -3184,7 +3257,7 @@ function cleanupAll(){
   sigClients=[];presenceMap={};outbox=[];seenMids={};seenMidOrder=[];
   guestJoined=false;checkingIncumbent=false;migrating=false;
   incumbentState=null;incumbentHostId=null;returnCheckFromGuest=false;
-  roomCreatorPub=null;roomCreatorPubHint=null;
+  roomCreatorPub=null;roomCreatorFp=null;
   calibrated=false;calibPitch=null;calibUiSig="";
   lastEpoch=0;seenEpochMax=0;lastSeq=0;lastHostId=null;lastStateAt=0;remotePhase="lobby";
   matchId=null;endShownFor=null;removedIds={};eliminatedInMatch={};lastHostSignAt=0;
@@ -3288,15 +3361,19 @@ function onMqttMessage(entry,t,payload,retain){
 }
 function onRoomState(m,retain){
   if(!m||m.from===me.id)return;
-  if(validPubJwk(m.creatorPub)&&!roomCreatorPub&&!roomCreatorPubHint)
-    roomCreatorPubHint=m.creatorPub;   /* verificador propagado: só fixa após prova válida */
+  /* creatorPub vindo do tráfego da sala NÃO vira verificador:
+     qualquer um que sabe o código publica nos tópicos públicos */
   var fromCreatorId=m.from===creatorIdFor(me.code);
   if(fromCreatorId&&m.creatorHost){
-    /* quem se diz criador-dono prova com a chave privada dele;
-       convidado que sabe o código não consegue assinar */
+    /* estado do criador que derrubaria um dono sentado (eu como
+       temporário, ou o temporário que estou seguindo) é reassunção:
+       exige prova contra o verificador confiável (chave fixada ou
+       impressão do convite). Sem dono sentado, é só a sala abrindo. */
+    var wouldDemote=me.isHost||(hostId&&hostId!==creatorIdFor(me.code)&&presenceFresh(hostPresence()));
+    if(!wouldDemote){processRoomState(m,retain);return}
     verifyOwnerProof(m).then(function(ok){
       if(ok)processRoomState(m,retain);
-      else dlog(diag.stage,"Estado de suposto criador sem assinatura válida ignorado.");
+      else dlog(diag.stage,"Reassunção de suposto criador sem prova confiável ignorada.");
     });
     return;
   }
@@ -3465,7 +3542,7 @@ function onRoomEvent(m){
     toast("Sala cheia (12 jogadores).");
     leaveRoomCleanup();phase="home";players={};show("home");refreshDeleteButtons();
   }
-  else if(m.t==="shot")onShotEvent(m.shooter,m.shooterName,m.hit,m.hitName,m.eliminated,m.zone,m.dmg,m.hpLeft,m.reason);
+  else if(m.t==="shot")onShotEvent(m.shooter,m.shooterName,m.hit,m.hitName,m.eliminated,m.zone,m.dmg,m.hpLeft,m.reason,(typeof m.distM==="number"&&isFinite(m.distM))?m.distM:null);
   else if(m.t==="botaim")botAimEvent(m.botId,m.botName,m.targetId,m.aimMs);
   else if(m.t==="botdown")botDownEvent(String(m.botName||"Adversário").slice(0,16));
   else if(m.t==="botrespawn")botRespawnEvent(String(m.botName||"Adversário").slice(0,16),clamp01(m.x),clamp01(m.y));
@@ -4302,7 +4379,7 @@ function freshPersonSeen(){
   if(!personDet||!personDet.onBody)return null;
   var age=Date.now()-personDet.at;
   if(age>900)return null;   /* detecção velha não vale: a mira já saiu do corpo */
-  return{onBody:true,zone:personDet.zone,age:age,score:personDet.score};
+  return{onBody:true,zone:personDet.zone,age:age,score:personDet.score,distM:(typeof personDet.distM==="number")?personDet.distM:null};
 }
 function personSeenState(){
   if(!camOn)return"nocam";
@@ -4354,7 +4431,12 @@ function personTick(){
       var relX=(cx-bx)/bw,relY=(cy-by)/bh;
       var onBody=(relX>=-0.03&&relX<=1.03&&relY>=-0.03&&relY<=1.03);
       var centerDist=Math.hypot(bx+bw/2-cx,by+bh/2-cy);
-      var cand={at:Date.now(),score:pr.score,onBody:onBody,
+      /* distância pelo tamanho na câmera (v20dez-24): pessoa de
+         ~1,70 m ocupando bh da altura da tela, mesmo FOV vertical
+         do desenho do humanoide (62° em pé, 40° deitado) */
+      var vfov=landscapeNow?40:62;
+      var camDistM=Math.max(.8,Math.min(60,.85/Math.tan(Math.min(bh,1)*vfov/2*Math.PI/180)));
+      var cand={at:Date.now(),score:pr.score,onBody:onBody,distM:Math.round(camDistM*10)/10,
         zone:onBody?zoneFromRel(Math.min(1,Math.max(0,relX)),Math.min(1,Math.max(0,relY))):null,
         relX:relX,relY:relY,box:{x:bx,y:by,w:bw,h:bh},centerDist:centerDist};
       if(!best||(cand.onBody&&!best.onBody)||
@@ -4791,8 +4873,9 @@ function updateCompass(){
   var t=(phase==="game")?lockTarget():null;
   $("cross").classList.toggle("lock",!!t);
   var ln=$("lockName");
-  if(t&&!t.bot){ln.className="";ln.textContent="🎯 ALVO: "+t.name+" — "+(ZONE_LABEL[t._zone]||"TRONCO")+" · ATIRA!"}
-  else if(t&&t.bot){ln.className="";ln.textContent="🎯 ALVO — "+(ZONE_LABEL[t._zone]||"TRONCO")+" · ATIRA!"}
+  var lockFar=(t&&typeof t._distM==="number"&&t._distM>10)?(" · "+Math.round(t._distM)+"m"):"";
+  if(t&&!t.bot){ln.className="";ln.textContent="🎯 ALVO: "+t.name+" — "+(ZONE_LABEL[t._zone]||"TRONCO")+lockFar+" · ATIRA!"}
+  else if(t&&t.bot){ln.className="";ln.textContent="🎯 ALVO — "+(ZONE_LABEL[t._zone]||"TRONCO")+lockFar+" · ATIRA!"}
   else if(phase==="game"&&humanOpponents().some(function(p){return p.alive})){
     /* humano sem trava: diz o porquê — sem ver a pessoa, sem acerto */
     ensurePersonDetection();
@@ -5251,6 +5334,15 @@ $("btnDiag").addEventListener("click",function(){
 (function(){
   refreshDeleteButtons();
   var m=location.search.match(/[?&]sala=([A-Za-z0-9]{6})/);
+  var mv=location.search.match(/[?&]v=([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/);
+  if(m&&mv){
+    /* impressão do criador vinda do link de convite do dono: fixa
+       como verificador confiável, sem sobrescrever confiança já
+       estabelecida neste aparelho pra esta sala */
+    var codeUp=m[1].toUpperCase();
+    if(!validPubJwk(storeGet("pulsoCreatorPub:"+codeUp))&&!storeGet("pulsoCreatorFp:"+codeUp))
+      storeSet("pulsoCreatorFp:"+codeUp,mv[1]);
+  }
   var fixed=fixedRoom();
   if(m&&fixed&&m[1].toUpperCase()===fixed.code){
     /* abri o link da MINHA sala fixa: volto como criador e reassumo,
@@ -5264,7 +5356,8 @@ $("btnDiag").addEventListener("click",function(){
   }
   if(m&&(!fixed||m[1].toUpperCase()!==fixed.code)){
     /* convite de outra sala tem prioridade sobre reabrir a minha.
-       O link é só ?sala=CODIGO (links antigos com &dono= também abrem). */
+       O link é ?sala=CODIGO&v=impressão-do-criador (links antigos
+       só com ?sala=, ou com &dono=, também abrem). */
     $("codeIn").value=m[1].toUpperCase();
     var g0=storeGet("pulsoGuestRoom");
     if(g0&&g0.code===m[1].toUpperCase()&&g0.name){
