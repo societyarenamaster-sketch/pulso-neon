@@ -110,7 +110,7 @@
   #beam.go{animation:beam .22s ease-out}
   @keyframes beam{0%{opacity:1;transform:scaleY(.2)}30%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
   #minimap{position:absolute;left:12px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:14px;border:1px solid #00e5ff66;background:#050a1ed9;z-index:5;overflow:hidden}
-  #fireBtn{position:absolute;right:18px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;border:3px solid #ff7ab8;background:radial-gradient(circle at 50% 38%,#ff5cae,#c2185b 70%);color:#fff;font-family:Orbitron,sans-serif;font-weight:800;font-size:19px;letter-spacing:1px;box-shadow:0 0 28px #ff2d9588;z-index:6}
+  #fireBtn{position:absolute;right:18px;bottom:calc(46px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;border:3px solid #ff7ab8;background:radial-gradient(circle at 50% 38%,#ff5cae,#c2185b 70%);color:#fff;font-family:Orbitron,sans-serif;font-weight:800;font-size:19px;letter-spacing:1px;box-shadow:0 0 28px #ff2d9588;z-index:6}
   #fireBtn:active{transform:scale(.94)}
   #fireBtn.reloading{filter:saturate(.35) brightness(.85);font-size:15px}
   #fireBtn.eliminated{filter:grayscale(.85);opacity:.75;font-size:16px}
@@ -181,8 +181,8 @@
     #gun{width:min(34vw,250px)}
     #flash{bottom:calc(min(34vw,250px)*.722 - 60px);width:92px}
     #beam{top:50%}
-    #fireBtn{width:96px;height:96px;font-size:16px;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #minimap{width:92px;height:92px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #fireBtn{width:92px;height:92px;font-size:16px;right:16px;bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #minimap{width:92px;height:92px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #btnPause{width:46px;height:46px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .botTarget .drone{width:70px;height:70px}
     .botTarget .drone.humanoidFigure{width:84px;height:auto}
@@ -200,9 +200,11 @@
   #connStatus.ok{border-color:#25d366;background:#0e2a1a;color:#d8ffe6}
   #hostStatusLine{text-align:center;font-weight:800;font-size:16px;color:#cfe6ff;margin:-6px 0 14px}
   #btnRotate{position:absolute;left:74px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:44px;padding:0 14px;border-radius:999px;background:#050a1ed9;color:#9fefff;border:1.5px solid #00e5ff88;font-weight:800;font-size:14px;z-index:6}
-  .botTarget .drone.humanoidFigure{width:118px;height:auto;animation:humanSway 1.15s ease-in-out infinite;transform-origin:50% 94%}
-  @keyframes humanSway{0%,100%{transform:translateY(0) rotate(-1.1deg)}50%{transform:translateY(-5px) rotate(1.1deg)}}
-  .botTarget.aiming .drone.humanoidFigure{animation:humanSway .32s ease-in-out infinite}
+  .botTarget .drone.humanoidFigure{width:118px;height:auto;display:block;margin:0 auto;animation:humanSway 1.6s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes humanSway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+  .botTarget.aiming .drone.humanoidFigure{animation:humanSway .45s ease-in-out infinite}
+  .botTarget.grounded{transition:left .12s linear,top .12s linear}
+  .groundShadow{width:104px;height:20px;margin:-13px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,#000c 0%,#0007 55%,transparent 72%)}
   /* modo deitado FORÇADO: gira o jogo mesmo com a rotação automática desligada */
   body.force-landscape #game{width:100dvh;height:100dvw;min-height:0;inset:auto;top:0;left:0;transform:translateX(100dvw) rotate(90deg);transform-origin:0 0}
   body.force-landscape .hud{padding-top:8px}
@@ -215,8 +217,8 @@
   body.force-landscape #gun{width:min(34dvh,250px)}
   body.force-landscape #flash{bottom:calc(min(34dvh,250px)*.722 - 60px);width:92px}
   body.force-landscape #beam{top:50%}
-  body.force-landscape #fireBtn{width:96px;height:96px;font-size:16px;right:14px;bottom:14px}
-  body.force-landscape #minimap{width:92px;height:92px;bottom:76px}
+  body.force-landscape #fireBtn{width:92px;height:92px;font-size:16px;right:16px;bottom:34px}
+  body.force-landscape #minimap{width:92px;height:92px;bottom:88px}
   body.force-landscape #btnPause{width:46px;height:46px;bottom:14px}
   body.force-landscape #btnRotate{bottom:16px}
   body.force-landscape .botTarget .drone{width:70px;height:70px}
@@ -239,7 +241,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-3</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-4</span></p>
   </div>
 
   <div class="card">
@@ -248,7 +250,7 @@
     <label for="roomName" style="margin-top:14px">Nome da sua sala fixa (opcional)</label>
     <input type="text" id="roomName" maxlength="24" placeholder="Ex.: Sala do Brian" autocomplete="off" style="text-transform:none">
     <button class="btn btn-cyan mt" id="btnCreate">CRIAR / ABRIR MINHA SALA</button>
-    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código nunca muda</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. O <b>link do convite ganha um endereço novo e confirmado</b> a cada abertura: espera o <b>✅</b> no lobby e manda o <b>convite novo</b> (convite antigo pode apontar pra um endereço que já fechou). Ela só fica <b>online enquanto você estiver com o jogo aberto</b> aqui. Até <b>12 jogadores</b>.</p>
+    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código e o link nunca mudam</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. Pode mandar o convite e sair pro WhatsApp: <b>quem abrir o link já entra no lobby</b>, mesmo se você estiver fora do jogo na hora, e <b>sincroniza sozinho quando você voltar</b>. Até <b>12 jogadores</b>.</p>
     <button class="btn btn-ghost mt" id="btnDeleteRoomHome" style="display:none">EXCLUIR SALA FIXA (GERA CÓDIGO NOVO)</button>
   </div>
 
@@ -258,7 +260,7 @@
       <input type="text" id="codeIn" maxlength="6" placeholder="ABC123" autocomplete="off" style="flex:1.2">
       <button class="btn btn-pink" id="btnJoin" style="flex:1">ENTRAR</button>
     </div>
-    <p class="hint" style="margin:10px 2px 0">Recebeu um link de convite? É só abrir o link: o código já vem preenchido aqui.</p>
+    <p class="hint" style="margin:10px 2px 0">Recebeu um link de convite? É só abrir o link: o código já vem preenchido aqui. Você entra no lobby mesmo se o dono estiver fora do jogo na hora.</p>
   </div>
 
   <div id="statusHome" role="status"></div>
@@ -276,14 +278,14 @@
   <details class="card">
     <summary>Como jogar</summary>
     <ol class="steps">
-      <li>Um cria a sala, espera aparecer <b>✅ Sala online</b> (só aparece quando o servidor confirma o endereço do dono) e manda o <b>link do convite</b> (botão WhatsApp) para os amigos — o link já leva o endereço exato do dono. Deixa o jogo aberto no lobby enquanto eles entram. Fechou e reabriu? Manda o convite novo.</li>
+      <li>Um cria a sala e manda o <b>link do convite</b> (botão WhatsApp) para os amigos. O link é <b>fixo</b>: pode sair pro WhatsApp pra mandar — quem abrir o link <b>entra no lobby na hora</b>, mesmo com o dono fora do jogo, e tudo <b>sincroniza quando o dono voltar</b> pro jogo.</li>
       <li>Cada um abre o link no próprio celular, põe o nome e entra.</li>
       <li>No lobby, toque no <b>mapinha</b> para marcar onde você está na casa (ou use o GPS).</li>
       <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: quando a mira ficar rosa, você está apontando para um adversário.</li>
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
       <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b>: gira o celular que o jogo gira junto (precisa da <b>rotação automática ligada</b> no celular). Se a tela não girar, toca no botão <b>⟳ DEITADO</b> na partida que o jogo gira na marra. Quando o adversário de treino morre, ele <b>renasce em outro lugar</b> (frente, lado ou atrás) e o jogo <b>avisa onde</b>. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
       <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
-      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente, todo mundo que já está dentro reconecta nele e a partida continua no mesmo código (pra quem chegar depois, o novo dono manda o convite novo, com o endereço dele).</li>
+      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente e a partida continua no <b>mesmo código e mesmo link</b>. Se o dono só trocar de aplicativo por um tempo, ao voltar ele <b>reconecta e sincroniza sozinho</b>.</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — só posição aproximada, direção da mira, vida e pontos passam entre os celulares.</p>
     <button class="btn btn-ghost mt" id="btnDiag">TESTAR CONEXÃO (2 JOGADORES SIMULADOS)</button>
@@ -293,7 +295,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-3</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-4</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -308,7 +310,7 @@
   <div id="connStatus" role="status"></div>
   <p id="hostStatusLine" role="status"></p>
   <p id="hostAddrLine" role="status"></p>
-  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: o código não muda ao atualizar a página. O link leva o endereço confirmado desta abertura — se fechar e reabrir, manda o convite novo. Ela só fica online enquanto você estiver com o jogo aberto neste aparelho.</p>
+  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam. Pode sair pra mandar o convite no WhatsApp — quem abrir o link entra no lobby e sincroniza quando você voltar.</p>
 
   <div class="card">
     <label>Jogadores (<span id="pcount">1</span>/12)</label>
@@ -477,7 +479,7 @@
     <button class="btn btn-ghost mt" id="btnRotatePause">⟳ JOGAR DEITADO (GIRAR A TELA)</button>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-3</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-4</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
@@ -493,14 +495,15 @@ var MAXP=12, HPMAX=3, HIT_DEG=20;
 var me={id:null,name:"",isHost:false,code:"",x:.5,y:.85,heading:0,hp:HPMAX,score:0,alive:true};
 var players={};           // id -> {id,name,x,y,heading,hp,score,alive,bot,color}
 var phase="home";         // home | lobby | game | end
-var peer=null, conns={}, hostConn=null, botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
+var botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
 var headingSource="arrastar a tela";
 var roomName="",hostId=null,checkingIncumbent=false,migrating=false;
-/* Endereço EXATO do dono no servidor principal (PeerJS): gerado a cada
-   abertura, só vale depois que o broker confirma o registro (OPEN).
-   O convite carrega esse endereço (?sala=CODIGO&dono=PEERID) e o
-   convidado chama direto nele — nada de adivinhar pelo código. */
-var confirmedHostPeerId="",guestTargetHostPeerId="",pendingInviteHostPeerId="",pendingInviteCode="",preferredHostPeerId="";
+/* Transporte v20dez-4: MQTT sobre WSS (porta 443 primeiro) é o canal
+   PRINCIPAL do jogo — presença retida, estado retido da sala, lobby,
+   tiros/vida/pontos por tópicos da sala. Nada de WebRTC nem de dono
+   precisando estar online pra o convidado entrar: ele entra no lobby
+   pela presença/estado retidos e sincroniza quando o dono voltar.
+   O convite é só ?sala=CODIGO, fixo pra sempre. */
 /* Sala fixa salva NESTE aparelho (pedido do Brian): código/link nunca
    mudam ao atualizar ou sair; ao reabrir volta como dono da mesma sala.
    A sala só fica online com o dono com o jogo aberto (P2P, sem servidor). */
@@ -520,7 +523,7 @@ function refreshDeleteButtons(){
 }
 function deleteFixedRoom(){
   storeSet("pulsoFixedRoom",null);
-  cleanupAll();phase="home";players={};me.code="";roomName="";
+  leaveRoomCleanup();phase="home";players={};me.code="";roomName="";
   showDiag(false);show("home");refreshDeleteButtons();
   $("statusHome").textContent="Sala fixa excluída. Ao criar de novo, você recebe um código novo.";
   toast("Sala fixa excluída. Próxima sala terá código novo.");
@@ -536,32 +539,22 @@ function normDeg(d){d=d%360;return d<0?d+360:d}
 function angDiff(a,b){var d=Math.abs(normDeg(a)-normDeg(b));return d>180?360-d:d}
 function angleTo(from,to){return normDeg(Math.atan2(to.x-from.x,-(to.y-from.y))*180/Math.PI)}
 function genCode(){var c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
-function validPeerId(v){return typeof v==="string"&&/^[A-Za-z0-9_-]{8,80}$/.test(v)}
-function inviteHostAddress(){return me.isHost?confirmedHostPeerId:guestTargetHostPeerId}
 function inviteLink(){
-  var base=location.href.split("#")[0].split("?")[0]+"?sala="+me.code;
-  var addr=inviteHostAddress();
-  return validPeerId(addr)?base+"&dono="+encodeURIComponent(addr):base;
+  return location.href.split("#")[0].split("?")[0]+"?sala="+me.code;
 }
 function beep(f,d,type){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.15));o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.15))}catch(e){}}
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-3</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-4</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
-  if(me.isHost&&!validPeerId(confirmedHostPeerId)){
-    $("inviteLink").textContent="⏳ Gerando o endereço confirmado do dono… espera o ✅ pra mandar o convite.";
-    $("btnWhats").href="#";
-    return;
-  }
   $("inviteLink").textContent=link;
   var txt="Vem jogar Pulso Neon comigo! Laser tag com a câmera do celular. Entra na minha sala pelo link: "+link+" (código "+me.code+")";
   $("btnWhats").href="https://wa.me/?text="+encodeURIComponent(txt);
 }
 function copyLink(){
-  if(me.isHost&&!validPeerId(confirmedHostPeerId)){toast("Espera o ✅: o endereço do dono ainda não foi confirmado pelo servidor.");return}
   var link=inviteLink();
   function done(){toast("Link copiado! Cola no WhatsApp e manda pros amigos.")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -576,7 +569,6 @@ function copyLink(){
 }
 $("btnCopy").addEventListener("click",copyLink);
 $("btnShare").addEventListener("click",function(){
-  if(me.isHost&&!validPeerId(confirmedHostPeerId)){toast("Espera o ✅: o endereço do dono ainda não foi confirmado pelo servidor.");return}
   var link=inviteLink();
   var data={title:"Pulso Neon Online",text:"Vem jogar Pulso Neon comigo! Entra na sala "+me.code+":",url:link};
   if(navigator.share){navigator.share(data).catch(function(){})}
@@ -614,15 +606,27 @@ function applySnapshot(list){
   renderLobby();renderHud();renderMinimap();renderBots();
 }
 function broadcast(msg){
-  Object.keys(conns).forEach(function(id){try{conns[id].send(msg)}catch(e){}});
+  /* eventos do dono (tiro, robô, início/fim) pelo tópico de eventos */
+  mqttPublish("events",Object.assign({kind:"event"},msg),{qos:1});
 }
+var statePublishTimer=null,lastStatePublishAt=0;
 function hostBroadcastState(){
-  var msg={t:"state",phase:phase,players:snapshot(),hostId:hostId,roomName:roomName,hostPeerId:confirmedHostPeerId};
-  broadcast(msg);applySnapshot(msg.players);
+  applySnapshot(snapshot());
+  if(!me.isHost||checkingIncumbent)return;
+  var wait=Math.max(0,280-(Date.now()-lastStatePublishAt));
+  if(wait===0){publishRoomState();return}
+  if(statePublishTimer)return;
+  statePublishTimer=setTimeout(function(){statePublishTimer=null;if(me.isHost&&!checkingIncumbent)publishRoomState()},wait);
+}
+function publishRoomState(){
+  lastStatePublishAt=Date.now();
+  hostSeq++;
+  mqttPublish("state",{kind:"state",phase:phase,players:snapshot(),hostId:me.id,hostName:me.name,
+    roomName:roomName,seq:hostSeq,epoch:hostEpoch},{retain:true,qos:1});
 }
 function sendToHost(msg){
   if(me.isHost){hostHandle(me.id,msg)}
-  else if(hostConn&&hostConn.open){hostConn.send(msg)}
+  else mqttPublish("inbox",Object.assign({kind:"inbox"},msg),{qos:msg.t==="pos"?0:1,queue:msg.t!=="pos"});
 }
 
 /* ---------- host logic ---------- */
@@ -630,14 +634,21 @@ function hostHandle(fromId,msg){
   if(!msg||!msg.t)return;
   var p=players[fromId];
   if(msg.t==="pos"&&p){p.x=clamp01(msg.x);p.y=clamp01(msg.y);p.heading=isFinite(Number(msg.heading))?normDeg(Number(msg.heading)):p.heading;if(phase==="lobby")hostBroadcastState()}
-  else if(msg.t==="shoot"&&p&&phase==="game"&&isFinite(Number(msg.heading))){resolveShot(p,normDeg(Number(msg.heading)))}
+  else if(msg.t==="shoot"&&p&&phase==="game"&&isFinite(Number(msg.heading))){
+    if(msg.ts&&Date.now()-msg.ts>20000)return;   /* tiro preso na fila com dono fora não vale depois */
+    resolveShot(p,normDeg(Number(msg.heading)));
+  }
+  else if(msg.t==="leave"&&p&&fromId!==me.id){
+    toast(p.name+" saiu.");delete players[fromId];delete presenceMap[fromId];
+    hostBroadcastState();checkEnd();
+  }
 }
 function resolveShot(shooter,heading,opts){
   if(!shooter.alive)return;
   opts=opts||{};
   var best=null,bestDiff=1e9;
   playerList().forEach(function(t){
-    if(t.id===shooter.id||!t.alive||t.hidden)return;   // escondido não é acertado
+    if(t.id===shooter.id||!t.alive||t.hidden||t.provisional)return;   // escondido/provisório não é acertado
     var dx=t.x-shooter.x,dy=t.y-shooter.y,dist=Math.sqrt(dx*dx+dy*dy);
     var diff=dist<0.04?0:angDiff(heading,angleTo(shooter,t));
     if(diff<bestDiff){bestDiff=diff;best=t}
@@ -656,7 +667,7 @@ function resolveShot(shooter,heading,opts){
   checkEnd();
   if(hit&&hit.bot&&!hit.alive&&phase==="game")scheduleBotRespawn(hit);
 }
-function aliveCount(){return playerList().filter(function(p){return p.alive}).length}
+function aliveCount(){return playerList().filter(function(p){return p.alive&&!p.provisional}).length}
 function checkEnd(){
   if(phase!=="game")return;
   var humans=playerList().filter(function(p){return !p.bot});
@@ -668,6 +679,7 @@ function checkEnd(){
   if(playerList().length>1&&over){
     phase="end";clearRespawnTimers();
     broadcast({t:"end",players:snapshot()});
+    publishRoomState();
     showEnd();
   }
 }
@@ -767,6 +779,7 @@ function placeBotsInFront(){
   });
 }
 function startGame(){
+  hostAdoptPresenceGuests();
   phase="game";
   placeBotsInFront();
   playerList().forEach(function(p){p.hp=HPMAX;p.score=0;p.alive=true;p.hidden=false;p._aiming=false});
@@ -890,27 +903,46 @@ function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated){
   }
 }
 
-/* ---------- conexão: UM ÚNICO caminho para dono e convidado ----------
-   Antes existiam dois transportes (servidor principal PeerJS e reserva
-   MQTT) e dono/convidado podiam cair em caminhos diferentes: o convidado
-   ficava "tentando reserva" e nunca entrava. Agora os dois usam SEMPRE o
-   mesmo caminho: sinalização pelos mesmos três servidores públicos de
-   salas, em paralelo, e os dados do jogo vão direto entre os celulares
-   (WebRTC). A oferta do convidado é retransmitida a cada 4s por até 45s,
-   e os candidatos ICE ficam em fila até a descrição remota chegar
-   (antes eram descartados, o que impedia o canal de abrir). */
-var BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
-var JOIN_DEADLINE_MS=45000;
-function rtcConfig(){return{iceServers:[
-  {urls:"stun:stun.l.google.com:19302"},
-  {urls:"stun:stun1.l.google.com:19302"},
-  {urls:"stun:stun2.l.google.com:19302"},
-  {urls:"stun:stun.cloudflare.com:3478"},
-  {urls:"turn:0.peerjs.com:3478",username:"peerjs",credential:"peerjsp"},
-  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
-],iceTransportPolicy:"all",bundlePolicy:"max-bundle"}}
+/* ---------- transporte: MQTT sobre WSS (443 primeiro) ----------
+   Arquitetura v20dez-4 (o WebRTC/PeerJS foi abandonado: ao sair pro
+   WhatsApp pra mandar o convite, o celular suspende o dono e o
+   convidado chamava um endereço morto por 45s).
+   Agora o estado do jogo anda por tópicos MQTT da sala:
+     pulso-neon/v4/<codigo>/state            estado do dono (RETIDO)
+     pulso-neon/v4/<codigo>/presence/<id>    presença de cada um (RETIDA,
+                                             some sozinha via Last Will)
+     pulso-neon/v4/<codigo>/inbox            convidado -> dono (join/pos/tiro)
+     pulso-neon/v4/<codigo>/events           dono -> todos (tiro/robô/fim)
+   Convidado entra no lobby na hora, mesmo com o dono temporariamente
+   fora (presença + estado retidos), e sincroniza quando ele voltar.
+   Vários brokers públicos em paralelo (443 primeiro), com
+   deduplicação por id de mensagem: basta um caminho comum entre os
+   celulares. Reconexão automática com espera crescente, e imediata
+   ao voltar pro jogo (visibilitychange/pageshow/online). */
+var BROKERS=[
+  {url:"wss://mqtt.iotbhai.io:443/mqtt",label:"servidor principal (porta 443)"},
+  {url:"wss://mqtt.eclipseprojects.io:443/mqtt",label:"servidor reserva 443"},
+  {url:"wss://broker.emqx.io:8084/mqtt",label:"servidor reserva EMQX"},
+  {url:"wss://broker.hivemq.com:8884/mqtt",label:"servidor reserva HiveMQ"}
+];
+var sigActive=false,sigClients=[],transportGen=0;
+var presenceMap={};        // id -> {id,name,role,ts,seenAt}
+var guestJoined=false;     // convidado já consta no estado do dono
+var guestSyncTimer=null,heartbeatTimer=null,hostWatchTimer=null;
+var hostSeq=0,hostEpoch=1,lastEpoch=0,seenEpochMax=0,lastSeq=0,lastHostId=null,lastStateAt=0,remotePhase="lobby";
+var seenMids={},seenMidOrder=[],outbox=[];
+var checkingIncumbent=false,incumbentTimer=null,hiddenAt=0;
+function topic(suffix){return "pulso-neon/v4/"+me.code.toLowerCase()+"/"+suffix}
+function sigConnectedCount(){return sigClients.filter(function(c){return c.ready}).length}
+function brokerShort(url){return url.replace("wss://","").replace("/mqtt","")}
+function newMid(){return me.id+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
+function seenMid(mid){
+  if(!mid)return false;
+  if(seenMids[mid])return true;
+  seenMids[mid]=1;seenMidOrder.push(mid);
+  if(seenMidOrder.length>600){delete seenMids[seenMidOrder.shift()]}
+  return false;
+}
 
 /* ---------- diagnóstico visível (pra relatar onde travou) ---------- */
 var diag={stage:"-",log:[],t0:0,role:"-"};
@@ -923,15 +955,22 @@ function dlog(stage,msg){
 }
 function renderDiag(){
   var el=$("diagText");if(!el)return;
+  var brokers=sigClients.map(function(c){return brokerShort(c.url)+(c.ready?" ✅":" ⏳")}).join(" · ");
   el.textContent=
-    "Transporte: PeerJS principal (WSS 443) + MQTT reserva, em paralelo + WebRTC direto\n"+
+    "Transporte: MQTT sobre WSS (443 primeiro), estado retido da sala — sem WebRTC\n"+
     "Papel: "+diag.role+" | Sala: "+(me.code||"-")+" | Etapa: "+diag.stage+"\n"+
-    "Endereço registrado do dono (confirmado pelo servidor): "+(confirmedHostPeerId||"(ainda NÃO confirmado)")+"\n"+
-    "Endereço alvo do convite (dono=): "+(guestTargetHostPeerId||pendingInviteHostPeerId||"(nenhum)")+"\n"+
+    "Servidores: "+(brokers||"-")+"\n"+
+    "Dono da sala: "+(hostId||"-")+" | Sincronizado: "+(me.isHost?"sou o dono":(guestJoined?"sim":"aguardando o dono"))+"\n"+
     "Online: "+(navigator.onLine?"sim":"não")+" | Navegador: "+String(navigator.userAgent||"").slice(0,90)+"\n"+
     diag.log.join("\n");
 }
-function showDiag(on){var b=$("diagBox");if(b)b.style.display=on?"block":"none";if(on)renderDiag()}
+function showDiag(on){
+  var b=$("diagBox");if(!b)return;
+  var target=(phase==="lobby"||phase==="game")?$("lobby"):$("home");
+  if(target&&b.parentNode!==target)target.appendChild(b);
+  b.style.display=on?"block":"none";
+  if(on)renderDiag();
+}
 $("btnCopyDiag").addEventListener("click",function(){
   renderDiag();
   var txt=$("diagText").textContent;
@@ -945,9 +984,9 @@ $("btnCopyDiag").addEventListener("click",function(){
     document.body.removeChild(ta);
   }
 });
-$("btnRetryJoin").addEventListener("click",function(){joinRoom(false)});
+$("btnRetryJoin").addEventListener("click",function(){joinRoom(true)});
 
-/* ---------- cliente MQTT mínimo (sinalização) ---------- */
+/* ---------- cliente MQTT mínimo (QoS 0/1, retido, Last Will) ---------- */
 function mqttBytes(str){return Array.prototype.slice.call(new TextEncoder().encode(str))}
 function mqttText(bytes){return new TextDecoder().decode(new Uint8Array(bytes))}
 function mqttStr(str){var b=mqttBytes(str);return [b.length>>8,b.length&255].concat(b)}
@@ -956,19 +995,36 @@ function mqttPacket(type,body){
   do{var d=len%128;len>>=7;if(len>0)d|=128;rl.push(d)}while(len>0);
   return new Uint8Array([type].concat(rl,body));
 }
-function mqttClient(url,onMsg,onReady,onFail){
-  var ws=null,ready=false,closed=false,failed=false,pingTimer=null,buf=[];
-  function failOnce(){if(!closed&&!failed){failed=true;onFail()}}
+function mqttClient(url,opts,onMsg,onReady,onFail){
+  var ws=null,ready=false,closed=false,failed=false,pingTimer=null,buf=[],pid=0;
+  function failOnce(why){if(!closed&&!failed){failed=true;ready=false;onFail(why||"caiu")}}
   var client={
-    publish:function(topic,payload){if(ws&&ws.readyState===1)ws.send(mqttPacket(0x30,mqttStr(topic).concat(mqttBytes(payload))))},
-    subscribe:function(topic){if(ws&&ws.readyState===1)ws.send(mqttPacket(0x82,[0,1].concat(mqttStr(topic),[0])))},
+    publish:function(topic,payload,o){
+      if(!ws||ws.readyState!==1)return false;
+      o=o||{};var qos=o.qos?1:0;
+      var body=mqttStr(topic);
+      if(qos){pid=(pid%60000)+1;body=body.concat([pid>>8,pid&255])}
+      body=body.concat(mqttBytes(payload));
+      try{ws.send(mqttPacket(0x30|(qos<<1)|(o.retain?1:0),body));return true}catch(e){return false}
+    },
+    subscribe:function(topic){
+      if(!ws||ws.readyState!==1)return;
+      pid=(pid%60000)+1;
+      try{ws.send(mqttPacket(0x82,[pid>>8,pid&255].concat(mqttStr(topic),[1])))}catch(e){}
+    },
     close:function(){closed=true;if(pingTimer)clearInterval(pingTimer);try{if(ws)ws.close()}catch(e){}}
   };
-  try{ws=new WebSocket(url,"mqtt")}catch(e){setTimeout(failOnce,0);return client}
+  try{ws=new WebSocket(url,"mqtt")}catch(e){setTimeout(function(){failOnce("erro ao abrir")},0);return client}
   ws.binaryType="arraybuffer";
-  var failTimer=setTimeout(function(){if(!ready){try{ws.close()}catch(e){}failOnce()}},18000);
+  var failTimer=setTimeout(function(){if(!ready){try{ws.close()}catch(e){}failOnce("tempo esgotado")}},14000);
   ws.onopen=function(){
-    ws.send(mqttPacket(0x10,mqttStr("MQTT").concat([4,2,0,60],mqttStr("pulso-"+Math.random().toString(36).slice(2,12)))));
+    var flags=2;   /* sessão limpa */
+    var payload=mqttStr(opts.clientId);
+    if(opts.willTopic){
+      flags|=4|(1<<3)|32;   /* will + QoS1 + retido */
+      payload=payload.concat(mqttStr(opts.willTopic),mqttStr(opts.willPayload||""));
+    }
+    ws.send(mqttPacket(0x10,mqttStr("MQTT").concat([4,flags,0,30],payload)));
   };
   ws.onmessage=function(ev){
     buf=buf.concat(Array.prototype.slice.call(new Uint8Array(ev.data)));
@@ -982,378 +1038,448 @@ function mqttClient(url,onMsg,onReady,onFail){
       if(type===2){ /* CONNACK */
         if(body[1]===0){
           ready=true;clearTimeout(failTimer);
-          pingTimer=setInterval(function(){if(ws.readyState===1)ws.send(new Uint8Array([0xC0,0]))},25000);
+          pingTimer=setInterval(function(){if(ws.readyState===1)try{ws.send(new Uint8Array([0xC0,0]))}catch(e){}},15000);
           onReady();
-        }else{try{ws.close()}catch(e){}}
+        }else{try{ws.close()}catch(e){}failOnce("recusado ("+body[1]+")")}
       }else if(type===3){ /* PUBLISH */
-        var tl=(body[0]<<8)|body[1],off=2+tl;
-        if(((header>>1)&3)>0)off+=2;
-        onMsg(mqttText(body.slice(2,2+tl)),mqttText(body.slice(off)));
+        var tl=(body[0]<<8)|body[1],off=2+tl,qos=(header>>1)&3;
+        if(qos>0){
+          var ppid=body.slice(off,off+2);off+=2;
+          try{ws.send(mqttPacket(0x40,ppid))}catch(e){}   /* PUBACK */
+        }
+        onMsg(mqttText(body.slice(2,2+tl)),mqttText(body.slice(off)),!!(header&1));
       }
     }
   };
   ws.onerror=function(){};
-  ws.onclose=function(){clearTimeout(failTimer);if(pingTimer)clearInterval(pingTimer);failOnce()};
-  return client;
-}
-function wrapChannel(peerId,channel){
-  var handlers={open:[],data:[],close:[]};
-  var conn={peer:peerId,open:false,
-    on:function(ev,fn){handlers[ev].push(fn)},
-    send:function(obj){if(channel.readyState==="open")channel.send(JSON.stringify(obj))},
-    close:function(){try{channel.close()}catch(e){}}};
-  function emit(ev,arg){handlers[ev].forEach(function(f){f(arg)})}
-  channel.onopen=function(){conn.open=true;emit("open")};
-  channel.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(err){return}emit("data",m)};
-  channel.onclose=function(){conn.open=false;emit("close")};
-  if(channel.readyState==="open")setTimeout(function(){conn.open=true;emit("open")},0);
-  return conn;
-}
-
-/* ---------- sinalização PRINCIPAL: PeerJS cloud (WSS porta 443) ----------
-   Os brokers MQTT usam portas não-443 (8084/8884/8081), bloqueadas em
-   muitas redes — foi o que derrubou o teste real (0/3 responderam).
-   O PeerJS cloud fala WSS na 443, que nenhuma rede bloqueia. Cliente
-   mínimo embutido aqui (sem biblioteca externa): registra um ID no
-   servidor e troca OFFER/ANSWER/CANDIDATE. O dono usa ID determinístico
-   da sala; o convidado, ID aleatório. MQTT continua como reserva, e os
-   DOIS lados tentam os dois transportes em paralelo — vale o primeiro
-   que conectar, sem desencontro. */
-function hostPeerId(code){return "pulso-neon-host-"+String(code).toLowerCase()} /* legado: só p/ código digitado sem convite */
-function newHostPeerId(code){
-  var suf="";for(var i=0;i<12;i++)suf+="abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random()*36)];
-  return "pulso-neon-host-"+String(code).toLowerCase()+"-"+suf;
-}
-function successorPeerId(code,playerId){
-  return "pulso-neon-host-"+String(code).toLowerCase()+"-suc-"+String(playerId||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24);
-}
-function peerjsClient(id,onMsg,onOpen,onFail){
-  var ws=null,opened=false,closed=false,failed=false,hb=null;
-  var client={
-    id:id,
-    open:false,
-    send:function(obj){if(ws&&ws.readyState===1)ws.send(JSON.stringify(obj))},
-    close:function(){closed=true;if(hb)clearInterval(hb);try{if(ws)ws.close()}catch(e){}}
-  };
-  function failOnce(why){if(!closed&&!failed){failed=true;client.open=false;onFail(why)}}
-  var token=Math.random().toString(36).slice(2,12);
-  var url="wss://0.peerjs.com/peerjs?key=peerjs&id="+encodeURIComponent(id)+"&token="+token+"&version=1.5.4";
-  try{ws=new WebSocket(url)}catch(e){setTimeout(function(){failOnce("erro ao abrir")},0);return client}
-  var openTimer=setTimeout(function(){if(!opened){try{ws.close()}catch(e){}failOnce("tempo esgotado")}},15000);
-  ws.onmessage=function(ev){
-    var m;try{m=JSON.parse(ev.data)}catch(e){return}
-    if(m.type==="OPEN"){
-      opened=true;client.open=true;clearTimeout(openTimer);
-      hb=setInterval(function(){client.send({type:"HEARTBEAT"})},5000);
-      onOpen();
-    }else if(m.type==="ID-TAKEN"){failOnce("id-taken");try{ws.close()}catch(e){}}
-    else if(m.type==="ERROR"){failOnce(m.payload&&m.payload.msg?m.payload.msg:"erro do servidor")}
-    else onMsg(m);
-  };
-  ws.onerror=function(){};
-  ws.onclose=function(){clearTimeout(openTimer);if(hb)clearInterval(hb);client.open=false;failOnce(opened?"conexão caiu":"não conectou")};
+  ws.onclose=function(){clearTimeout(failTimer);if(pingTimer)clearInterval(pingTimer);failOnce(ready?"conexão caiu":"não conectou")};
   return client;
 }
 
-/* ---------- estado do transporte ---------- */
-var sigActive=false,sigClients=[],rtcPeers={},guestPc=null,guestIceQueue=[],guestRemoteSet=false,guestJoined=false,transportGen=0;
-var sigPeer=null,peerOpen=false,guestPeerPc=null,guestPeerIceQueue=[],guestPeerRemoteSet=false;
-var joinSent=false,activeTransport="";
-var joinTimers=[],hostHeartbeat=null,joinDeadlineTimer=null,joinProgressTimer=null;
-function topic(suffix){return "pulso-neon/v2/"+me.code.toLowerCase()+"/"+suffix}
-function sigConnectedCount(){return sigClients.filter(function(c){return c.ready}).length}
-function sigPublish(suffix,payload){sigClients.forEach(function(c){if(c.ready)c.client.publish(topic(suffix),payload)})}
-function brokerName(url){return url.replace("wss://","").split(":")[0]}
+/* ---------- publicação com fila (dono fora / sem servidor na hora) ---------- */
+function mqttPublish(suffix,obj,opts){
+  opts=opts||{};
+  if(!obj.mid)obj.mid=newMid();
+  if(!obj.from)obj.from=me.id;
+  if(!obj.ts)obj.ts=Date.now();
+  var payload=JSON.stringify(obj),sent=0;
+  sigClients.forEach(function(c){
+    if(c.ready&&c.client.publish(topic(suffix),payload,opts))sent++;
+  });
+  if(sent===0&&opts.queue){
+    outbox=outbox.filter(function(o){return !(o.suffix===suffix&&o.obj.t===obj.t&&obj.t==="join")});
+    outbox.push({suffix:suffix,obj:obj,opts:opts});
+    if(outbox.length>40)outbox.shift();
+  }
+  return sent;
+}
+function mqttPublishRaw(suffix,payload,opts){
+  var sent=0;
+  sigClients.forEach(function(c){if(c.ready&&c.client.publish(topic(suffix),payload,opts||{}))sent++});
+  return sent;
+}
+function flushOutbox(){
+  if(!outbox.length||sigConnectedCount()===0)return;
+  var items=outbox;outbox=[];
+  items.forEach(function(o){
+    if(Date.now()-(o.obj.ts||0)>60000&&o.obj.t==="shoot")return;
+    mqttPublish(o.suffix,o.obj,{qos:o.opts.qos,retain:o.opts.retain,queue:true});
+  });
+}
+
+/* ---------- presença retida ---------- */
+function publishPresence(){
+  if(!sigActive||checkingIncumbent)return;
+  mqttPublish("presence/"+me.id,{kind:"presence",name:me.name,role:me.isHost?"host":"guest",online:true},
+    {retain:true,qos:1});
+}
+function clearPresence(){
+  mqttPublishRaw("presence/"+me.id,"",{retain:true,qos:1});
+}
+function presenceList(){return Object.keys(presenceMap).map(function(k){return presenceMap[k]})}
+function hostPresence(){return hostId?presenceMap[hostId]:null}
+function mergePresenceIntoLobby(){
+  if(phase!=="lobby")return;
+  presenceList().forEach(function(pr){
+    if(players[pr.id]||playerList().length>=MAXP)return;
+    var sp=spawnPos(playerList().length);
+    players[pr.id]={id:pr.id,name:pr.name,x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,
+      bot:false,provisional:true,color:COLORS[playerList().length%COLORS.length]};
+  });
+  if(!players[me.id]&&me.id){
+    var sp2=spawnPos(playerList().length);
+    players[me.id]={id:me.id,name:me.name,x:me.x||sp2.x,y:me.y||sp2.y,heading:me.heading,hp:HPMAX,
+      score:0,alive:true,bot:false,provisional:!me.isHost,color:COLORS[playerList().length%COLORS.length]};
+  }
+}
+function hostAdoptPresenceGuests(){
+  if(!me.isHost)return;
+  var changed=false;
+  presenceList().forEach(function(pr){
+    if(pr.id===me.id||playerList().length>=MAXP)return;
+    if(players[pr.id]){
+      if(players[pr.id].provisional){delete players[pr.id].provisional;changed=true}
+      return;
+    }
+    var sp=spawnPos(playerList().length);
+    players[pr.id]={id:pr.id,name:pr.name,x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,
+      bot:false,color:COLORS[playerList().length%COLORS.length]};
+    changed=true;
+    toast(pr.name+" entrou na sala!");
+    beep(740,.12);
+    dlog("convidado entrou",pr.name+" entrou na sala ("+playerList().length+"/"+MAXP+").");
+  });
+  if(changed)hostBroadcastState();
+}
+
+/* ---------- status na tela ---------- */
 function updateConnStatus(){
   var el=$("connStatus");if(!el)return;
   el.classList.remove("ok");
+  var n=sigConnectedCount();
   if(me.isHost){
-    if(checkingIncumbent){el.textContent="⏳ VOCÊ É O DONO — verificando se sua sala já está aberta com outro dono… aguarda.";return}
-    var n=sigConnectedCount();
-    if(peerOpen&&validPeerId(confirmedHostPeerId)){
-      el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE — pode mandar o convite agora.\nEndereço registrado: "+confirmedHostPeerId;
+    if(checkingIncumbent)el.textContent="⏳ VOCÊ É O DONO — conferindo se a sala já está aberta… um instante.";
+    else if(n>0){
+      el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE — pode mandar o convite e sair pro WhatsApp: quem abrir o link entra no lobby e sincroniza quando você voltar.";
       el.classList.add("ok");
     }
-    else if(n>0)el.textContent="⏳ VOCÊ É O DONO — servidor reserva conectado ("+n+"/3), mas o endereço principal ainda NÃO foi confirmado. NÃO manda o convite ainda, espera o ✅.";
-    else el.textContent="⏳ VOCÊ É O DONO — registrando seu endereço no servidor… NÃO manda o convite ainda, espera o ✅.";
+    else el.textContent="⏳ VOCÊ É O DONO — conectando ao servidor da sala… o convite já pode ser mandado: o link é fixo.";
   }else if(guestJoined){
     var host=players[hostId];
-    el.textContent="✅ Você entrou! Dono da sala: "+(host?host.name:"—")+". Aguarda ele iniciar a partida.";
+    el.textContent="✅ Você entrou e está sincronizado! Dono da sala: "+(host?host.name:"—")+". Aguarda ele iniciar a partida.";
     el.classList.add("ok");
-  }else el.textContent="⏳ Conectando ao dono da sala…";
+  }else if(n===0){
+    el.textContent="⏳ Você já está no lobby. Conectando ao servidor da sala… (tentando sozinho, sem precisar apertar nada)";
+  }else if(hostPresence()){
+    el.textContent="⏳ Você está no lobby — sincronizando com o dono da sala…";
+  }else{
+    el.textContent="⏳ Você está no lobby! O dono está temporariamente fora do jogo (talvez mandando o convite) — quando ele voltar, sincroniza sozinho. Não precisa fazer nada.";
+  }
   renderHostLine();
 }
 function renderHostLine(){
   var el=$("hostStatusLine");if(!el)return;
   if(me.isHost)el.textContent="👑 Você é o dono desta sala — quem inicia a partida é você.";
   else{
-    var host=players[hostId];
-    el.textContent=host?("👑 Dono da sala: "+host.name+" — aguarda ele iniciar."):"👑 Aguardando o dono da sala…";
+    var host=players[hostId]||hostPresence();
+    el.textContent=host?("👑 Dono da sala: "+host.name+" — aguarda ele iniciar."):"👑 Aguardando o dono da sala voltar…";
   }
   var addr=$("hostAddrLine");if(!addr)return;
-  if(me.isHost)addr.textContent=validPeerId(confirmedHostPeerId)
-    ?"📍 Endereço registrado no servidor: "+confirmedHostPeerId+" (é esse endereço que vai no convite)"
-    :"📍 Endereço do dono: aguardando confirmação do servidor…";
-  else addr.textContent=validPeerId(guestTargetHostPeerId)
-    ?"📍 Endereço do dono (do convite): "+guestTargetHostPeerId:"";
+  var n=sigConnectedCount();
+  addr.textContent=n>0
+    ?"📍 Sala "+me.code+" conectada ("+n+" servidor"+(n>1?"es":"")+") · link fixo do convite"
+    :"📍 Sala "+me.code+" · reconectando ao servidor…";
 }
-function connectSigBroker(url,onMsg,onReady){
-  var entry={url:url,client:null,ready:false},gen=transportGen;
-  sigClients.push(entry);
-  (function connect(){
-    if(!sigActive||gen!==transportGen)return;
-    entry.client=mqttClient(url,
-      function(t,p){onMsg(entry,t,p)},
-      function(){
-        entry.ready=true;
-        dlog(diag.stage,"Servidor de salas conectado: "+brokerName(url)+" ("+sigConnectedCount()+"/3)");
-        updateConnStatus();onReady(entry);
-      },
-      function(){
-        entry.ready=false;updateConnStatus();
-        if(sigActive&&gen===transportGen){
-          dlog(diag.stage,"Servidor caiu: "+brokerName(url)+". Reconectando em 3s…");
-          setTimeout(connect,3000);
-        }
-      });
-  })();
-  return entry;
+
+/* ---------- conexão com os brokers (paralelo + reconexão) ---------- */
+function connectBrokers(){
+  sigActive=true;
+  BROKERS.forEach(function(b){
+    var entry={url:b.url,label:b.label,client:null,ready:false,fails:0,gen:transportGen,timer:null};
+    sigClients.push(entry);
+    connectBroker(entry);
+  });
 }
-function stopJoinTimers(){
-  joinTimers.forEach(function(t){clearInterval(t)});joinTimers=[];
-  if(joinDeadlineTimer){clearTimeout(joinDeadlineTimer);joinDeadlineTimer=null}
-  if(joinProgressTimer){clearInterval(joinProgressTimer);joinProgressTimer=null}
+function connectBroker(entry){
+  if(!sigActive||entry.gen!==transportGen)return;
+  var clientId="pulso-"+Math.random().toString(36).slice(2,10)+"-"+Math.random().toString(36).slice(2,6);
+  entry.client=mqttClient(entry.url,
+    {clientId:clientId,willTopic:topic("presence/"+me.id),willPayload:""},
+    function(t,payload,retain){onMqttMessage(entry,t,payload,retain)},
+    function(){
+      entry.ready=true;entry.fails=0;
+      dlog(diag.stage,"Conectado: "+brokerShort(entry.url)+" ("+sigConnectedCount()+"/"+BROKERS.length+" servidores)");
+      ["state","events","inbox","presence/#"].forEach(function(sfx){entry.client.subscribe(topic(sfx))});
+      /* presença/estado retidos chegam logo após assinar; se sou dono
+         conferindo sala já aberta, espero a janela antes de publicar */
+      if(!checkingIncumbent){
+        publishPresence();
+        if(me.isHost){hostAdoptPresenceGuests();publishRoomState()}
+        else if(!guestJoined)sendJoin();
+      }
+      flushOutbox();
+      updateConnStatus();
+    },
+    function(why){
+      var wasReady=entry.ready;
+      entry.ready=false;entry.fails++;
+      if(entry.gen!==transportGen||!sigActive)return;
+      var wait=Math.min(30000,2000*Math.pow(2,Math.min(entry.fails-1,4)))+Math.random()*1000;
+      dlog(diag.stage,brokerShort(entry.url)+": "+why+". Reconectando em "+Math.round(wait/1000)+"s…");
+      updateConnStatus();
+      entry.timer=setTimeout(function(){connectBroker(entry)},wait);
+    });
 }
+function forceReconnect(){
+  if(!sigActive||!me.code)return;
+  dlog(diag.stage,"Voltou pro jogo — reconectando e sincronizando…");
+  sigClients.forEach(function(entry){
+    if(entry.ready)return;
+    if(entry.timer){clearTimeout(entry.timer);entry.timer=null}
+    entry.fails=0;
+    try{if(entry.client)entry.client.close()}catch(e){}
+    connectBroker(entry);
+  });
+  if(checkingIncumbent)return;
+  publishPresence();
+  if(me.isHost){hostAdoptPresenceGuests();publishRoomState()}
+  else if(!guestJoined)sendJoin();
+  flushOutbox();
+  updateConnStatus();
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden"){hiddenAt=Date.now();return}
+  if(phase==="home"||!me.code)return;
+  /* dono voltou depois de um tempo fora: antes de publicar estado,
+     confere se outro dono assumiu a sala nesse meio-tempo */
+  if(me.isHost&&hiddenAt&&Date.now()-hiddenAt>20000)startIncumbentCheck(2200);
+  forceReconnect();
+});
+window.addEventListener("pageshow",function(){if(phase!=="home"&&me.code)forceReconnect()});
+window.addEventListener("online",function(){if(phase!=="home"&&me.code)forceReconnect()});
+
+function startHeartbeat(){
+  if(heartbeatTimer)clearInterval(heartbeatTimer);
+  heartbeatTimer=setInterval(function(){
+    if(!sigActive)return;
+    publishPresence();
+    if(me.isHost&&!checkingIncumbent){hostAdoptPresenceGuests();publishRoomState()}
+    else if(!me.isHost&&phase==="lobby")sendToHost({t:"pos",x:me.x,y:me.y,heading:me.heading});
+  },8000);
+  if(hostWatchTimer)clearInterval(hostWatchTimer);
+  hostWatchTimer=setInterval(watchHost,5000);
+}
+function watchHost(){
+  if(me.isHost||phase==="home"||migrating||!hostId)return;
+  var hp=hostPresence();
+  var hostSeenAt=hp?hp.seenAt:0;
+  var lastSign=Math.max(hostSeenAt,lastStateAt);
+  if(!lastSign)return;
+  var grace=phase==="game"?45000:70000;
+  if(Date.now()-lastSign>grace){
+    dlog("dono fora","Dono sem sinal há "+Math.round((Date.now()-lastSign)/1000)+"s — o jogador mais antigo assume a sala.");
+    hostGone(hostId,null);
+  }
+}
+
 function cleanupAll(){
-  transportGen++;   /* cancela qualquer busca/conexão anterior de verdade */
-  sigActive=false;stopBots();stopJoinTimers();clearRespawnTimers();
+  transportGen++;
+  sigActive=false;stopBots();clearRespawnTimers();
   if(stateTimer){clearInterval(stateTimer);stateTimer=null}
-  if(hostHeartbeat){clearInterval(hostHeartbeat);hostHeartbeat=null}
-  Object.keys(conns).forEach(function(id){try{conns[id].close()}catch(e){}});conns={};
-  hostConn=null;
-  Object.keys(rtcPeers).forEach(function(k){try{rtcPeers[k].pc.close()}catch(e){}});rtcPeers={};
-  if(guestPc){try{guestPc.close()}catch(e){}guestPc=null}
-  if(guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
-  if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null}
-  peerOpen=false;confirmedHostPeerId="";
-  sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
-  guestJoined=false;guestRemoteSet=false;guestIceQueue=[];
-  guestPeerRemoteSet=false;guestPeerIceQueue=[];joinSent=false;activeTransport="";
+  if(guestSyncTimer){clearInterval(guestSyncTimer);guestSyncTimer=null}
+  if(heartbeatTimer){clearInterval(heartbeatTimer);heartbeatTimer=null}
+  if(hostWatchTimer){clearInterval(hostWatchTimer);hostWatchTimer=null}
+  if(incumbentTimer){clearTimeout(incumbentTimer);incumbentTimer=null}
+  if(statePublishTimer){clearTimeout(statePublishTimer);statePublishTimer=null}
+  sigClients.forEach(function(c){
+    if(c.timer)clearTimeout(c.timer);
+    try{if(c.client)c.client.close()}catch(e){}
+  });
+  sigClients=[];presenceMap={};outbox=[];seenMids={};seenMidOrder=[];
+  guestJoined=false;checkingIncumbent=false;migrating=false;
+  lastEpoch=0;seenEpochMax=0;lastSeq=0;lastHostId=null;lastStateAt=0;remotePhase="lobby";
 }
-function setBusy(b){/* busca nunca trava a tela: criar/entrar sempre tocáveis (tocar cancela a busca) */$("btnCreate").disabled=false;$("btnJoin").disabled=false}
+function leaveRoomCleanup(){
+  /* saída explícita: avisa, limpa presença retida (e o estado, se sou
+     dono sem sucessor) e só depois fecha — o convite continua o mesmo */
+  if(sigActive&&me.code){
+    if(me.isHost){
+      var succ=successorId();
+      if(succ){
+        broadcast({t:"hostleaving",successorId:succ,oldHostId:me.id,players:snapshot(),phase:phase,roomName:roomName});
+      }else{
+        mqttPublishRaw("state","",{retain:true,qos:1});
+      }
+    }else{
+      sendToHost({t:"leave"});
+    }
+    clearPresence();
+  }
+  var gen=transportGen;
+  setTimeout(function(){if(gen===transportGen)cleanupAll()},450);
+  sigActive=false;
+}
+function setBusy(b){/* criar/entrar sempre tocáveis: tocar cancela qualquer espera */}
 function requireName(){
   var n=$("nome").value.trim();
   if(!n){$("statusHome").textContent="Põe seu nome de jogador primeiro.";$("nome").focus();return null}
   return n.slice(0,16);
 }
 
+/* ---------- mensagens que chegam pelos tópicos ---------- */
+function onMqttMessage(entry,t,payload,retain){
+  var prefix="pulso-neon/v4/"+me.code.toLowerCase()+"/";
+  if(t.indexOf(prefix)!==0)return;
+  var suffix=t.slice(prefix.length);
+  if(suffix.indexOf("presence/")===0){
+    var pid=suffix.slice("presence/".length).slice(0,80);
+    if(!payload){
+      if(presenceMap[pid]){delete presenceMap[pid];if(phase==="lobby"){renderLobby()}updateConnStatus()}
+      return;
+    }
+    var pr;try{pr=JSON.parse(payload)}catch(e){return}
+    if(!pr||pr.from!==pid)return;
+    var isNew=!presenceMap[pid];
+    presenceMap[pid]={id:pid,name:String(pr.name||"Jogador").slice(0,16),
+      role:pr.role==="host"?"host":"guest",ts:pr.ts||0,seenAt:Date.now()};
+    if(pr.role==="host"&&pid!==me.id){
+      if(checkingIncumbent&&me.isHost){demoteToGuest(pid);return}
+      if(!me.isHost&&!hostId)hostId=pid;
+    }
+    if(me.isHost&&!checkingIncumbent&&isNew&&pid!==me.id)hostAdoptPresenceGuests();
+    if(phase==="lobby"){mergePresenceIntoLobby();renderLobby()}
+    updateConnStatus();
+    return;
+  }
+  if(!payload)return;   /* estado retido limpo */
+  var m;try{m=JSON.parse(payload)}catch(e){return}
+  if(!m||seenMid(m.mid))return;
+  if(suffix==="state")onRoomState(m);
+  else if(suffix==="events")onRoomEvent(m);
+  else if(suffix==="inbox")onInbox(m);
+}
+function onRoomState(m){
+  if(!m||m.from===me.id)return;
+  var epoch=Number(m.epoch)||1,seq=Number(m.seq)||0;
+  if(epoch>seenEpochMax)seenEpochMax=epoch;
+  if(epoch<lastEpoch)return;
+  if(epoch===lastEpoch&&m.from===lastHostId&&seq<=lastSeq)return;
+  if(epoch===lastEpoch&&lastHostId&&m.from!==lastHostId&&Date.now()-lastStateAt<30000&&hostPresence())return;
+  lastEpoch=epoch;lastSeq=seq;lastHostId=m.from;lastStateAt=Date.now();
+  if(checkingIncumbent&&me.isHost){
+    if(presenceMap[m.from]&&presenceMap[m.from].role==="host"){demoteToGuest(m.from);return}
+    /* estado retido sem dono presente = sala antiga vazia: assumo */
+    return;
+  }
+  if(me.isHost)return;   /* dono confirmado não aceita estado de outro */
+  hostId=m.from;
+  roomName=String(m.roomName||"").slice(0,24);
+  remotePhase=["lobby","game","end"].indexOf(m.phase)>=0?m.phase:"lobby";
+  var list=Array.isArray(m.players)?m.players:[];
+  var iAmIn=list.some(function(p){return p&&p.id===me.id});
+  if(iAmIn&&!guestJoined){
+    guestJoined=true;
+    sendToHost({t:"pos",x:me.x,y:me.y,heading:me.heading});
+    dlog("sincronizado","Você entrou e sincronizou com o dono da sala "+me.code+"!");
+    toast("Você entrou na sala "+me.code+"!");
+    beep(740,.12);
+  }
+  refreshShare();
+  if(remotePhase==="game"&&iAmIn){
+    applySnapshot(list);
+    if(phase!=="game"){phase="game";enterGame(true)}
+  }else if(remotePhase==="end"&&iAmIn){
+    phase="end";applySnapshot(list);showEnd();
+  }else{
+    if(phase==="game"&&remotePhase==="lobby"){$("end").classList.remove("on");show("lobby")}
+    phase="lobby";show("lobby");
+    applySnapshot(list);
+    mergePresenceIntoLobby();renderLobby();
+  }
+  updateConnStatus();
+}
+function onRoomEvent(m){
+  if(!m||m.from===me.id||me.isHost)return;
+  if(m.t==="welcome"&&m.to===me.id){
+    if(!guestJoined){guestJoined=true;dlog("sincronizado","Dono confirmou sua entrada na sala "+me.code+".")}
+    updateConnStatus();
+  }
+  else if(m.t==="full"&&m.to===me.id){
+    $("statusHome").textContent="Sala cheia (12 jogadores).";
+    toast("Sala cheia (12 jogadores).");
+    leaveRoomCleanup();phase="home";players={};show("home");refreshDeleteButtons();
+  }
+  else if(m.t==="shot")onShotEvent(m.shooter,m.shooterName,m.hit,m.hitName,m.eliminated);
+  else if(m.t==="botaim")botAimEvent(m.botId,m.botName,m.targetId,m.aimMs);
+  else if(m.t==="botdown")botDownEvent(String(m.botName||"Adversário").slice(0,16));
+  else if(m.t==="botrespawn")botRespawnEvent(String(m.botName||"Adversário").slice(0,16),clamp01(m.x),clamp01(m.y));
+  else if(m.t==="start"&&players[me.id]&&!players[me.id].provisional){
+    phase="game";applySnapshot(m.players);enterGame();
+  }
+  else if(m.t==="end"){phase="end";applySnapshot(m.players);showEnd()}
+  else if(m.t==="tolobby"){phase="lobby";$("end").classList.remove("on");show("lobby");applySnapshot(m.players);mergePresenceIntoLobby();renderLobby()}
+  else if(m.t==="hostleaving"){
+    if(m.players)applySnapshot(m.players);
+    hostGone(m.oldHostId,m.successorId);
+  }
+}
+function onInbox(m){
+  if(!me.isHost||checkingIncumbent||!m||m.from===me.id)return;
+  if(m.t==="join"){
+    var pid=String(m.from).slice(0,80);
+    if(players[pid]&&!players[pid].provisional){
+      broadcast({t:"welcome",to:pid});publishRoomState();return;
+    }
+    if(playerList().filter(function(p){return !p.provisional}).length>=MAXP){
+      broadcast({t:"full",to:pid});return;
+    }
+    var sp=spawnPos(playerList().length);
+    players[pid]={id:pid,name:String(m.name||"Jogador").slice(0,16),x:sp.x,y:sp.y,heading:0,
+      hp:HPMAX,score:0,alive:true,bot:false,color:COLORS[playerList().length%COLORS.length]};
+    broadcast({t:"welcome",to:pid});
+    hostBroadcastState();
+    toast(players[pid].name+" entrou na sala!");
+    beep(740,.12);
+    dlog("convidado entrou",players[pid].name+" entrou na sala ("+playerList().length+"/"+MAXP+").");
+  }else{
+    hostHandle(String(m.from).slice(0,80),m);
+  }
+}
+
 /* ---------- dono da sala ---------- */
 function createRoom(){
   var name=requireName();if(!name)return;
-  cleanupAll();          /* cancela a busca por dono de sala antiga na hora */
-  setBusy(false);
+  cleanupAll();
   storeSet("pulsoGuestRoom",null);
   $("codeIn").value="";$("statusHome").textContent="";
   var fixed=fixedRoom();
   me.name=name;me.isHost=true;me.code=fixed?fixed.code:genCode();
+  me.id="host-"+me.code.toLowerCase();
+  hostId=me.id;hostEpoch=Math.max(1,lastEpoch+1);hostSeq=0;
   roomName=($("roomName").value.trim()||(fixed?fixed.roomName:"")||"").slice(0,24);
-  storeSet("pulsoGuestRoom",null);
   saveFixedRoom(false);
-  migrating=false;
-  checkingIncumbent=!!fixed;
-  if(checkingIncumbent)setTimeout(function(){checkingIncumbent=false;updateConnStatus()},6500);
+  migrating=false;guestJoined=false;
   diag={stage:"abrindo sala",log:[],t0:Date.now(),role:"dono da sala"};
   showDiag(false);
-  hostEnterLobby("host-"+me.code.toLowerCase());
-  hostId=me.id;
-  sigActive=true;
-  hostPeerListen();
-  BROKERS.forEach(function(url){
-    connectSigBroker(url,hostSigMsg,function(entry){
-      entry.client.subscribe(topic("to-host"));
-      entry.client.subscribe(topic("host"));
-      publishPresence();
-    });
-  });
-  hostHeartbeat=setInterval(publishPresence,5000);
-  dlog("abrindo sala","Sala "+me.code+" criada. Conectando aos servidores de salas…");
+  hostEnterLobby(me.id);
+  connectBrokers();
+  startHeartbeat();
+  /* se a sala fixa já está aberta com outro dono (sucessor), entro
+     como jogador em vez de brigar pelo estado */
+  startIncumbentCheck(fixed?2600:1200);
+  dlog("abrindo sala","Sala "+me.code+" aberta. Conectando aos servidores da sala (443 primeiro)…");
   updateConnStatus();
   refreshDeleteButtons();
-  toast(fixed?"Sua sala fixa reabriu (mesmo código)! Espera o ✅ e manda o link.":"Sala fixa criada! Espera o ✅ e manda o link pros amigos.");
+  toast(fixed?"Sua sala fixa reabriu (mesmo código e link)!":"Sala fixa criada! Manda o link pros amigos.");
 }
-/* Dono escuta nos DOIS transportes: PeerJS (principal, 443) + MQTT (reserva) */
-function hostPeerListen(){
-  if(!sigActive||!me.isHost)return;
-  var gen=transportGen;
-  var myId=preferredHostPeerId||newHostPeerId(me.code);
-  preferredHostPeerId="";
-  confirmedHostPeerId="";peerOpen=false;refreshShare();updateConnStatus();
-  dlog(diag.stage,"Registrando endereço do dono no servidor principal: "+myId+" …");
-  sigPeer=peerjsClient(myId,hostPeerMsg,
-    function(){
-      if(gen!==transportGen)return;
-      /* OPEN do broker = registro CONFIRMADO desse endereço exato.
-         Só agora o ✅ pode aparecer e o convite pode sair. */
-      peerOpen=true;confirmedHostPeerId=myId;guestTargetHostPeerId=myId;
-      dlog(diag.stage,"✅ Endereço do dono CONFIRMADO pelo servidor: "+myId+". Convite pronto: "+inviteLink());
-      refreshShare();updateConnStatus();publishPresence();
-    },
-    function(why){
-      if(confirmedHostPeerId===myId)confirmedHostPeerId="";
-      peerOpen=false;refreshShare();updateConnStatus();
-      if(!sigActive||!me.isHost||gen!==transportGen)return;
-      dlog(diag.stage,"Servidor principal: "+why+" (endereço "+myId+"). Gerando endereço novo em 3s — sem ✅ até confirmar.");
-      setTimeout(hostPeerListen,3000);
-    });
+function startIncumbentCheck(ms){
+  checkingIncumbent=true;
+  if(incumbentTimer)clearTimeout(incumbentTimer);
+  incumbentTimer=setTimeout(function(){
+    checkingIncumbent=false;
+    if(!me.isHost||!sigActive)return;
+    if(hostEpoch<=seenEpochMax)hostEpoch=seenEpochMax+1;
+    dlog(diag.stage,"Sala livre — você é o dono. Publicando presença e estado retidos.");
+    publishPresence();
+    hostAdoptPresenceGuests();
+    publishRoomState();
+    updateConnStatus();
+  },ms);
+  updateConnStatus();
 }
-function hostPeerMsg(m){
-  if(!m||!m.src)return;
-  var key="pjs:"+m.src;
-  if(m.type==="OFFER"&&m.payload&&m.payload.sdp){
-    if(checkingIncumbent)return;
-    var existing=rtcPeers[key];
-    if(existing&&existing.answerSdp){
-      sigPeer.send({type:"ANSWER",dst:m.src,payload:{sdp:{type:"answer",sdp:existing.answerSdp},connectionId:m.payload.connectionId,browser:"pulso"}});
-      return;
-    }
-    if(existing)return;
-    dlog("convidado chamando","Convidado chamando pelo servidor principal. Respondendo…");
-    var pc=new RTCPeerConnection(rtcConfig());
-    var rec={pc:pc,iceQueue:[],remoteSet:false,answerSdp:null};
-    rtcPeers[key]=rec;
-    pc.onicecandidate=function(e){
-      if(e.candidate&&sigPeer)sigPeer.send({type:"CANDIDATE",dst:m.src,payload:{candidate:e.candidate,connectionId:m.payload.connectionId}});
-    };
-    pc.onconnectionstatechange=function(){
-      dlog(diag.stage,"Canal com convidado (principal): "+pc.connectionState);
-      if(pc.connectionState==="failed"||pc.connectionState==="closed")delete rtcPeers[key];
-    };
-    pc.ondatachannel=function(e){hostOnConnection(wrapChannel(key,e.channel))};
-    pc.setRemoteDescription({type:"offer",sdp:m.payload.sdp.sdp||m.payload.sdp}).then(function(){
-      rec.remoteSet=true;
-      rec.iceQueue.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
-      rec.iceQueue=[];
-      return pc.createAnswer();
-    }).then(function(ans){
-      return pc.setLocalDescription(ans).then(function(){
-        rec.answerSdp=ans.sdp;
-        if(sigPeer)sigPeer.send({type:"ANSWER",dst:m.src,payload:{sdp:{type:"answer",sdp:ans.sdp},connectionId:m.payload.connectionId,browser:"pulso"}});
-        dlog("convidado chamando","Resposta enviada pelo servidor principal. Abrindo canal direto…");
-      });
-    }).catch(function(err){
-      dlog("erro","Falha ao responder convidado (principal): "+err);
-      delete rtcPeers[key];
-    });
-  }else if(m.type==="CANDIDATE"&&m.payload&&m.payload.candidate){
-    var r=rtcPeers[key];
-    if(r){
-      if(r.remoteSet)r.pc.addIceCandidate(m.payload.candidate).catch(function(){});
-      else r.iceQueue.push(m.payload.candidate);
-    }
-  }
-}
-function publishPresence(){
-  if(!me.isHost||!sigActive)return;
-  if(checkingIncumbent)return; /* ainda verificando: não anuncio endereço nenhum */
-  sigPublish("host",JSON.stringify({kind:"presence",from:me.id,phase:phase,players:playerList().length,roomName:roomName,peerId:confirmedHostPeerId}));
-}
-function hostSigMsg(entry,t,payload){
-  var m;try{m=JSON.parse(payload)}catch(e){return}
-  if(!m||!m.from||m.from===me.id)return;
-  if(m.kind==="presence"){
-    if(checkingIncumbent&&me.isHost){
-      /* sala fixa já está aberta com o dono migrado: entro como jogador */
-      checkingIncumbent=false;
-      if(validPeerId(m.peerId)){pendingInviteHostPeerId=m.peerId;pendingInviteCode=me.code}
-      saveFixedRoom(true);
-      var nm=me.name,cd=me.code;
-      cleanupAll();
-      $("nome").value=nm;$("codeIn").value=cd;
-      toast("Sua sala já está aberta — entrando como jogador.");
-      joinRoom(true);
-    }
-    return;
-  }
-  if(m.kind==="offer")hostAcceptOffer(m);
-  else if(m.kind==="ice"){
-    var r=rtcPeers[m.from];
-    if(r){
-      if(r.remoteSet)r.pc.addIceCandidate(m.candidate).catch(function(){});
-      else r.iceQueue.push(m.candidate);
-    }
-  }
-}
-function hostAcceptOffer(m){
-  if(checkingIncumbent)return;
-  var existing=rtcPeers[m.from];
-  if(existing&&existing.answerSdp){
-    /* convidado retransmitiu a oferta: reenvia a resposta (mensagem pode ter se perdido) */
-    sigPublish("to-guest/"+m.from,JSON.stringify({kind:"answer",from:me.id,sdp:existing.answerSdp}));
-    return;
-  }
-  if(existing)return; /* já negociando com esse convidado */
-  dlog("convidado chamando","Convidado chamando a sala. Respondendo…");
-  var pc=new RTCPeerConnection(rtcConfig());
-  var rec={pc:pc,iceQueue:[],remoteSet:false,answerSdp:null};
-  rtcPeers[m.from]=rec;
-  pc.onicecandidate=function(e){
-    if(e.candidate)sigPublish("to-guest/"+m.from,JSON.stringify({kind:"ice",from:me.id,candidate:e.candidate}));
-  };
-  pc.onconnectionstatechange=function(){
-    dlog(diag.stage,"Canal com convidado: "+pc.connectionState);
-    if(pc.connectionState==="failed"||pc.connectionState==="closed")delete rtcPeers[m.from];
-  };
-  pc.ondatachannel=function(e){hostOnConnection(wrapChannel(m.from,e.channel))};
-  pc.setRemoteDescription({type:"offer",sdp:m.sdp}).then(function(){
-    rec.remoteSet=true;
-    rec.iceQueue.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
-    rec.iceQueue=[];
-    return pc.createAnswer();
-  }).then(function(ans){
-    return pc.setLocalDescription(ans).then(function(){
-      rec.answerSdp=ans.sdp;
-      sigPublish("to-guest/"+m.from,JSON.stringify({kind:"answer",from:me.id,sdp:ans.sdp}));
-      dlog("convidado chamando","Resposta enviada ao convidado. Abrindo canal direto…");
-    });
-  }).catch(function(err){
-    dlog("erro","Falha ao responder o convidado: "+err);
-    delete rtcPeers[m.from];
-  });
-}
-function hostOnConnection(conn){
-  /* O convidado chama pelos dois transportes; o primeiro canal que abrir
-     manda o "join" com o guestId estável. Se o outro canal abrir depois,
-     ele não duplica o jogador. */
-  conn.playerId=null;
-  conn.on("data",function(msg){
-    if(msg&&msg.t==="join"){
-      var pid=String(msg.guestId||conn.peer).slice(0,80);
-      conn.playerId=pid;
-      if(players[pid]){
-        if(!conns[pid]||!conns[pid].open)conns[pid]=conn;
-        conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId,hostPeerId:confirmedHostPeerId});
-        return;
-      }
-      if(playerList().length>=MAXP){conn.send({t:"full"});return}
-      var idx=playerList().length,sp=spawnPos(idx);
-      players[pid]={id:pid,name:String(msg.name||"Jogador").slice(0,16),x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:false,color:COLORS[idx%COLORS.length]};
-      conns[pid]=conn;
-      conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId,hostPeerId:confirmedHostPeerId});
-      hostBroadcastState();
-      toast(players[pid].name+" entrou na sala!");
-      beep(740,.12);
-      dlog("convidado entrou",players[pid].name+" entrou na sala ("+playerList().length+"/"+MAXP+").");
-      publishPresence();
-    }else if(conn.playerId)hostHandle(conn.playerId,msg);
-  });
-  conn.on("close",function(){
-    delete rtcPeers[conn.peer];
-    var pid=conn.playerId;
-    if(pid&&conns[pid]===conn){
-      delete conns[pid];
-      if(players[pid]){toast(players[pid].name+" saiu.");delete players[pid];hostBroadcastState();checkEnd();publishPresence()}
-    }
-  });
+function demoteToGuest(newHostId){
+  checkingIncumbent=false;
+  if(incumbentTimer){clearTimeout(incumbentTimer);incumbentTimer=null}
+  me.isHost=false;hostId=newHostId;guestJoined=false;
+  stopBots();
+  $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
+  saveFixedRoom(true);
+  dlog("sala já aberta","Sua sala já está aberta com outro dono — entrando como jogador, mesmo código.");
+  toast("Sua sala já está aberta — entrando como jogador.");
+  publishPresence();
+  sendJoin();
+  startGuestSync();
+  refreshShare();refreshDeleteButtons();updateConnStatus();
 }
 function hostEnterLobby(id){
   me.id=id;players={};
@@ -1366,327 +1492,103 @@ function hostEnterLobby(id){
 }
 
 /* ---------- migração de dono ----------
-   Se o dono sair ou desconectar, a sala NÃO encerra: o jogador humano
-   mais antigo presente assume como novo dono (mesmo código/link) e os
-   outros reconectam nele automaticamente. A partida continua. */
+   Se o dono sair de vez (ou ficar sem sinal por muito tempo), a sala
+   NÃO encerra: o jogador humano mais antigo presente assume como novo
+   dono no mesmo código/link, publicando o estado retido. Quem estava
+   dentro nem precisa reconectar: o transporte é o mesmo. */
 function successorId(){
-  var humans=playerList().filter(function(p){return !p.bot&&p.id!==hostId});
-  return humans.length?humans[0].id:null;
+  var humans=playerList().filter(function(p){return !p.bot&&!p.provisional&&p.id!==hostId});
+  if(humans.length)return humans[0].id;
+  var present=presenceList().filter(function(pr){return pr.id!==hostId});
+  return present.length?present[0].id:null;
 }
 function becomeHost(oldHostId){
-  me.isHost=true;hostId=me.id;migrating=false;checkingIncumbent=false;
-  if(oldHostId&&oldHostId!==me.id)delete players[oldHostId];
-  Object.keys(conns).forEach(function(id){try{conns[id].close()}catch(e){}});conns={};
-  hostConn=null;guestJoined=false;joinSent=false;
-  Object.keys(rtcPeers).forEach(function(k){try{rtcPeers[k].pc.close()}catch(e){}});rtcPeers={};
-  if(guestPc){try{guestPc.close()}catch(e){}guestPc=null}
-  if(guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
-  if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null}
-  peerOpen=false;confirmedHostPeerId="";
-  preferredHostPeerId=successorPeerId(me.code,me.id);
-  sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
-  stopJoinTimers();
-  sigActive=true;
-  hostPeerListen();
-  BROKERS.forEach(function(url){
-    connectSigBroker(url,hostSigMsg,function(entry){
-      entry.client.subscribe(topic("to-host"));
-      entry.client.subscribe(topic("host"));
-      publishPresence();
-    });
-  });
-  if(hostHeartbeat)clearInterval(hostHeartbeat);
-  hostHeartbeat=setInterval(publishPresence,5000);
+  me.isHost=true;hostId=me.id;migrating=false;checkingIncumbent=false;guestJoined=false;
+  hostEpoch=Math.max(lastEpoch,seenEpochMax)+1;hostSeq=0;
+  if(oldHostId&&oldHostId!==me.id){delete players[oldHostId];delete presenceMap[oldHostId]}
+  if(guestSyncTimer){clearInterval(guestSyncTimer);guestSyncTimer=null}
   $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
   $("btnEndGame").style.display="block";
+  publishPresence();
+  hostAdoptPresenceGuests();
+  publishRoomState();
   refreshShare();refreshDeleteButtons();updateConnStatus();
-  toast("👑 Você é o novo dono! Espera o ✅ e manda o convite novo pra quem chegar depois.");
+  toast("👑 Você é o novo dono da sala — mesmo código, mesmo link!");
   bigMsg("VOCÊ É O NOVO DONO DA SALA 👑",2600);
   dlog("novo dono","Você assumiu como dono da sala "+me.code+".");
   if(phase==="game")startBots();
   hostBroadcastState();
 }
-function reconnectToNewHost(){
-  migrating=false;
-  var nm=me.name,cd=me.code;
-  $("nome").value=nm;$("codeIn").value=cd;
-  toast("Novo dono assumindo a sala — reconectando…");
-  setTimeout(function(){joinRoom(true)},1200);
-}
-function hostGone(oldHostId,announcedSuccessor,announcedSuccessorPeerId){
+function hostGone(oldHostId,announcedSuccessor){
   if(migrating||me.isHost||phase==="home")return;
   migrating=true;
   var succ=announcedSuccessor||successorId();
   if(succ===me.id){
     toast("O dono saiu. Você é o jogador mais antigo e assume a sala…");
-    setTimeout(function(){becomeHost(oldHostId)},700);
+    setTimeout(function(){becomeHost(oldHostId)},600);
   }else if(succ){
-    pendingInviteHostPeerId=validPeerId(announcedSuccessorPeerId)?announcedSuccessorPeerId:successorPeerId(me.code,succ);
-    pendingInviteCode=me.code;
-    reconnectToNewHost();
+    migrating=false;
+    toast("O dono saiu — o jogador mais antigo assume a sala, mesmo link. Aguardando sincronizar…");
+    dlog("novo dono","Aguardando o novo dono ("+succ+") publicar o estado da sala…");
+    lastStateAt=Date.now();   /* dá tempo pro novo dono assumir */
   }else{
     migrating=false;
     toast("O dono da sala desconectou.");
   }
 }
-function leaveAsHostThen(done){
-  /* avisa os convidados quem assume, espera a mensagem sair e sai */
-  var succ=successorId();
-  if(succ&&playerList().filter(function(p){return !p.bot}).length>1){
-    broadcast({t:"hostleaving",successorId:succ,successorPeerId:successorPeerId(me.code,succ),oldHostId:me.id,players:snapshot(),phase:phase,roomName:roomName});
-    setTimeout(done,600);
-  }else done();
-}
 
-/* ---------- convidado: chama pelos DOIS transportes em paralelo ----------
-   Principal: PeerJS cloud (WSS 443). Reserva: MQTT. O dono escuta nos
-   dois; vale o primeiro canal que abrir. O outro é fechado ao entrar. */
-function joinStageText(st){
-  if(st.answered)return "Dono respondeu — abrindo canal direto…";
-  if(st.found)return "Dono encontrado — chamando…";
-  if(peerOpen||sigConnectedCount()>0)return "Procurando o dono da sala "+me.code+"…";
-  return "Conectando ao servidor de salas…";
+/* ---------- convidado: entra no lobby na hora ---------- */
+function sendJoin(){
+  mqttPublish("inbox",{kind:"inbox",t:"join",name:me.name},{qos:1,queue:true});
+}
+function startGuestSync(){
+  if(guestSyncTimer)clearInterval(guestSyncTimer);
+  guestSyncTimer=setInterval(function(){
+    if(me.isHost||guestJoined||phase==="home")return;
+    publishPresence();
+    sendJoin();
+    updateConnStatus();
+  },4000);
 }
 function joinRoom(keepId){
   var name=requireName();if(!name)return;
   var code=$("codeIn").value.trim().toUpperCase();
   if(code.length!==6){$("statusHome").textContent="O código tem 6 caracteres. Confere aí.";return}
+  var prevGuest=storeGet("pulsoGuestRoom");
   cleanupAll();
   me.name=name;me.isHost=false;me.code=code;
-  if(pendingInviteCode===code&&validPeerId(pendingInviteHostPeerId))guestTargetHostPeerId=pendingInviteHostPeerId;
-  else if(!(keepId&&validPeerId(guestTargetHostPeerId)))guestTargetHostPeerId=hostPeerId(code);
-  storeSet("pulsoGuestRoom",{code:code,name:name,dono:guestTargetHostPeerId});
-  if(!(keepId&&me.id))me.id="g"+Math.random().toString(36).slice(2,10);
-  migrating=false;
-  diag={stage:"conectando ao servidor",log:[],t0:Date.now(),role:"convidado"};
+  if(keepId&&me.id&&me.id!=="host-"+code.toLowerCase()){/* mantém o id */}
+  else if(prevGuest&&prevGuest.code===code&&prevGuest.id)me.id=prevGuest.id;
+  else me.id="g"+Math.random().toString(36).slice(2,10);
+  storeSet("pulsoGuestRoom",{code:code,name:name,id:me.id});
+  migrating=false;guestJoined=false;hostId=null;roomName="";
+  diag={stage:"entrando no lobby",log:[],t0:Date.now(),role:"convidado"};
   showDiag(true);
-  dlog("conectando ao servidor",guestTargetHostPeerId===hostPeerId(code)
-    ?"Convite sem endereço do dono (código digitado): chamando pelo endereço antigo derivado do código: "+guestTargetHostPeerId+". Se não entrar, pede o link novo do convite."
-    :"Endereço exato do dono (dono= do convite): "+guestTargetHostPeerId+" — chamando direto nesse endereço.");
-  setBusy(true);
-  guestJoined=false;joinSent=false;activeTransport="";
-  var st={found:false,answered:false,expire:false,attempts:0};
-  sigActive=true;
-
-  function onChannelOpen(conn,transport){
-    if(joinSent)return;               // outro transporte já venceu
-    joinSent=true;activeTransport=transport;hostConn=conn;
-    dlog("canal aberto","Canal direto aberto ("+transport+")! Entrando na sala…");
-    conn.send({t:"join",name:me.name,guestId:me.id});
-    var resend=setInterval(function(){
-      if(guestJoined){clearInterval(resend);return}
-      conn.send({t:"join",name:me.name,guestId:me.id});
-    },3000);
-    joinTimers.push(resend);
-  }
-  function wireConn(conn,transport){
-    conn.on("open",function(){onChannelOpen(conn,transport)});
-    conn.on("data",function(msg){
-      guestHandleMsg(msg,{
-        welcome:function(){
-          if(guestJoined)return;
-          guestJoined=true;stopJoinTimers();setBusy(false);
-          dlog("entrou","Você entrou na sala "+me.code+" pelo transporte "+transport+"!");
-          updateConnStatus();
-          /* fecha o transporte perdedor e a sinalização: o jogo já vai
-             direto entre os celulares pelo canal vencedor */
-          if(transport!=="principal"&&guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
-          if(transport!=="reserva"&&guestPc){try{guestPc.close()}catch(e){}guestPc=null}
-          if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null;peerOpen=false}
-          sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
-          sigActive=false;
-        },
-        full:function(){guestJoined=true;stopJoinTimers();setBusy(false);cleanupAll()}
-      });
-    });
-    conn.on("close",function(){
-      if(guestJoined&&hostConn===conn&&phase!=="home"){
-        $("statusLobby").textContent="Dono da sala saiu — o jogador mais antigo assume e a sala continua…";
-        hostGone(hostId,null);
-      }
-    });
-  }
-
-  /* --- transporte principal: PeerJS (443) --- */
-  var peerOffer=null,peerConnId="dc_"+Math.random().toString(36).slice(2,10);
-  var joinGen=transportGen;
-  (function startPeer(){
-    if(!sigActive||guestJoined||me.isHost||joinGen!==transportGen)return;
-    var pc=new RTCPeerConnection(rtcConfig());guestPeerPc=pc;
-    guestPeerRemoteSet=false;guestPeerIceQueue=[];peerOffer=null;
-    var conn=wrapChannel("principal",pc.createDataChannel("pulso"));
-    wireConn(conn,"principal");
-    pc.onicecandidate=function(e){
-      if(e.candidate&&sigPeer&&sigPeer.open)sigPeer.send({type:"CANDIDATE",dst:guestTargetHostPeerId,payload:{candidate:e.candidate,connectionId:peerConnId}});
-    };
-    pc.onconnectionstatechange=function(){
-      dlog(st.answered?"abrindo canal direto":"chamando o dono","Canal direto (principal): "+pc.connectionState);
-    };
-    pc.createOffer().then(function(off){
-      return pc.setLocalDescription(off).then(function(){peerOffer=off.sdp;sendPeerOffer()});
-    }).catch(function(){});
-    sigPeer=peerjsClient("pulso-neon-guest-"+Math.random().toString(36).slice(2,10),
-      function(m){
-        if(m.type==="ANSWER"&&m.payload&&m.payload.sdp&&!guestPeerRemoteSet){
-          st.answered=true;st.found=true;
-          dlog("dono respondeu","Dono respondeu pelo servidor principal! Abrindo canal direto…");
-          pc.setRemoteDescription({type:"answer",sdp:m.payload.sdp.sdp||m.payload.sdp}).then(function(){
-            guestPeerRemoteSet=true;
-            guestPeerIceQueue.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
-            guestPeerIceQueue=[];
-          }).catch(function(){});
-        }else if(m.type==="CANDIDATE"&&m.payload&&m.payload.candidate){
-          if(guestPeerRemoteSet)pc.addIceCandidate(m.payload.candidate).catch(function(){});
-          else guestPeerIceQueue.push(m.payload.candidate);
-        }else if(m.type==="EXPIRE"){
-          if(!st.expire){st.expire=true;dlog("procurando o dono","Servidor principal: endereço "+guestTargetHostPeerId+" ainda não apareceu (sala "+me.code+"). Continuando a chamar…")}
-        }
-      },
-      function(){
-        peerOpen=true;
-        dlog(diag.stage,"Servidor principal conectado (PeerJS, porta 443). Chamando o dono…");
-        sendPeerOffer();
-      },
-      function(why){
-        peerOpen=false;
-        if(!sigActive||guestJoined||me.isHost||joinGen!==transportGen)return;
-        dlog(diag.stage,"Servidor principal: "+why+". Reconectando em 3s (reserva continua).");
-        setTimeout(startPeer,3000);
-      });
-    function sendPeerOffer(){
-      if(guestJoined||joinSent||!peerOffer||!sigPeer||!sigPeer.open)return;
-      st.attempts++;
-      sigPeer.send({type:"OFFER",dst:guestTargetHostPeerId,payload:{sdp:{type:"offer",sdp:peerOffer},type:"data",connectionId:peerConnId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
-      dlog(st.answered?"abrindo canal direto":"chamando o dono","Chamando o dono pelo servidor principal (tentativa "+st.attempts+")…");
-    }
-    var t=setInterval(sendPeerOffer,5000);joinTimers.push(t);
-  })();
-
-  /* --- transporte reserva: MQTT --- */
-  var offerPayload=null;
-  var pc2=new RTCPeerConnection(rtcConfig());guestPc=pc2;
-  guestRemoteSet=false;guestIceQueue=[];
-  var conn2=wrapChannel("reserva",pc2.createDataChannel("pulso"));
-  wireConn(conn2,"reserva");
-  pc2.onicecandidate=function(e){
-    if(e.candidate)sigPublish("to-host",JSON.stringify({kind:"ice",from:me.id,candidate:e.candidate}));
-  };
-  pc2.onconnectionstatechange=function(){
-    dlog(st.answered?"abrindo canal direto":"chamando o dono","Canal direto (reserva): "+pc2.connectionState);
-  };
-  function sendOffer(){
-    if(guestJoined||joinSent||!offerPayload||sigConnectedCount()===0)return;
-    sigPublish("to-host",offerPayload);
-    dlog(st.answered?"abrindo canal direto":(st.found?"dono encontrado, chamando":"chamando o dono"),
-         "Chamando o dono pelo reserva ("+sigConnectedCount()+"/3 servidores)…");
-  }
-  pc2.createOffer().then(function(off){
-    return pc2.setLocalDescription(off).then(function(){
-      offerPayload=JSON.stringify({kind:"offer",from:me.id,sdp:off.sdp});
-      sendOffer();
-    });
-  }).catch(function(){});
-  BROKERS.forEach(function(url){
-    connectSigBroker(url,function(entry,t,payload){
-      var m;try{m=JSON.parse(payload)}catch(e){return}
-      if(!m)return;
-      if(m.kind==="presence"&&!guestJoined){
-        if(validPeerId(m.peerId)&&m.peerId!==guestTargetHostPeerId){
-          guestTargetHostPeerId=m.peerId;
-          dlog("dono encontrado","Endereço atual do dono recebido: "+m.peerId+" — chamando direto nele.");
-        }
-        if(!st.found){
-          st.found=true;
-          dlog("dono encontrado","Dono da sala encontrado online no reserva ("+m.players+" jogador(es)). Chamando…");
-        }
-        sendOffer();
-      }else if(m.kind==="answer"&&!guestRemoteSet){
-        st.answered=true;st.found=true;
-        dlog("dono respondeu","Dono respondeu pelo reserva! Abrindo canal direto…");
-        pc2.setRemoteDescription({type:"answer",sdp:m.sdp}).then(function(){
-          guestRemoteSet=true;
-          guestIceQueue.forEach(function(c){pc2.addIceCandidate(c).catch(function(){})});
-          guestIceQueue=[];
-        }).catch(function(){});
-      }else if(m.kind==="ice"){
-        if(guestRemoteSet)pc2.addIceCandidate(m.candidate).catch(function(){});
-        else guestIceQueue.push(m.candidate);
-      }
-    },function(entry){
-      entry.client.subscribe(topic("to-guest/"+me.id));
-      entry.client.subscribe(topic("host"));
-      sendOffer();
-    });
-  });
-  var offerTimer=setInterval(sendOffer,4000);joinTimers.push(offerTimer);
-
-  $("statusHome").textContent=joinStageText(st);
-  joinProgressTimer=setInterval(function(){
-    if(guestJoined)return;
-    var left=Math.max(0,Math.ceil((JOIN_DEADLINE_MS-(Date.now()-diag.t0))/1000));
-    $("statusHome").textContent=joinStageText(st)+" Tentando por mais "+left+"s…";
-  },500);
-  joinDeadlineTimer=setTimeout(function(){
-    if(guestJoined)return;
-    joinFail(joinFailText());
-  },JOIN_DEADLINE_MS);
-  function joinFailText(){
-    if(!peerOpen&&sigConnectedCount()===0)return navigator.onLine
-      ? "Não consegui falar com nenhum servidor de salas (nem o principal, porta 443). Sua rede pode estar bloqueando — tenta nos dados móveis ou em outro Wi-Fi."
-      : "Você está sem internet. Liga o Wi-Fi ou os dados móveis e tenta de novo.";
-    if(!st.found&&!st.answered)return "Não achei o dono da sala "+me.code+" no endereço do convite ("+guestTargetHostPeerId+"). Ele precisa estar com o jogo aberto no lobby, com ✅, na versão v20dez-3 — e se ele fechou e reabriu o jogo, o endereço mudou: pede o convite NOVO e abre pelo link novo.";
-    return "Achei o dono da sala, mas o canal direto entre os celulares não abriu. Tentem os dois no mesmo Wi-Fi (ou um deles nos dados móveis) e tenta de novo.";
-  }
-  function joinFail(msg){
-    stopJoinTimers();setBusy(false);
-    dlog("não entrou","Não entrou: "+msg);
-    $("statusHome").textContent=msg;
-    showDiag(true);
-    cleanupAll();
-  }
-}
-function guestHandleMsg(msg,hooks){
-  if(!msg||!msg.t)return;
-  if(msg.t==="welcome"){
-    hooks.welcome();
-    roomName=String(msg.roomName||"").slice(0,24);
-    if(msg.hostId)hostId=String(msg.hostId).slice(0,80);
-    if(validPeerId(msg.hostPeerId))guestTargetHostPeerId=msg.hostPeerId;
-    phase=msg.phase==="game"?"game":"lobby";
-    refreshShare();show(phase==="game"?"game":"lobby");
-    $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
-    $("statusHome").textContent="";$("statusLobby").textContent="";
-    applySnapshot(msg.players);
-    var mine=players[me.id];if(mine){me.x=mine.x;me.y=mine.y}
-    if(phase==="game")enterGame(true);
-    updateConnStatus();
-    toast("Você entrou na sala "+me.code+"!");
-  }
-  else if(msg.t==="full"){hooks.full();$("statusHome").textContent="Sala cheia (12 jogadores).";show("home")}
-  else if(msg.t==="state"){if(msg.hostId)hostId=String(msg.hostId).slice(0,80);if(validPeerId(msg.hostPeerId)&&msg.hostPeerId!==guestTargetHostPeerId){guestTargetHostPeerId=msg.hostPeerId;refreshShare()}applySnapshot(msg.players);if(msg.phase==="game"&&phase!=="game"){phase="game";enterGame(true)}}
-  else if(msg.t==="start"){phase="game";applySnapshot(msg.players);enterGame()}
-  else if(msg.t==="shot"){onShotEvent(msg.shooter,msg.shooterName,msg.hit,msg.hitName,msg.eliminated)}
-  else if(msg.t==="botaim"){botAimEvent(msg.botId,msg.botName,msg.targetId,msg.aimMs)}
-  else if(msg.t==="botdown"){botDownEvent(String(msg.botName||"Adversário").slice(0,16))}
-  else if(msg.t==="botrespawn"){botRespawnEvent(String(msg.botName||"Adversário").slice(0,16),clamp01(msg.x),clamp01(msg.y))}
-  else if(msg.t==="end"){phase="end";applySnapshot(msg.players);showEnd()}
-  else if(msg.t==="hostleaving"){
-    if(msg.players)applySnapshot(msg.players);
-    hostGone(msg.oldHostId,msg.successorId,msg.successorPeerId);
-  }
-  else if(msg.t==="tolobby"){phase="lobby";$("end").classList.remove("on");show("lobby");applySnapshot(msg.players)}
+  /* entra no lobby JÁ, sem esperar o dono: presença + estado retidos
+     preenchem a sala; se o dono estiver fora, sincroniza na volta */
+  phase="lobby";players={};
+  var sp=spawnPos(1);
+  me.x=sp.x;me.y=sp.y;
+  players[me.id]={id:me.id,name:me.name,x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,
+    bot:false,provisional:true,color:COLORS[1]};
+  refreshShare();show("lobby");
+  $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
+  $("statusHome").textContent="";$("statusLobby").textContent="";
+  renderLobby();
+  connectBrokers();
+  startHeartbeat();
+  startGuestSync();
+  dlog("entrando no lobby","Você já está no lobby da sala "+code+". Conectando aos servidores (443 primeiro) e sincronizando com o dono — se ele estiver fora, sincroniza quando voltar.");
+  updateConnStatus();
+  refreshDeleteButtons();
+  toast("Você está no lobby da sala "+code+"!");
 }
 
 $("btnCreate").addEventListener("click",createRoom);
 $("btnJoin").addEventListener("click",function(){joinRoom(false)});
 $("btnLeave").addEventListener("click",function(){
-  if(me.isHost){
-    saveFixedRoom(true);
-    leaveAsHostThen(function(){cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons()});
-  }else{
-    storeSet("pulsoGuestRoom",null);
-    cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
-  }
+  if(me.isHost)saveFixedRoom(true);else storeSet("pulsoGuestRoom",null);
+  leaveRoomCleanup();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
 });
 $("btnDeleteRoom").addEventListener("click",deleteFixedRoom);
 $("btnDeleteRoomHome").addEventListener("click",deleteFixedRoom);
@@ -1708,7 +1610,7 @@ $("btnBot").addEventListener("click",function(){
 $("btnEndGame").addEventListener("click",function(){
   $("pauseMenu").classList.remove("on");
   if(!me.isHost)return;
-  phase="end";stopBots();broadcast({t:"end",players:snapshot()});showEnd();
+  phase="end";stopBots();broadcast({t:"end",players:snapshot()});publishRoomState();showEnd();
 });
 $("btnRematch").addEventListener("click",function(){$("end").classList.remove("on");if(me.isHost)startGame()});
 $("btnBackLobby").addEventListener("click",function(){
@@ -1725,7 +1627,7 @@ function renderLobby(){
   $("plist").innerHTML=list.map(function(p){
     return '<li><span class="av" style="background:'+safeColor(p.color)+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>'+esc(p.name)+
       (p.id===me.id?' <span style="color:#8fa8c9">(você)</span>':'')+
-      (p.id===hostId?'<span class="tag">👑 DONO DA SALA</span>':(p.bot?'<span class="tag">TREINO</span>':''))+'</li>';
+      (p.id===hostId?'<span class="tag">👑 DONO DA SALA</span>':(p.bot?'<span class="tag">TREINO</span>':(p.provisional?'<span class="tag">ENTRANDO…</span>':'')))+'</li>';
   }).join("");
   drawMap($("lobbyMap"),true);
   renderHostLine();
@@ -1969,13 +1871,8 @@ $("btnFullscreen").addEventListener("click",function(){
 $("btnQuitGame").addEventListener("click",function(){
   $("pauseMenu").classList.remove("on");
   exitFullscreen();
-  if(me.isHost){
-    saveFixedRoom(true);
-    leaveAsHostThen(function(){cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons()});
-  }else{
-    storeSet("pulsoGuestRoom",null);
-    cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
-  }
+  if(me.isHost)saveFixedRoom(true);else storeSet("pulsoGuestRoom",null);
+  leaveRoomCleanup();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
 });
 $("btnEnterGame").addEventListener("click",function(){
   $("enterOverlay").classList.remove("on");
@@ -2026,7 +1923,7 @@ function lockTarget(){
   var mine=players[me.id]||{x:me.x,y:me.y,id:me.id};
   var best=null,bestDiff=1e9;
   playerList().forEach(function(t){
-    if(t.id===me.id||!t.alive||t.hidden)return;
+    if(t.id===me.id||!t.alive||t.hidden||t.provisional)return;
     var dx=t.x-mine.x,dy=t.y-mine.y,dist=Math.sqrt(dx*dx+dy*dy);
     var diff=dist<0.04?0:angDiff(me.heading,angleTo(mine,t));
     if(diff<bestDiff){bestDiff=diff;best=t}
@@ -2066,7 +1963,7 @@ var DRONE_SVG='<svg class="drone" viewBox="0 0 100 100" aria-hidden="true">'
   +'<circle cx="92" cy="84" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/></svg>';
 var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-hidden="true">'
   /* sombra no chão */
-  +'<ellipse cx="60" cy="188" rx="34" ry="7" fill="#000" opacity=".45"/>'
+  +'<ellipse cx="60" cy="189" rx="42" ry="7.5" fill="#000" opacity=".62"/>'
   /* pernas: calça com joelheira, botas */
   +'<path d="M47 104 L42 150 L40 178 L55 178 L57 140 L59 112 Z" fill="#1b2440" stroke="#0a0f22" stroke-width="2.5"/>'
   +'<path d="M73 104 L79 148 L82 178 L67 178 L64 140 L62 112 Z" fill="#141c33" stroke="#0a0f22" stroke-width="2.5"/>'
@@ -2139,15 +2036,36 @@ function renderBots(){
     if(Math.abs(diff)<=70){
       var left=50+(diff/70)*46;
       var dist=Math.sqrt(Math.pow(bot.x-mine.x,2)+Math.pow(bot.y-mine.y,2));
-      var scale=Math.max(.65,Math.min(1.35,1.25-dist));
       var hearts="";for(var i=0;i<HPMAX;i++)hearts+='<span class="'+(i<bot.hp?"":"off")+'">♥</span>';
       var pct=aiming?Math.min(100,100-(aim.until-Date.now())/(aim.aimMs||BOT_AIM_MS)*100):0;
-      html+='<div class="botTarget'+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+'" style="left:'+left+'%;top:44%;transform:translate(-50%,-50%) scale('+scale.toFixed(2)+')">'
-        +botSvg(bot.model)
-        +'<div class="bname">'+esc(bot.name)+(aiming?" — MIRANDO!":(bot.hidden?" — escondido":""))+'</div>'
+      var labels='<div class="bname">'+esc(bot.name)+(aiming?" — MIRANDO!":(bot.hidden?" — escondido":""))+'</div>'
         +'<div class="bdiff">'+(BOT_DIFF[bot.diff]||BOT_DIFF.medio).label+(bot.hidden?" · atrás da parede (simulação)":"")+'</div>'
         +'<div class="bhp">'+hearts+'</div>'
-        +'<div class="charge"><i style="width:'+pct+'%"></i></div></div>';
+        +'<div class="charge"><i style="width:'+pct+'%"></i></div>';
+      if(bot.model==="humanoide"||bot.model==="robo"){
+        /* Em pé NO CHÃO, altura ~1,70m: os pés ancoram no piso abaixo
+           da linha do horizonte (mira) e a escala sai da distância —
+           perto = grande com pés embaixo; longe = pequeno com pés
+           perto do horizonte. Sem flutuar: nada de sobe-e-desce. */
+        var landscapeNow=forceLandscape||window.innerWidth>window.innerHeight;
+        var vfov=landscapeNow?40:62;                 /* campo vertical aprox. */
+        var horizon=landscapeNow?50:46;              /* altura da mira (%) */
+        var distM=Math.max(1.4,dist*12);             /* mapa ~12m: dist. em metros */
+        var feetPct=horizon+Math.atan(1.55/distM)*180/Math.PI/vfov*100;
+        var headPct=horizon-Math.atan(0.15/distM)*180/Math.PI/vfov*100;
+        feetPct=Math.min(96,feetPct);
+        var viewH=forceLandscape?window.innerWidth:window.innerHeight;
+        var figH=Math.max(70,(feetPct-headPct)/100*viewH);
+        var gscale=Math.max(.38,Math.min(2.4,figH/196));
+        html+='<div class="botTarget grounded'+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+'" style="left:'+left+'%;top:'+feetPct.toFixed(1)+'%;transform:translate(-50%,-100%) scale('+gscale.toFixed(2)+');transform-origin:50% 100%">'
+          +labels+botSvg(bot.model)
+          +'<div class="groundShadow"></div></div>';
+      }else{
+        /* drone voa de verdade: fica na altura da mira */
+        var scale=Math.max(.65,Math.min(1.35,1.25-dist));
+        html+='<div class="botTarget'+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+'" style="left:'+left+'%;top:44%;transform:translate(-50%,-50%) scale('+scale.toFixed(2)+')">'
+          +botSvg(bot.model)+labels+'</div>';
+      }
     }else{
       var side=diff>0?"right":"left";
       html+='<div class="botEdge '+side+'"><div class="arr">'+(diff>0?"▶":"◀")+'</div>'
@@ -2195,138 +2113,125 @@ function showEnd(){
   beep(880,.25);buzz([80,50,80]);
 }
 
-/* ---------- diagnóstico: 2 jogadores simulados, fluxo EXATO do convite ----------
-   1) dono gera endereço novo e registra no servidor principal;
-   2) só depois da confirmação (OPEN) monta o convite ?sala=CODIGO&dono=PEERID;
-   3) convidado lê o dono= do link e chama DIRETO nesse endereço.
-   É o mesmo caminho de um convidado de verdade na v20dez-3. */
+/* ---------- diagnóstico: 2 jogadores simulados no transporte MQTT ----------
+   Mesmo caminho de verdade na v20dez-4: o convidado simulado entra
+   PRIMEIRO (lobby + presença retida + join), o dono simulado chega
+   depois, adota o convidado e publica o estado retido da sala; o
+   convidado sincroniza. Brokers em paralelo (443 primeiro), igual ao jogo. */
 $("btnDiag").addEventListener("click",function(){
   var out=$("diagOut");
-  out.textContent="Testando o fluxo exato do convite: dono registra endereço novo, convite leva ?sala=&dono=endereço, convidado chama direto nesse endereço…";
-  var code=genCode(),t0=Date.now(),done=false,stage="registrando endereço do dono simulado",closers=[],simHostAddress="";
+  out.textContent="Testando com 2 jogadores simulados no transporte novo (MQTT/WSS, 443 primeiro): convidado entra no lobby primeiro, dono chega depois e sincroniza…";
+  var code=genCode(),t0=Date.now(),done=false,stage="conectando o convidado simulado",closers=[],seen={};
+  var hostIdSim="host-"+code.toLowerCase(),guestIdSim="g-sim"+Math.random().toString(36).slice(2,8);
+  var guestBrokers={},hostBrokers={},guestInLobby=false,hostSawGuest=false;
+  function topicSim(sfx){return "pulso-neon/v4/"+code.toLowerCase()+"/"+sfx}
+  var retryTimers=[];
   function finish(ok,msg){
     if(done)return;done=true;
+    retryTimers.forEach(function(t){clearInterval(t)});
     out.textContent=(ok?"✅ ":"❌ ")+msg;
     closers.forEach(function(f){try{f()}catch(e){}});
   }
-  setTimeout(function(){finish(false,"Tempo esgotado (30s): os jogadores simulados não conectaram. Travou em: "+stage+".")},30000);
-
-  /* um par dono/convidado sobre um transporte qualquer.
-     bus: {hostSend(msg), guestSend(msg), onHostMsg, onGuestMsg} com
-     msg unificada {kind:'offer'|'answer'|'ice', sdp, candidate} */
-  function simPair(transport,bus){
-    var hostPc=new RTCPeerConnection(rtcConfig()),guestPc2=new RTCPeerConnection(rtcConfig());
-    var hostQ=[],guestQ=[],hostRemote=false,guestRemote=false,answerSdp=null,offerSdp=null,offerTimer=null;
-    closers.push(function(){try{hostPc.close()}catch(e){}try{guestPc2.close()}catch(e){}if(offerTimer)clearInterval(offerTimer)});
-    hostPc.onicecandidate=function(e){if(e.candidate)bus.hostSend({kind:"ice",candidate:e.candidate})};
-    hostPc.ondatachannel=function(e){
-      e.channel.onmessage=function(ev){
-        var m;try{m=JSON.parse(ev.data)}catch(err){return}
-        if(m.t==="join")e.channel.send(JSON.stringify({t:"welcome",players:2}));
-      };
-    };
-    guestPc2.onicecandidate=function(e){if(e.candidate)bus.guestSend({kind:"ice",candidate:e.candidate})};
-    var ch=guestPc2.createDataChannel("pulso");
-    ch.onopen=function(){stage="canal aberto ("+transport+"), entrando";ch.send(JSON.stringify({t:"join",name:"Simulado 2",guestId:"sim2"}))};
-    ch.onmessage=function(ev){
-      var m;try{m=JSON.parse(ev.data)}catch(err){return}
-        if(m.t==="welcome")finish(true,"Fluxo do convite OK! Dono registrou o endereço "+simHostAddress+", o convite levou ?sala="+code+"&dono="+simHostAddress+", o convidado chamou direto nesse endereço e entrou em "+((Date.now()-t0)/1000).toFixed(1)+"s.");
-    };
-    bus.onHostMsg=function(m){
-      if(m.kind==="offer"){
-        if(answerSdp){bus.hostSend({kind:"answer",sdp:answerSdp});return}
-        if(hostRemote)return;
-        hostRemote=true;stage="dono simulado respondendo ("+transport+")";
-        hostPc.setRemoteDescription({type:"offer",sdp:m.sdp}).then(function(){
-          hostQ.forEach(function(c){hostPc.addIceCandidate(c).catch(function(){})});hostQ=[];
-          return hostPc.createAnswer();
-        }).then(function(ans){
-          return hostPc.setLocalDescription(ans).then(function(){
-            answerSdp=ans.sdp;bus.hostSend({kind:"answer",sdp:ans.sdp});
-          });
-        }).catch(function(){});
-      }else if(m.kind==="ice"){
-        if(hostRemote)hostPc.addIceCandidate(m.candidate).catch(function(){});
-        else hostQ.push(m.candidate);
-      }
-    };
-    bus.onGuestMsg=function(m){
-      if(m.kind==="answer"&&!guestRemote){
-        guestRemote=true;stage="abrindo canal direto ("+transport+")";
-        guestPc2.setRemoteDescription({type:"answer",sdp:m.sdp}).then(function(){
-          guestQ.forEach(function(c){guestPc2.addIceCandidate(c).catch(function(){})});guestQ=[];
-        }).catch(function(){});
-      }else if(m.kind==="ice"){
-        if(guestRemote)guestPc2.addIceCandidate(m.candidate).catch(function(){});
-        else guestQ.push(m.candidate);
-      }
-    };
-    function sendOffer(){if(!done&&offerSdp){stage="chamando o dono simulado ("+transport+")";bus.guestSend({kind:"offer",sdp:offerSdp})}}
-    bus.sendOffer=sendOffer;
-    guestPc2.createOffer().then(function(off){
-      return guestPc2.setLocalDescription(off).then(function(){
-        offerSdp=off.sdp;sendOffer();
-        offerTimer=setInterval(sendOffer,5000);
+  setTimeout(function(){
+    finish(false,"Tempo esgotado (35s): os jogadores simulados não sincronizaram. Travou em: "+stage+
+      ". Servidores do convidado: "+Object.keys(guestBrokers).join(", ")+
+      " · do dono: "+Object.keys(hostBrokers).join(", ")+".");
+  },35000);
+  function simClient(who,id,onMsg,onReady){
+    BROKERS.forEach(function(b){
+      var c=mqttClient(b.url,
+        {clientId:"pulso-sim-"+Math.random().toString(36).slice(2,10),
+         willTopic:topicSim("presence/"+id),willPayload:""},
+        onMsg,
+        function(){
+          (who==="guest"?guestBrokers:hostBrokers)[brokerShort(b.url)]=c;
+          ["state","events","inbox","presence/#"].forEach(function(sfx){c.subscribe(topicSim(sfx))});
+          onReady(c,b);
+        },
+        function(){});
+      closers.push(function(){
+        try{c.publish(topicSim("presence/"+id),"",{retain:true,qos:1})}catch(e){}
+        if(who==="host")try{c.publish(topicSim("state"),"",{retain:true,qos:1})}catch(e){}
+        setTimeout(function(){c.close()},250);
       });
-    }).catch(function(){});
-    return bus;
+    });
   }
-
-  /* principal: PeerJS, pelo link do convite */
-  (function(){
-    var hostAddress=newHostPeerId(code);           /* endereço real, gerado agora */
-    var guestId="pulso-neon-guest-sim"+Math.random().toString(36).slice(2,8);
-    var connId="dc_sim"+Math.random().toString(36).slice(2,8);
-    var targetId="",hostClient=null,guestClient=null;
-    var bus={onHostMsg:null,onGuestMsg:null,sendOffer:null,
-      hostSend:function(m){
-        if(!hostClient||!hostClient.open)return;
-        if(m.kind==="answer")hostClient.send({type:"ANSWER",dst:guestId,payload:{sdp:{type:"answer",sdp:m.sdp},connectionId:connId,browser:"pulso"}});
-        else if(m.kind==="ice")hostClient.send({type:"CANDIDATE",dst:guestId,payload:{candidate:m.candidate,connectionId:connId}});
-      },
-      guestSend:function(m){
-        if(!guestClient||!guestClient.open||!targetId)return;
-        if(m.kind==="offer")guestClient.send({type:"OFFER",dst:targetId,payload:{sdp:{type:"offer",sdp:m.sdp},type:"data",connectionId:connId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
-        else if(m.kind==="ice")guestClient.send({type:"CANDIDATE",dst:targetId,payload:{candidate:m.candidate,connectionId:connId}});
-      }};
-    simPair("principal (PeerJS 443)",bus);
-    hostClient=peerjsClient(hostAddress,function(m){
-      if(m.type==="OFFER"&&bus.onHostMsg)bus.onHostMsg({kind:"offer",sdp:m.payload.sdp.sdp||m.payload.sdp});
-      else if(m.type==="CANDIDATE"&&bus.onHostMsg)bus.onHostMsg({kind:"ice",candidate:m.payload.candidate});
-    },function(){
-      /* registro CONFIRMADO: só agora o convite nasce, com o endereço dentro */
-      simHostAddress=hostAddress;
-      var invite=location.href.split("#")[0].split("?")[0]+"?sala="+code+"&dono="+encodeURIComponent(hostAddress);
-      var parsed=invite.match(/[?&]dono=([A-Za-z0-9_-]{8,80})/);
-      targetId=parsed?decodeURIComponent(parsed[1]):"";
-      stage="endereço confirmado ("+hostAddress+"), convidado chamando pelo dono= do link";
-      guestClient=peerjsClient(guestId,function(m){
-        if(m.type==="ANSWER"&&bus.onGuestMsg)bus.onGuestMsg({kind:"answer",sdp:m.payload.sdp.sdp||m.payload.sdp});
-        else if(m.type==="CANDIDATE"&&bus.onGuestMsg)bus.onGuestMsg({kind:"ice",candidate:m.payload.candidate});
-        else if(m.type==="EXPIRE")stage="servidor não achou o endereço "+targetId;
-      },function(){if(bus.sendOffer)bus.sendOffer()},function(why){stage="convidado simulado: "+why});
-      if(bus.sendOffer)bus.sendOffer();
-    },function(why){stage="dono simulado não registrou endereço: "+why});
-    closers.push(function(){if(hostClient)hostClient.close();if(guestClient)guestClient.close()});
-  })();
+  function pubAll(map,sfx,obj,opts){
+    obj.mid=obj.from+"-"+Math.random().toString(36).slice(2,8);obj.ts=Date.now();
+    Object.keys(map).forEach(function(k){map[k].publish(topicSim(sfx),JSON.stringify(obj),opts||{qos:1})});
+  }
+  /* 1) convidado entra no lobby primeiro (dono ainda fora) */
+  simClient("guest",guestIdSim,function(t,payload){
+    if(!payload)return;
+    var m;try{m=JSON.parse(payload)}catch(e){return}
+    if(!m||seen[m.mid])return;seen[m.mid]=1;
+    if(t===topicSim("state")&&m.from===hostIdSim&&Array.isArray(m.players)&&
+       m.players.some(function(p){return p.id===guestIdSim})){
+      finish(true,"Transporte novo OK! O convidado simulado entrou no lobby da sala "+code+
+        " com o dono fora, o dono chegou depois e sincronizou em "+((Date.now()-t0)/1000).toFixed(1)+
+        "s. Servidores: convidado ["+Object.keys(guestBrokers).join(", ")+"] · dono ["+
+        Object.keys(hostBrokers).join(", ")+"].");
+    }
+  },function(c,b){
+    if(!guestInLobby){
+      guestInLobby=true;stage="convidado no lobby, aguardando o dono simulado";
+      setTimeout(startHost,1200);
+    }
+    function announce(){
+      c.publish(topicSim("presence/"+guestIdSim),
+        JSON.stringify({kind:"presence",from:guestIdSim,name:"Simulado 2",role:"guest",online:true,ts:Date.now()}),
+        {retain:true,qos:1});
+      c.publish(topicSim("inbox"),
+        JSON.stringify({kind:"inbox",t:"join",from:guestIdSim,name:"Simulado 2",ts:Date.now(),
+          mid:guestIdSim+"-"+Math.random().toString(36).slice(2,8)}),{qos:1});
+    }
+    announce();
+    retryTimers.push(setInterval(announce,3000));
+  });
+  /* 2) dono chega depois, adota o convidado e publica o estado retido */
+  var hostStarted=false;
+  function startHost(){
+    if(hostStarted||done)return;hostStarted=true;
+    stage="conectando o dono simulado";
+    simClient("host",hostIdSim,function(t,payload){
+      if(!payload)return;
+      var m;try{m=JSON.parse(payload)}catch(e){return}
+      if(!m||seen["h"+m.mid])return;seen["h"+m.mid]=1;
+      var isGuestPresence=t===topicSim("presence/"+guestIdSim)&&m.from===guestIdSim;
+      var isJoin=t===topicSim("inbox")&&m.t==="join"&&m.from===guestIdSim;
+      if((isGuestPresence||isJoin)&&!hostSawGuest){
+        hostSawGuest=true;stage="dono adotou o convidado, publicando estado retido";
+        pubAll(hostBrokers,"presence/"+hostIdSim,
+          {kind:"presence",from:hostIdSim,name:"Simulado 1",role:"host",online:true},{retain:true,qos:1});
+        pubAll(hostBrokers,"state",
+          {kind:"state",from:hostIdSim,hostId:hostIdSim,hostName:"Simulado 1",roomName:"",phase:"lobby",
+           seq:1,epoch:1,players:[
+             {id:hostIdSim,name:"Simulado 1",x:.5,y:.5,heading:0,hp:3,score:0,alive:true,bot:false,color:COLORS[0]},
+             {id:guestIdSim,name:"Simulado 2",x:.6,y:.6,heading:0,hp:3,score:0,alive:true,bot:false,color:COLORS[1]}]},
+          {retain:true,qos:1});
+      }
+    },function(c,b){
+      c.publish(topicSim("presence/"+hostIdSim),
+        JSON.stringify({kind:"presence",from:hostIdSim,name:"Simulado 1",role:"host",online:true,ts:Date.now()}),
+        {retain:true,qos:1});
+    });
+  }
 });
 /* ---------- convite pela URL / sala fixa / reentrada automática ---------- */
 (function(){
   refreshDeleteButtons();
   var m=location.search.match(/[?&]sala=([A-Za-z0-9]{6})/);
-  var dm=location.search.match(/[?&]dono=([A-Za-z0-9_-]{8,80})/);
   var fixed=fixedRoom();
   if(m&&(!fixed||m[1].toUpperCase()!==fixed.code)){
-    /* convite de outra sala tem prioridade sobre reabrir a minha;
-       o dono= guarda o endereço exato pra chamar direto nele */
-    if(dm){pendingInviteHostPeerId=decodeURIComponent(dm[1]);pendingInviteCode=m[1].toUpperCase()}
+    /* convite de outra sala tem prioridade sobre reabrir a minha.
+       O link é só ?sala=CODIGO (links antigos com &dono= também abrem). */
     $("codeIn").value=m[1].toUpperCase();
     var g0=storeGet("pulsoGuestRoom");
     if(g0&&g0.code===m[1].toUpperCase()&&g0.name){
       $("nome").value=g0.name;
-      $("statusHome").textContent="Convite para a sala "+g0.code+". Aperta ENTRAR pra entrar — ou CRIAR pra abrir a tua sala.";
+      $("statusHome").textContent="Convite para a sala "+g0.code+". Aperta ENTRAR pra ir pro lobby — mesmo se o dono estiver fora do jogo na hora.";
     }else{
-      $("statusHome").textContent="Convite recebido para a sala "+m[1].toUpperCase()+(dm?" (com o endereço do dono no link)":"")+"! Põe seu nome e aperta ENTRAR.";
+      $("statusHome").textContent="Convite recebido para a sala "+m[1].toUpperCase()+"! Põe seu nome e aperta ENTRAR — você entra no lobby mesmo se o dono estiver fora do jogo na hora.";
       $("nome").focus();
     }
     return;
@@ -2340,11 +2245,9 @@ $("btnDiag").addEventListener("click",function(){
   if(fixed){$("nome").value=fixed.name||"";$("roomName").value=fixed.roomName||""}
   var g=storeGet("pulsoGuestRoom");
   if(g&&g.code&&g.name&&!fixed){
-    /* NÃO busca sozinho (era isso que travava a tela inicial procurando
-       dono de sala antiga): só deixa o código preenchido pra quem quiser */
+    /* NÃO entra sozinho: só deixa o código preenchido pra quem quiser */
     $("nome").value=g.name;$("codeIn").value=g.code;
-    if(validPeerId(g.dono)){pendingInviteHostPeerId=g.dono;pendingInviteCode=g.code}
-    $("statusHome").textContent="Sala anterior: "+g.code+". Aperta ENTRAR pra voltar nela, ou CRIAR / ABRIR MINHA SALA pra abrir a tua.";
+    $("statusHome").textContent="Sala anterior: "+g.code+". Aperta ENTRAR pra voltar pro lobby dela, ou CRIAR / ABRIR MINHA SALA pra abrir a tua.";
   }
 })();
 })();
