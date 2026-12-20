@@ -80,7 +80,7 @@
   .mapdir{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #fff;transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 0 4px #00e5ff)}
   .maplbl{position:absolute;transform:translate(-50%,0);font-size:11px;font-weight:800;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
   /* ---------- GAME ---------- */
-  /* v20dez-11: altura = viewport DINÂMICA (dvh). Com inset:0 a tela do
+  /* v20dez-12: altura = viewport DINÂMICA (dvh). Com inset:0 a tela do
      jogo podia passar da área visível (barra do navegador / navegação
      do Android) e os botões de baixo ficavam escondidos/cortados.
      dvh acompanha a área que dá pra ver, em pé e deitado. */
@@ -116,7 +116,7 @@
      discreto no canto (a faixa grande RECALIBRAR saiu da tela a
      pedido do Brian). O texto de status fica no title/aria-label e
      o botão grande continua no lobby e no menu de pausa. */
-  #calibBar{position:absolute;left:12px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;display:none}
+  #calibBar{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;display:none}
   #calibBar.on{display:block}
   #calibBar span{display:none}
   #calibBar button{width:46px;height:46px;min-height:46px;border-radius:50%;border:1.5px solid #ff2d9588;background:#1a0530cc;color:#fff;font-size:20px;line-height:1;padding:0;box-shadow:0 0 12px #ff2d9544;backdrop-filter:blur(4px)}
@@ -133,7 +133,7 @@
   #beam{position:absolute;left:50%;top:46%;width:5px;height:34vh;margin-left:-2.5px;background:linear-gradient(#fff,#00e5ff,transparent);border-radius:4px;box-shadow:0 0 16px #00e5ff;opacity:0;z-index:3;pointer-events:none;transform-origin:bottom}
   #beam.go{animation:beam .22s ease-out}
   @keyframes beam{0%{opacity:1;transform:scaleY(.2)}30%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
-  #minimap{position:absolute;left:12px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:14px;border:1px solid #00e5ff66;background:#050a1ed9;z-index:5;overflow:hidden}
+  #minimap{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:14px;border:1px solid #00e5ff66;background:#050a1ed9;z-index:5;overflow:hidden}
   #fireBtn{position:absolute;right:18px;bottom:calc(46px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;border:3px solid #ff7ab8;background:radial-gradient(circle at 50% 38%,#ff5cae,#c2185b 70%);color:#fff;font-family:Orbitron,sans-serif;font-weight:800;font-size:19px;letter-spacing:1px;box-shadow:0 0 28px #ff2d9588;z-index:6}
   #fireBtn:active{transform:scale(.94)}
   #fireBtn.reloading{filter:saturate(.35) brightness(.85);font-size:15px}
@@ -165,10 +165,15 @@
   #dmg{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 40%,#ff003388 100%);opacity:0;pointer-events:none;z-index:8}
   #dmg.go{animation:dmg .55s ease-out}
   @keyframes dmg{15%{opacity:1}100%{opacity:0}}
-  .gamebtns{position:absolute;left:12px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;z-index:6}
+  .gamebtns{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;z-index:6}
   .gamebtns button{background:#050a1ed9;color:#cfe6ff;border:1px solid #2a3c7d;border-radius:12px;padding:10px 13px;font-weight:800;font-size:15px}
+  /* v20dez-12: botões do canto inferior esquerdo (pausa, DEITADO,
+     🎯 e mapinha) subiram 40px com margem segura — a barra de
+     navegação/gesto do Android em tela cheia ainda cortava os de
+     baixo mesmo com dvh + safe-area. Vale em pé, deitado e no
+     modo deitado forçado. Câmera/resolução NÃO foram tocadas. */
   /* abinha de pausa (único botão extra na partida) */
-  #btnPause{position:absolute;left:12px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;background:#050a1ed9;color:#cfe6ff;border:1px solid #2a3c7d;font-size:20px;z-index:6}
+  #btnPause{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;background:#050a1ed9;color:#cfe6ff;border:1px solid #2a3c7d;font-size:20px;z-index:6}
   #pauseMenu{position:fixed;inset:0;background:#05070fd9;z-index:30;display:none;place-items:center;padding:20px}
   #pauseMenu.on{display:grid}
   #pauseMenu .box{width:min(94vw,400px);max-height:94dvh;overflow:auto;background:#0d1430;border:1px solid #24356e;border-radius:20px;padding:22px}
@@ -229,15 +234,15 @@
     #flash{bottom:calc(min(34vw,250px)*.722 - 60px);width:92px}
     #beam{top:50%}
     #fireBtn{width:92px;height:92px;font-size:16px;right:16px;bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #minimap{width:92px;height:92px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #btnPause{width:46px;height:46px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #btnRotate{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #minimap{width:92px;height:92px;bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #btnPause{width:46px;height:46px;bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #btnRotate{bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .botTarget .drone{width:70px;height:70px}
     .botTarget .drone.humanoidFigure{width:84px;height:auto}
     #btnRotate{display:none}
     .botEdge{top:50%;max-width:88px;padding:7px 6px;font-size:12px}
     #aimWarn{top:12%;font-size:15px;padding:9px 12px}
-    #calibBar{left:66px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #calibBar{left:calc(66px + env(safe-area-inset-left,0px));bottom:calc(50px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #calibBar button{width:46px;height:46px}
     #msg{top:31%;font-size:20px}
     #camWarn{top:calc(150px + env(safe-area-inset-top,0px))}
@@ -249,9 +254,9 @@
   #hostAddrLine{text-align:center;font-weight:700;font-size:12.5px;line-height:1.45;color:#8fa8c9;margin:-8px 0 14px;padding:0 8px;overflow-wrap:anywhere;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace}
   #connStatus.ok{border-color:#25d366;background:#0e2a1a;color:#d8ffe6}
   #hostStatusLine{text-align:center;font-weight:800;font-size:16px;color:#cfe6ff;margin:-6px 0 14px}
-  #btnRotate{position:absolute;left:74px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:44px;padding:0 14px;border-radius:999px;background:#050a1ed9;color:#9fefff;border:1.5px solid #00e5ff88;font-weight:800;font-size:14px;z-index:6}
-  .botTarget .drone.humanoidFigure{width:118px;height:auto;display:block;margin:0 auto;animation:humanSway 1.6s ease-in-out infinite;transform-origin:50% 100%}
-  @keyframes humanSway{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+  #btnRotate{position:absolute;left:calc(74px + env(safe-area-inset-left,0px));bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:44px;padding:0 14px;border-radius:999px;background:#050a1ed9;color:#9fefff;border:1.5px solid #00e5ff88;font-weight:800;font-size:14px;z-index:6}
+  .botTarget .drone.humanoidFigure{width:118px;height:auto;display:block;margin:0 auto;animation:humanSway .8s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes humanSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
   .botTarget.aiming .drone.humanoidFigure{animation:humanSway .45s ease-in-out infinite}
   .botTarget.grounded{transition:left .12s linear,top .12s linear}
   .groundShadow{width:104px;height:20px;margin:-13px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,#000c 0%,#0007 55%,transparent 72%)}
@@ -268,9 +273,9 @@
   body.force-landscape #flash{bottom:calc(min(34dvh,250px)*.722 - 60px);width:92px}
   body.force-landscape #beam{top:50%}
   body.force-landscape #fireBtn{width:92px;height:92px;font-size:16px;right:16px;bottom:34px}
-  body.force-landscape #minimap{width:92px;height:92px;bottom:88px}
-  body.force-landscape #btnPause{width:46px;height:46px;bottom:14px}
-  body.force-landscape #btnRotate{bottom:16px}
+  body.force-landscape #minimap{width:92px;height:92px;bottom:124px}
+  body.force-landscape #btnPause{width:46px;height:46px;bottom:50px}
+  body.force-landscape #btnRotate{bottom:52px}
   body.force-landscape .botTarget .drone{width:70px;height:70px}
   body.force-landscape .botTarget .drone.humanoidFigure{width:84px;height:auto}
   body.force-landscape .botEdge{top:50%;max-width:88px;padding:7px 6px;font-size:12px}
@@ -280,7 +285,7 @@
   body.force-landscape #aimHint{bottom:118px;width:min(88dvh,380px)}
   body.force-landscape #camWarn{width:min(92dvh,560px)}
   body.force-landscape #aimWarn{width:min(92dvh,420px)}
-  body.force-landscape #calibBar{left:66px;bottom:14px}
+  body.force-landscape #calibBar{left:66px;bottom:50px}
   body.force-landscape #calibBar button{width:46px;height:46px}
   body.force-landscape #msg{width:92dvh}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -293,7 +298,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-11</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-12</span></p>
   </div>
 
   <div class="card" id="profileBar">
@@ -406,7 +411,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-11</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-12</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -607,7 +612,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-11</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-12</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
@@ -831,9 +836,10 @@ function inviteLink(){
 }
 function ensureAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}catch(e){return null}}
 function beep(f,d,type){var ctx=ensureAudio();if(!ctx)return;try{var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(d||.15));o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(d||.15))}catch(e){}}
-/* Som de tiro REALISTA sintetizado (v20dez-11, sem arquivo externo) —
-   pedido do Brian: som de tiro de verdade, não laser nem "estouro de
-   desenho". Um disparo real dentro de casa tem, nesta ordem:
+/* Som de tiro REALISTA sintetizado (v20dez-12, sem arquivo externo
+   nem de terceiros — só o TIMBRE da referência que o Brian mandou:
+   tiro SECO, FORTE e CURTO, estampido seco sem cauda longa).
+   Um disparo assim tem, nesta ordem:
    1) estalo supersônico: transiente agudíssimo de ~8ms;
    2) estampido da boca do cano: ruído "marrom" (grave, com corpo —
       ruído branco puro soa como chiado de TV) com o filtro fechando
@@ -857,7 +863,7 @@ function sfxShot(vol){
     if(!shotMaster){
       /* compressor leve: segura o pico sem achatar o estampido */
       var comp=ctx.createDynamicsCompressor();
-      comp.threshold.value=-9;comp.knee.value=12;comp.ratio.value=5;
+      comp.threshold.value=-12;comp.knee.value=8;comp.ratio.value=8;
       comp.attack.value=.0005;comp.release.value=.12;
       var mg=ctx.createGain();mg.gain.value=1;
       comp.connect(mg);mg.connect(ctx.destination);
@@ -879,13 +885,13 @@ function sfxShot(vol){
     if(!shotRoomIR){
       /* impulso de cômodo: ruído estéreo morrendo em ~0,55s, com as
          primeiras reflexões mais fortes (paredes perto) */
-      var irLen=Math.floor(ctx.sampleRate*.55);
+      var irLen=Math.floor(ctx.sampleRate*.35);
       shotRoomIR=ctx.createBuffer(2,irLen,ctx.sampleRate);
       for(var ch=0;ch<2;ch++){
         var id=shotRoomIR.getChannelData(ch),lpState=0;
         for(var n=0;n<irLen;n++){
           var tt=n/ctx.sampleRate;
-          var decay=Math.exp(-tt*9)*(tt<.012?tt/.012:1);
+          var decay=Math.exp(-tt*15)*(tt<.008?tt/.008:1);
           lpState+=.28*((Math.random()*2-1)-lpState);  /* eco abafado */
           id[n]=lpState*decay*1.6;
         }
@@ -893,7 +899,7 @@ function sfxShot(vol){
     }
     var out=ctx.createGain();out.gain.value=1;out.connect(shotMaster);
     /* eco do cômodo: uma parte do tiro vai pra convolução */
-    var wet=ctx.createGain();wet.gain.value=.16+.5*dist;
+    var wet=ctx.createGain();wet.gain.value=.07+.38*dist;
     var conv=ctx.createConvolver();conv.buffer=shotRoomIR;
     var wetLp=ctx.createBiquadFilter();wetLp.type="lowpass";
     wetLp.frequency.value=3200-2100*dist;
@@ -910,40 +916,40 @@ function sfxShot(vol){
     }
     /* 1) estalo inicial — some quando o tiro é de longe */
     var crack=noise(shotNoiseBuf,.05),bp=ctx.createBiquadFilter(),cg=ctx.createGain();
-    bp.type="bandpass";bp.frequency.value=(3600-2400*dist)*vary;bp.Q.value=.6;
-    env(cg,.9*v*(1-.85*dist),.001,.028+.03*dist);
+    bp.type="bandpass";bp.frequency.value=(4300-2600*dist)*vary;bp.Q.value=.5;
+    env(cg,1.15*v*(1-.85*dist),.0008,.018+.03*dist);
     crack.connect(bp);bp.connect(cg);cg.connect(out);
     /* 2) estampido: ruído marrom saturado, filtro fechando rápido */
     var blast=noise(shotBrownBuf,.45),lp=ctx.createBiquadFilter(),sh=ctx.createWaveShaper(),bg=ctx.createGain();
     lp.type="lowpass";lp.Q.value=.5;
     lp.frequency.setValueAtTime((5200-3800*dist)*vary,t);
-    lp.frequency.exponentialRampToValueAtTime(220,t+.13);
+    lp.frequency.exponentialRampToValueAtTime(300,t+.085);
     sh.curve=shotCurve;
-    env(bg,1.5*v,.002,.20+.18*dist);
+    env(bg,1.7*v,.0015,.125+.12*dist);
     blast.connect(lp);lp.connect(sh);sh.connect(bg);bg.connect(out);
     /* camada de ar do estampido (médio-agudo, morre em ~70ms) */
     var air=noise(shotNoiseBuf,.16),alp=ctx.createBiquadFilter(),ag=ctx.createGain();
     alp.type="lowpass";alp.Q.value=.4;
     alp.frequency.setValueAtTime((7500-5500*dist)*vary,t);
-    alp.frequency.exponentialRampToValueAtTime(600,t+.07);
-    env(ag,.55*v,.0015,.085+.06*dist);
+    alp.frequency.exponentialRampToValueAtTime(700,t+.045);
+    env(ag,.65*v,.001,.052+.05*dist);
     air.connect(alp);alp.connect(ag);ag.connect(out);
     /* 3) ressonância grave do cômodo + baque curto (sem tom eletrônico:
        ganho menor, queda rápida) */
-    [[118,40,.55],[205,88,.20]].forEach(function(o){
+    [[118,44,.38],[205,92,.13]].forEach(function(o){
       var osc=ctx.createOscillator(),og=ctx.createGain();
       osc.type="sine";
       osc.frequency.setValueAtTime(o[0]*vary,t);
       osc.frequency.exponentialRampToValueAtTime(o[1],t+.11);
-      env(og,o[2]*v*(1-.3*dist),.003,.17);
+      env(og,o[2]*v*(1-.3*dist),.002,.105);
       osc.connect(og);og.connect(out);osc.start(t);osc.stop(t+.22);
     });
     /* 4) clique mecânico da arma, ~45ms depois (só no teu tiro) */
     if(dist<.3){
       [0,.028].forEach(function(dly,idx){
-        var clk=noise(shotNoiseBuf,.03,dly+.042),hp=ctx.createBiquadFilter(),kg=ctx.createGain();
+        var clk=noise(shotNoiseBuf,.03,dly+.034),hp=ctx.createBiquadFilter(),kg=ctx.createGain();
         hp.type="highpass";hp.frequency.value=idx?2600:3400;
-        env(kg,(idx?.10:.14)*v,.001,.018,dly+.042);
+        env(kg,(idx?.07:.10)*v,.001,.014,dly+.034);
         clk.connect(hp);hp.connect(kg);kg.connect(out);
       });
     }
@@ -1222,7 +1228,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-11</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-12</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -1274,7 +1280,7 @@ function applySnapshot(list){
     var p=sanitizePlayer(raw);if(!p)return;
     /* no dono, preserva o estado interno do robô (não vai no snapshot) */
     if(old[p.id]){p._offlineSince=old[p.id]._offlineSince;p._firstSeenAt=old[p.id]._firstSeenAt}
-    if(me.isHost&&old[p.id]){p._aiming=old[p.id]._aiming;p._hiddenUntil=old[p.id]._hiddenUntil;p._lastSpawnRel=old[p.id]._lastSpawnRel;p._respawnPending=old[p.id]._respawnPending}
+    if(me.isHost&&old[p.id]){p._aiming=old[p.id]._aiming;p._hiddenUntil=old[p.id]._hiddenUntil;p._lastSpawnRel=old[p.id]._lastSpawnRel;p._respawnPending=old[p.id]._respawnPending;p._strafeDir=old[p.id]._strafeDir;p._strafeUntil=old[p.id]._strafeUntil;p._radial=old[p.id]._radial;p._nextDecision=old[p.id]._nextDecision;p._deathX=old[p.id]._deathX;p._deathY=old[p.id]._deathY}
     if(!p.bot&&p.id!==me.id&&!isOnlinePlayer(p)&&!p._offlineSince)p._offlineSince=Date.now();
     if(isOnlinePlayer(p)){delete p._offlineSince;p.offline=false}
     keep[p.id]=p;
@@ -1443,6 +1449,7 @@ function botDownEvent(name){
 function scheduleBotRespawn(bot){
   if(bot._respawnPending)return;
   bot._respawnPending=true;
+  bot._deathX=bot.x;bot._deathY=bot.y;   /* renasce LONGE daqui */
   broadcast({t:"botdown",botId:bot.id,botName:bot.name});
   botDownEvent(bot.name);
   respawnTimers[bot.id]=setTimeout(function(){
@@ -1472,16 +1479,29 @@ function scheduleBotRespawn(bot){
       if(realDist<.20)continue;
       var crowded=playerList().some(function(p){return p.id!==bot.id&&p.alive&&Math.sqrt(Math.pow(x-p.x,2)+Math.pow(y-p.y,2))<.12});
       if(crowded)continue;
+      /* nunca renascer onde morreu (era a queixa: morre e nasce no
+         mesmo canto) — exige distância real do local da morte */
+      if(typeof bot._deathX==="number"&&Math.sqrt(Math.pow(x-bot._deathX,2)+Math.pow(y-bot._deathY,2))<.28)continue;
       placed={x:x,y:y,rel:rel};
     }
-    if(!placed){ /* canto oposto ao último nascimento, nunca o mesmo */
-      var rel2=(typeof bot._lastSpawnRel==="number"?bot._lastSpawnRel+140:120)+(Math.random()*30-15);
-      var a2=(anchorHeading+rel2)*Math.PI/180;
-      placed={x:Math.min(.92,Math.max(.08,anchor.x+Math.sin(a2)*.32)),
-              y:Math.min(.92,Math.max(.08,anchor.y-Math.cos(a2)*.32)),rel:rel2};
+    if(!placed){ /* varredura completa: escolhe o ponto válido mais
+       longe do local da morte — sem clamp pra canto nenhum */
+      var best=null,bestScore=-1;
+      for(var rel3=-180;rel3<180;rel3+=15){
+        [.24,.32,.40].forEach(function(dd){
+          var a3=(anchorHeading+rel3)*Math.PI/180;
+          var x3=anchor.x+Math.sin(a3)*dd,y3=anchor.y-Math.cos(a3)*dd;
+          if(x3<.10||x3>.90||y3<.10||y3>.90)return;
+          var dDeath=(typeof bot._deathX==="number")?Math.sqrt(Math.pow(x3-bot._deathX,2)+Math.pow(y3-bot._deathY,2)):.5;
+          var score=dDeath+(typeof bot._lastSpawnRel==="number"?angDiff(rel3,bot._lastSpawnRel)/360*.2:0);
+          if(score>bestScore){bestScore=score;best={x:x3,y:y3,rel:rel3}}
+        });
+      }
+      placed=best||{x:.5,y:.5,rel:0};
     }
     bot.x=placed.x;bot.y=placed.y;bot._lastSpawnRel=placed.rel;
     bot.hp=HPMAX;bot.alive=true;bot.hidden=false;bot._aiming=false;
+    bot._strafeDir=Math.random()<.5?-1:1;bot._strafeUntil=0;bot._nextDecision=Date.now()+1800;
     bot.heading=angleTo(bot,anchor);
     broadcast({t:"botrespawn",botId:bot.id,botName:bot.name,x:bot.x,y:bot.y});
     botRespawnEvent(bot.name,bot.x,bot.y);
@@ -1505,6 +1525,7 @@ function placeBotsInFront(){
       var x=host.x+Math.sin(a)*dist,y=host.y-Math.cos(a)*dist;
       if(x<.07||x>.93||y<.07||y>.93)continue;
       if(Math.sqrt(Math.pow(x-host.x,2)+Math.pow(y-host.y,2))<.19)continue;
+      if(Math.sqrt(Math.pow(x-bot.x,2)+Math.pow(y-bot.y,2))<.15)continue;
       if(angDiff(angleTo(host,{x:x,y:y}),me.heading)>45)continue;
       placed={x:x,y:y,rel:spread};
     }
@@ -1570,40 +1591,72 @@ function botAimEvent(botId,botName,targetId,aimMs){
   }
   renderBots();
 }
+function moveBot(bot,near,cfg){
+  /* v20dez-12: andar de verdade, em passos curtos e frequentes
+     (a cada 450ms), com direção lateral PERSISTENTE por alguns
+     segundos — antes era um sorteio a cada 2,6s que se cancelava,
+     com pausa pra se esconder/mirar, e ele parecia parado no canto.
+     Mantém distância de combate do alvo e descola das bordas:
+     se o próximo passo sai do mapa, inverte o lado; se ainda sai,
+     anda rumo ao centro. Nunca fica preso num canto. */
+  var now=Date.now();
+  if(!bot._strafeDir||now>(bot._strafeUntil||0)){
+    bot._strafeDir=(bot._strafeDir? -bot._strafeDir : (Math.random()<.5?-1:1));
+    bot._strafeUntil=now+2400+Math.random()*2200;
+    bot._radial=(Math.random()-.5)*.5;
+  }
+  var dx=bot.x-near.x,dy=bot.y-near.y,dist=Math.sqrt(dx*dx+dy*dy)||.001;
+  var rx=dx/dist,ry=dy/dist;                 /* radial: alvo -> robô */
+  var radial=dist<.22?.85:(dist>.48?-.85:(bot._radial||0));
+  var step=cfg.speed*.32;                    /* médio: ~0,021 a cada 450ms */
+  function attempt(dir){
+    var vx=(-ry*dir)+(rx*radial),vy=(rx*dir)+(ry*radial);
+    var vl=Math.sqrt(vx*vx+vy*vy)||1;
+    return{x:bot.x+vx/vl*step,y:bot.y+vy/vl*step};
+  }
+  var nxt=attempt(bot._strafeDir);
+  if(nxt.x<.12||nxt.x>.88||nxt.y<.12||nxt.y>.88){
+    bot._strafeDir=-bot._strafeDir;
+    bot._strafeUntil=now+2400+Math.random()*2200;
+    nxt=attempt(bot._strafeDir);
+  }
+  if(nxt.x<.12||nxt.x>.88||nxt.y<.12||nxt.y>.88){
+    var cx=.5-bot.x,cy=.5-bot.y,cl=Math.sqrt(cx*cx+cy*cy)||1;
+    nxt={x:bot.x+cx/cl*step,y:bot.y+cy/cl*step};
+  }
+  bot.x=Math.min(.88,Math.max(.12,nxt.x));
+  bot.y=Math.min(.88,Math.max(.12,nxt.y));
+  bot.heading=angleTo(bot,near);
+}
 function startBots(){
   stopBots();
   if(!me.isHost)return;
+  playerList().filter(function(p){return p.bot}).forEach(function(bot){
+    if(!bot._nextDecision)bot._nextDecision=Date.now()+1800;
+  });
   botTimer=setInterval(function(){
     if(phase!=="game")return;
     playerList().filter(function(p){return p.bot&&p.alive}).forEach(function(bot){
-      if(bot._aiming)return;               // já está mirando: não anda nem mira outro
+      if(bot._aiming)return;               // mirando: parado só durante o aviso
       var cfg=BOT_DIFF[bot.diff]||BOT_DIFF.medio;
       var targets=playerList().filter(function(p){return p.id!==bot.id&&p.alive&&!p.bot&&(p.id===me.id||isOnlinePlayer(p))});
       if(!targets.length)targets=playerList().filter(function(p){return p.id!==bot.id&&p.alive});
-      /* se esconder (simulação): some parcialmente por uns segundos,
-         não atira e não pode ser acertado enquanto escondido */
-      if(bot.hidden){
-        if(Date.now()>bot._hiddenUntil){bot.hidden=false}
-        else return;
-      }else if(Math.random()<cfg.hide){
+      if(!targets.length)return;
+      var near=targets[0],now=Date.now();
+      if(bot.hidden&&now>bot._hiddenUntil)bot.hidden=false;
+      /* anda SEMPRE (inclusive escondido: reaparece em outro lugar);
+         só para enquanto mira, que é o aviso justo pro jogador */
+      moveBot(bot,near,cfg);
+      if(bot.hidden)return;
+      /* esconder/atirar continuam no ritmo de ~2,6s de antes */
+      if(now<(bot._nextDecision||0))return;
+      bot._nextDecision=now+2600;
+      if(Math.random()<cfg.hide){
         bot.hidden=true;
-        bot._hiddenUntil=Date.now()+1800+Math.random()*2200;
+        bot._hiddenUntil=now+1800+Math.random()*2200;
         return;
       }
-      /* andar pela casa (simulação no mapa): lateral + aproxima/afasta
-         em relação ao alvo, como quem se move entre os cômodos */
-      if(targets.length){
-        var near=targets[0];
-        var ang=Math.atan2(bot.y-near.y,bot.x-near.x);
-        var strafe=(Math.random()-.5)*2*cfg.speed;
-        var approach=(Math.random()-.42)*cfg.speed;   // tende a aproximar
-        bot.x+=Math.cos(ang+Math.PI/2)*strafe-Math.cos(ang)*approach;
-        bot.y+=Math.sin(ang+Math.PI/2)*strafe-Math.sin(ang)*approach;
-        bot.x=Math.min(.92,Math.max(.08,bot.x));
-        bot.y=Math.min(.92,Math.max(.08,bot.y));
-        bot.heading=angleTo(bot,near);
-      }
-      if(targets.length&&Math.random()<cfg.shoot){
+      if(Math.random()<cfg.shoot){
         var t=targets[Math.floor(Math.random()*targets.length)];
         bot.heading=angleTo(bot,t);
         var headingAtStart=(t.id===me.id)?me.heading:t.heading;
@@ -1632,7 +1685,7 @@ function startBots(){
       }
     });
     hostBroadcastState();
-  },2600);
+  },450);
 }
 function stopBots(){if(botTimer){clearInterval(botTimer);botTimer=null}}
 
@@ -3208,7 +3261,7 @@ function camFail(msg){
   w.classList.add("on");
 }
 function startCamera(force){
-  /* v20dez-11 (regressão da v10): câmera do jeito que funcionava.
+  /* v20dez-12 (regressão da v10): câmera do jeito que funcionava.
      - NENHUMA resolução forçada (sem width/height): o aparelho usa a
        câmera traseira na resolução natural dele;
      - se a câmera já está ligada e mostrando imagem, NÃO reinicia
@@ -3497,52 +3550,72 @@ function renderBots(){
   var box=$("bots");if(!box)return;
   if(phase!=="game"){box.innerHTML="";return}
   var mine=players[me.id]||{x:me.x,y:me.y};
-  var html="";
+  /* v20dez-12: elemento PERSISTENTE por robô. Antes o innerHTML era
+     refeito a cada giro da bússola: a animação de balanço reiniciava
+     sem parar e o humanoide parecia estátua no mesmo canto. Agora
+     só posição/estado mudam; o desenho só é refeito quando vida,
+     mira ou escondido mudam. */
+  var seen={};
   playerList().filter(function(p){return p.bot&&p.alive}).forEach(function(bot){
+    seen[bot.id]=1;
     var bearing=angleTo(mine,bot);
     var diff=signedDiff(bearing,me.heading);
     var aim=aimingBots[bot.id];
     var aiming=aim&&aim.until>Date.now();
+    var el=null;
+    for(var i=0;i<box.children.length;i++)
+      if(box.children[i].dataset.botId===bot.id)el=box.children[i];
     if(Math.abs(diff)<=70){
       var left=50+(diff/70)*46;
       var dist=Math.sqrt(Math.pow(bot.x-mine.x,2)+Math.pow(bot.y-mine.y,2));
-      var hearts="";for(var i=0;i<HPMAX;i++)hearts+='<span class="'+(i<bot.hp?"":"off")+'">♥</span>';
-      var pct=aiming?Math.min(100,100-(aim.until-Date.now())/(aim.aimMs||BOT_AIM_MS)*100):0;
+      var hearts="";for(var h=0;h<HPMAX;h++)hearts+='<span class="'+(h<bot.hp?"":"off")+'">♥</span>';
       var labels='<div class="bname">'+esc(bot.name)+(aiming?" — MIRANDO!":(bot.hidden?" — escondido":""))+'</div>'
         +'<div class="bdiff">'+(BOT_DIFF[bot.diff]||BOT_DIFF.medio).label+(bot.hidden?" · atrás da parede (simulação)":"")+'</div>'
         +'<div class="bhp">'+hearts+'</div>'
-        +'<div class="charge"><i style="width:'+pct+'%"></i></div>';
+        +'<div class="charge"><i></i></div>';
+      var cls,style,sig=bot.model+"|"+bot.hp+"|"+(aiming?1:0)+"|"+(bot.hidden?1:0)+"|"+bot.name+"|"+bot.diff;
       if(bot.model==="humanoide"||bot.model==="robo"){
-        /* Em pé NO CHÃO, altura ~1,70m: os pés ancoram no piso abaixo
-           da linha do horizonte (mira) e a escala sai da distância —
-           perto = grande com pés embaixo; longe = pequeno com pés
-           perto do horizonte. Sem flutuar: nada de sobe-e-desce. */
         var landscapeNow=forceLandscape||window.innerWidth>window.innerHeight;
-        var vfov=landscapeNow?40:62;                 /* campo vertical aprox. */
-        var horizon=landscapeNow?50:46;              /* altura da mira (%) */
-        var distM=Math.max(1.4,dist*12);             /* mapa ~12m: dist. em metros */
+        var vfov=landscapeNow?40:62;
+        var horizon=landscapeNow?50:46;
+        var distM=Math.max(1.4,dist*12);
         var feetPct=horizon+Math.atan(1.55/distM)*180/Math.PI/vfov*100;
         var headPct=horizon-Math.atan(0.15/distM)*180/Math.PI/vfov*100;
         feetPct=Math.min(96,feetPct);
         var viewH=forceLandscape?window.innerWidth:window.innerHeight;
         var figH=Math.max(70,(feetPct-headPct)/100*viewH);
         var gscale=Math.max(.38,Math.min(2.4,figH/196));
-        html+='<div class="botTarget grounded'+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+'" style="left:'+left+'%;top:'+feetPct.toFixed(1)+'%;transform:translate(-50%,-100%) scale('+gscale.toFixed(2)+');transform-origin:50% 100%">'
-          +labels+botSvg(bot.model)
-          +'<div class="groundShadow"></div></div>';
+        cls="botTarget grounded"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
+        style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%";
+        if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
+        el.className=cls;el.style.cssText=style;
+        if(el.dataset.sig!==sig){el.innerHTML=labels+botSvg(bot.model)+'<div class="groundShadow"></div>';el.dataset.sig=sig}
       }else{
-        /* drone voa de verdade: fica na altura da mira */
         var scale=Math.max(.65,Math.min(1.35,1.25-dist));
-        html+='<div class="botTarget'+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+'" style="left:'+left+'%;top:44%;transform:translate(-50%,-50%) scale('+scale.toFixed(2)+')">'
-          +botSvg(bot.model)+labels+'</div>';
+        cls="botTarget"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
+        style="left:"+left+"%;top:44%;transform:translate(-50%,-50%) scale("+scale.toFixed(2)+")";
+        if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
+        el.className=cls;el.style.cssText=style;
+        if(el.dataset.sig!==sig){el.innerHTML=botSvg(bot.model)+labels;el.dataset.sig=sig}
+      }
+      if(aiming){
+        var bar=el.querySelector(".charge i");
+        if(bar)bar.style.width=Math.min(100,100-(aim.until-Date.now())/(aim.aimMs||BOT_AIM_MS)*100)+"%";
       }
     }else{
       var side=diff>0?"right":"left";
-      html+='<div class="botEdge '+side+'"><div class="arr">'+(diff>0?"▶":"◀")+'</div>'
-        +esc(bot.name)+'<br>'+(aiming?"MIRANDO!":(bot.hidden?"escondido":"vira pra cá"))+'</div>';
+      var esig=side+"|"+(aiming?1:0)+"|"+(bot.hidden?1:0)+"|"+bot.name;
+      if(!el||el.dataset.kind!=="edge"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="edge";box.appendChild(el)}
+      el.className="botEdge "+side;el.style.cssText="";
+      if(el.dataset.sig!==esig){
+        el.innerHTML='<div class="arr">'+(diff>0?"▶":"◀")+'</div>'
+          +esc(bot.name)+'<br>'+(aiming?"MIRANDO!":(bot.hidden?"escondido":"vira pra cá"));
+        el.dataset.sig=esig;
+      }
     }
   });
-  box.innerHTML=html;
+  for(var j=box.children.length-1;j>=0;j--)
+    if(!seen[box.children[j].dataset.botId])box.children[j].remove();
 }
 /* Botão ATIRAR: sempre visível e tocável na partida. Nunca fica
    "disabled" (era isso que travava: ao ser eliminado ele apagava e
