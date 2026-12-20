@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pulso Neon">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23070b1a'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23ff2d95'/%3E%3C/svg%3E">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Pulso Neon Online","short_name":"Pulso Neon","display":"fullscreen","orientation":"any","background_color":"%23070b1a","theme_color":"%23070b1a","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23070b1a%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2734%27 fill=%27none%27 stroke=%27%2300e5ff%27 stroke-width=%278%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2710%27 fill=%27%23ff2d95%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Pulso Neon Online","short_name":"Pulso Neon","display":"standalone","orientation":"any","background_color":"%23070b1a","theme_color":"%23070b1a","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23070b1a%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2734%27 fill=%27none%27 stroke=%27%2300e5ff%27 stroke-width=%278%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2710%27 fill=%27%23ff2d95%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23ff2d95'/%3E%3C/svg%3E">
 <title>Pulso Neon Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +185,8 @@
     #minimap{width:92px;height:92px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #btnPause{width:46px;height:46px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .botTarget .drone{width:70px;height:70px}
+    .botTarget .drone.humanoidFigure{width:84px;height:auto}
+    #btnRotate{display:none}
     .botEdge{top:50%;max-width:88px;padding:7px 6px;font-size:12px}
     #aimWarn{top:12%;font-size:15px;padding:9px 12px}
     #msg{top:31%;font-size:20px}
@@ -192,6 +194,40 @@
     #aimHint{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #pauseMenu .box,#end .box{max-height:94dvh;overflow:auto}
   }
+  .versionStamp{display:inline-block;margin-top:8px;padding:3px 12px;border:1px solid #2a3c7d;border-radius:999px;color:#9fefff;font-weight:800;font-size:13px;letter-spacing:1px;background:#0d1430}
+  #connStatus{border-radius:14px;padding:12px 14px;border:2px solid #8a6d1f;background:#2a1e02;color:#ffe9b0}
+  #connStatus.ok{border-color:#25d366;background:#0e2a1a;color:#d8ffe6}
+  #hostStatusLine{text-align:center;font-weight:800;font-size:16px;color:#cfe6ff;margin:-6px 0 14px}
+  #btnRotate{position:absolute;left:74px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:44px;padding:0 14px;border-radius:999px;background:#050a1ed9;color:#9fefff;border:1.5px solid #00e5ff88;font-weight:800;font-size:14px;z-index:6}
+  .botTarget .drone.humanoidFigure{width:118px;height:auto;animation:humanSway 1.15s ease-in-out infinite;transform-origin:50% 94%}
+  @keyframes humanSway{0%,100%{transform:translateY(0) rotate(-1.1deg)}50%{transform:translateY(-5px) rotate(1.1deg)}}
+  .botTarget.aiming .drone.humanoidFigure{animation:humanSway .32s ease-in-out infinite}
+  /* modo deitado FORÇADO: gira o jogo mesmo com a rotação automática desligada */
+  body.force-landscape #game{width:100dvh;height:100dvw;min-height:0;inset:auto;top:0;left:0;transform:translateX(100dvw) rotate(90deg);transform-origin:0 0}
+  body.force-landscape .hud{padding-top:8px}
+  body.force-landscape .hearts{font-size:17px}
+  body.force-landscape .hudbox{padding:5px 10px}
+  body.force-landscape #compass{top:58px;width:min(52dvh,340px);height:26px}
+  body.force-landscape #compassStrip{line-height:26px;font-size:13px}
+  body.force-landscape #cross{top:50%;width:62px;height:62px}
+  body.force-landscape #lockName{top:calc(50% + 44px)}
+  body.force-landscape #gun{width:min(34dvh,250px)}
+  body.force-landscape #flash{bottom:calc(min(34dvh,250px)*.722 - 60px);width:92px}
+  body.force-landscape #beam{top:50%}
+  body.force-landscape #fireBtn{width:96px;height:96px;font-size:16px;right:14px;bottom:14px}
+  body.force-landscape #minimap{width:92px;height:92px;bottom:76px}
+  body.force-landscape #btnPause{width:46px;height:46px;bottom:14px}
+  body.force-landscape #btnRotate{bottom:16px}
+  body.force-landscape .botTarget .drone{width:70px;height:70px}
+  body.force-landscape .botTarget .drone.humanoidFigure{width:84px;height:auto}
+  body.force-landscape .botEdge{top:50%;max-width:88px;padding:7px 6px;font-size:12px}
+  body.force-landscape #aimWarn{top:12%;font-size:15px;padding:9px 12px}
+  body.force-landscape #msg{top:31%;font-size:20px}
+  body.force-landscape #camWarn{top:92px}
+  body.force-landscape #aimHint{bottom:118px;width:min(88dvh,380px)}
+  body.force-landscape #camWarn{width:min(92dvh,560px)}
+  body.force-landscape #aimWarn{width:min(92dvh,420px)}
+  body.force-landscape #msg{width:92dvh}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -202,7 +238,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.</p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-2</span></p>
   </div>
 
   <div class="card">
@@ -244,7 +280,7 @@
       <li>No lobby, toque no <b>mapinha</b> para marcar onde você está na casa (ou use o GPS).</li>
       <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: quando a mira ficar rosa, você está apontando para um adversário.</li>
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
-      <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b> (gira o celular que o jogo gira junto). Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
+      <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b>: gira o celular que o jogo gira junto (precisa da <b>rotação automática ligada</b> no celular). Se a tela não girar, toca no botão <b>⟳ DEITADO</b> na partida que o jogo gira na marra. Quando o adversário de treino morre, ele <b>renasce em outro lugar</b> (frente, lado ou atrás) e o jogo <b>avisa onde</b>. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
       <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
       <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente e todo mundo continua jogando no mesmo código/link.</li>
     </ol>
@@ -256,7 +292,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA</h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-2</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -269,6 +305,7 @@
     <button class="btn btn-ghost mt" id="btnShare">COMPARTILHAR CONVITE</button>
   </div>
   <div id="connStatus" role="status"></div>
+  <p id="hostStatusLine" role="status"></p>
   <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam ao atualizar a página. Ela só fica online enquanto você estiver com o jogo aberto neste aparelho.</p>
 
   <div class="card">
@@ -404,6 +441,7 @@
   <div id="minimap"></div>
   <div id="camWarn"></div>
   <button id="btnPause" aria-label="Pausar e configurações">⏸</button>
+  <button id="btnRotate" aria-label="Girar a tela: jogar deitado ou em pé">⟳ DEITADO</button>
   <button id="fireBtn">ATIRAR</button>
   <div id="enterOverlay">
     <div class="box">
@@ -434,9 +472,11 @@
     <button class="btn btn-cyan" id="btnResume">CONTINUAR JOGANDO</button>
     <button class="btn btn-ghost mt" id="btnCam">LIGAR / TROCAR CÂMERA</button>
     <button class="btn btn-ghost mt" id="btnFullscreen">TELA CHEIA: ENTRAR / SAIR</button>
+    <button class="btn btn-ghost mt" id="btnRotatePause">⟳ JOGAR DEITADO (GIRAR A TELA)</button>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-2</span></p>
+    <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
 
@@ -495,7 +535,7 @@ function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").textContent=roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA";
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-2</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -545,7 +585,7 @@ function applySnapshot(list){
   (Array.isArray(list)?list:[]).slice(0,MAXP).forEach(function(raw){
     var p=sanitizePlayer(raw);if(!p)return;
     /* no dono, preserva o estado interno do robô (não vai no snapshot) */
-    if(me.isHost&&old[p.id]){p._aiming=old[p.id]._aiming;p._hiddenUntil=old[p.id]._hiddenUntil}
+    if(me.isHost&&old[p.id]){p._aiming=old[p.id]._aiming;p._hiddenUntil=old[p.id]._hiddenUntil;p._lastSpawnRel=old[p.id]._lastSpawnRel;p._respawnPending=old[p.id]._respawnPending}
     keep[p.id]=p;
   });
   players=keep;
@@ -594,27 +634,115 @@ function resolveShot(shooter,heading,opts){
   onShotEvent(shooter.id,shooter.name,hit?hit.id:null,hit?hit.name:null,hit?!hit.alive:false);
   hostBroadcastState();
   checkEnd();
+  if(hit&&hit.bot&&!hit.alive&&phase==="game")scheduleBotRespawn(hit);
 }
 function aliveCount(){return playerList().filter(function(p){return p.alive}).length}
 function checkEnd(){
   if(phase!=="game")return;
-  if(playerList().length>1&&aliveCount()<=1){
-    phase="end";
+  var humans=playerList().filter(function(p){return !p.bot});
+  var bots=playerList().filter(function(p){return p.bot});
+  var aliveHumans=humans.filter(function(p){return p.alive}).length;
+  /* adversário de treino renasce: a partida só acaba quando sobra
+     1 humano (2+ humanos) ou quando o humano cai (treino solo) */
+  var over=humans.length>1?aliveHumans<=1:(bots.length?aliveHumans===0:aliveCount()<=1);
+  if(playerList().length>1&&over){
+    phase="end";clearRespawnTimers();
     broadcast({t:"end",players:snapshot()});
     showEnd();
   }
 }
+var respawnTimers={};
+function clearRespawnTimers(){Object.keys(respawnTimers).forEach(function(k){clearTimeout(respawnTimers[k])});respawnTimers={}}
+function respawnDirectionText(x,y){
+  var mine=players[me.id]||{x:me.x,y:me.y};
+  var d=signedDiff(angleTo(mine,{x:x,y:y}),me.heading),a=Math.abs(d);
+  if(a<=35)return "na sua FRENTE";
+  if(a>115)return "ATRÁS de você — VIRA! Segue a seta";
+  return d>0?"à sua DIREITA — vira pra lá":"à sua ESQUERDA — vira pra lá";
+}
+function botRespawnEvent(name,x,y){
+  beep(520,.14,"square");setTimeout(function(){beep(780,.16,"square")},160);buzz(60);
+  bigMsg("🔄 "+name+" RENASCEU "+respawnDirectionText(x,y)+"!",2800);
+}
+function botDownEvent(name){
+  setTimeout(function(){if(phase==="game")bigMsg(name+" caiu! Vai renascer em OUTRO lugar… fica esperto!",1800)},1300);
+}
+function scheduleBotRespawn(bot){
+  if(bot._respawnPending)return;
+  bot._respawnPending=true;
+  broadcast({t:"botdown",botId:bot.id,botName:bot.name});
+  botDownEvent(bot.name);
+  respawnTimers[bot.id]=setTimeout(function(){
+    delete respawnTimers[bot.id];
+    /* o estado troca os objetos dos jogadores a cada atualização:
+       busca o objeto ATUAL, senão o renascimento cai num objeto velho */
+    bot=players[bot.id];
+    if(!bot)return;
+    bot._respawnPending=false;
+    if(phase!=="game"||bot.alive)return;
+    var anchors=playerList().filter(function(p){return !p.bot&&p.alive});
+    if(!anchors.length)return;
+    var anchor=(players[me.id]&&players[me.id].alive)?players[me.id]:anchors[0];
+    var anchorHeading=(anchor.id===me.id)?me.heading:anchor.heading;
+    /* direção NOVA a cada renascimento: sorteia um setor bem diferente
+       do último (frente/esquerda/direita/atrás) e uma distância nova */
+    var sectors=[-165,-125,-85,-48,-22,22,48,85,125,165];
+    var placed=null;
+    for(var tries=0;tries<28&&!placed;tries++){
+      var rel=sectors[Math.floor(Math.random()*sectors.length)]+(Math.random()*24-12);
+      if(typeof bot._lastSpawnRel==="number"&&angDiff(rel,bot._lastSpawnRel)<55)continue;
+      var dist=.26+Math.random()*.17;
+      var a=(anchorHeading+rel)*Math.PI/180;
+      var x=anchor.x+Math.sin(a)*dist,y=anchor.y-Math.cos(a)*dist;
+      if(x<.06||x>.94||y<.06||y>.94)continue;
+      var realDist=Math.sqrt(Math.pow(x-anchor.x,2)+Math.pow(y-anchor.y,2));
+      if(realDist<.20)continue;
+      var crowded=playerList().some(function(p){return p.id!==bot.id&&p.alive&&Math.sqrt(Math.pow(x-p.x,2)+Math.pow(y-p.y,2))<.12});
+      if(crowded)continue;
+      placed={x:x,y:y,rel:rel};
+    }
+    if(!placed){ /* canto oposto ao último nascimento, nunca o mesmo */
+      var rel2=(typeof bot._lastSpawnRel==="number"?bot._lastSpawnRel+140:120)+(Math.random()*30-15);
+      var a2=(anchorHeading+rel2)*Math.PI/180;
+      placed={x:Math.min(.92,Math.max(.08,anchor.x+Math.sin(a2)*.32)),
+              y:Math.min(.92,Math.max(.08,anchor.y-Math.cos(a2)*.32)),rel:rel2};
+    }
+    bot.x=placed.x;bot.y=placed.y;bot._lastSpawnRel=placed.rel;
+    bot.hp=HPMAX;bot.alive=true;bot.hidden=false;bot._aiming=false;
+    bot.heading=angleTo(bot,anchor);
+    broadcast({t:"botrespawn",botId:bot.id,botName:bot.name,x:bot.x,y:bot.y});
+    botRespawnEvent(bot.name,bot.x,bot.y);
+    hostBroadcastState();
+  },3000);
+}
 function placeBotsInFront(){
-  /* Robô nasce NA FRENTE do dono (direção atual da mira), pra ele já
-     aparecer na tela — antes nascia num ponto fixo do mapa e, com a
-     bússola desligada, o jogador girava e nunca achava o robô. */
+  /* Robô nasce NA FRENTE do dono (pra já aparecer na tela), mas nunca
+     no mesmo ponto: ângulo e distância sorteados a cada partida, e a
+     posição é conferida pra não distorcer quando o dono está num
+     canto do mapa (era o "sempre no mesmo canto"). */
   var host=players[me.id]||me;
   var bots=playerList().filter(function(p){return p.bot});
   bots.forEach(function(bot,i){
-    var spread=(i-(bots.length-1)/2)*28;
-    var a=(me.heading+spread)*Math.PI/180,dist=.30;
-    bot.x=Math.min(.92,Math.max(.08,host.x+Math.sin(a)*dist));
-    bot.y=Math.min(.92,Math.max(.08,host.y-Math.cos(a)*dist));
+    var base=(i-(bots.length-1)/2)*34,placed=null;
+    for(var tries=0;tries<30&&!placed;tries++){
+      var spread=base+(Math.random()*44-22);
+      if(typeof bot._lastSpawnRel==="number"&&angDiff(spread,bot._lastSpawnRel)<25)continue;
+      var dist=.24+Math.random()*.13;
+      var a=(me.heading+spread)*Math.PI/180;
+      var x=host.x+Math.sin(a)*dist,y=host.y-Math.cos(a)*dist;
+      if(x<.07||x>.93||y<.07||y>.93)continue;
+      if(Math.sqrt(Math.pow(x-host.x,2)+Math.pow(y-host.y,2))<.19)continue;
+      if(angDiff(angleTo(host,{x:x,y:y}),me.heading)>45)continue;
+      placed={x:x,y:y,rel:spread};
+    }
+    if(!placed){ /* dono de costas pra borda: nasce rumo ao centro, ainda na vista */
+      var toCenter=signedDiff(angleTo(host,{x:.5,y:.5}),me.heading);
+      var rel=Math.max(-55,Math.min(55,toCenter))+(Math.random()*20-10);
+      var a2=(me.heading+rel)*Math.PI/180;
+      placed={x:Math.min(.92,Math.max(.08,host.x+Math.sin(a2)*.30)),
+              y:Math.min(.92,Math.max(.08,host.y-Math.cos(a2)*.30)),rel:rel};
+    }
+    bot.x=placed.x;bot.y=placed.y;bot._lastSpawnRel=placed.rel;
     bot.heading=angleTo(bot,host);
   });
 }
@@ -700,6 +828,8 @@ function startBots(){
         broadcast({t:"botaim",botId:bot.id,botName:bot.name,targetId:t.id,aimMs:cfg.aimMs});
         botAimEvent(bot.id,bot.name,t.id,cfg.aimMs);
         setTimeout(function(){
+          if(players[bot.id])bot=players[bot.id];
+          if(players[t.id])t=players[t.id];
           bot._aiming=false;
           delete aimingBots[bot.id];
           if(phase!=="game"||!bot.alive||!players[t.id]||!t.alive){renderBots();return}
@@ -896,7 +1026,7 @@ function peerjsClient(id,onMsg,onOpen,onFail){
 }
 
 /* ---------- estado do transporte ---------- */
-var sigActive=false,sigClients=[],rtcPeers={},guestPc=null,guestIceQueue=[],guestRemoteSet=false,guestJoined=false;
+var sigActive=false,sigClients=[],rtcPeers={},guestPc=null,guestIceQueue=[],guestRemoteSet=false,guestJoined=false,transportGen=0;
 var sigPeer=null,peerOpen=false,guestPeerPc=null,guestPeerIceQueue=[],guestPeerRemoteSet=false;
 var joinSent=false,activeTransport="";
 var joinTimers=[],hostHeartbeat=null,joinDeadlineTimer=null,joinProgressTimer=null;
@@ -906,19 +1036,33 @@ function sigPublish(suffix,payload){sigClients.forEach(function(c){if(c.ready)c.
 function brokerName(url){return url.replace("wss://","").split(":")[0]}
 function updateConnStatus(){
   var el=$("connStatus");if(!el)return;
+  el.classList.remove("ok");
   if(me.isHost){
-    if(checkingIncumbent){el.textContent="⏳ Verificando se sua sala já está aberta com outro dono…";return}
+    if(checkingIncumbent){el.textContent="⏳ VOCÊ É O DONO — verificando se sua sala já está aberta com outro dono… aguarda.";return}
     var n=sigConnectedCount();
-    if(peerOpen)el.textContent="✅ Sala online (servidor principal) — pode mandar o convite.";
-    else if(n>0)el.textContent="✅ Sala online ("+n+" de 3 servidores reserva) — pode mandar o convite.";
-    else el.textContent="⏳ Conectando a sala aos servidores… espera o ✅ antes de mandar o convite.";
-  }else if(guestJoined){el.textContent="✅ Conectado ao dono da sala."}
+    if(peerOpen){el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE — pode mandar o convite agora.";el.classList.add("ok")}
+    else if(n>0){el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE ("+n+" de 3 servidores reserva) — pode mandar o convite.";el.classList.add("ok")}
+    else el.textContent="⏳ VOCÊ É O DONO — conectando a sala aos servidores… NÃO manda o convite ainda, espera o ✅.";
+  }else if(guestJoined){
+    var host=players[hostId];
+    el.textContent="✅ Você entrou! Dono da sala: "+(host?host.name:"—")+". Aguarda ele iniciar a partida.";
+    el.classList.add("ok");
+  }else el.textContent="⏳ Conectando ao dono da sala…";
+  renderHostLine();
+}
+function renderHostLine(){
+  var el=$("hostStatusLine");if(!el)return;
+  if(me.isHost)el.textContent="👑 Você é o dono desta sala — quem inicia a partida é você.";
+  else{
+    var host=players[hostId];
+    el.textContent=host?("👑 Dono da sala: "+host.name+" — aguarda ele iniciar."):"👑 Aguardando o dono da sala…";
+  }
 }
 function connectSigBroker(url,onMsg,onReady){
-  var entry={url:url,client:null,ready:false};
+  var entry={url:url,client:null,ready:false},gen=transportGen;
   sigClients.push(entry);
   (function connect(){
-    if(!sigActive)return;
+    if(!sigActive||gen!==transportGen)return;
     entry.client=mqttClient(url,
       function(t,p){onMsg(entry,t,p)},
       function(){
@@ -928,7 +1072,7 @@ function connectSigBroker(url,onMsg,onReady){
       },
       function(){
         entry.ready=false;updateConnStatus();
-        if(sigActive){
+        if(sigActive&&gen===transportGen){
           dlog(diag.stage,"Servidor caiu: "+brokerName(url)+". Reconectando em 3s…");
           setTimeout(connect,3000);
         }
@@ -942,7 +1086,8 @@ function stopJoinTimers(){
   if(joinProgressTimer){clearInterval(joinProgressTimer);joinProgressTimer=null}
 }
 function cleanupAll(){
-  sigActive=false;stopBots();stopJoinTimers();
+  transportGen++;   /* cancela qualquer busca/conexão anterior de verdade */
+  sigActive=false;stopBots();stopJoinTimers();clearRespawnTimers();
   if(stateTimer){clearInterval(stateTimer);stateTimer=null}
   if(hostHeartbeat){clearInterval(hostHeartbeat);hostHeartbeat=null}
   Object.keys(conns).forEach(function(id){try{conns[id].close()}catch(e){}});conns={};
@@ -956,7 +1101,7 @@ function cleanupAll(){
   guestJoined=false;guestRemoteSet=false;guestIceQueue=[];
   guestPeerRemoteSet=false;guestPeerIceQueue=[];joinSent=false;activeTransport="";
 }
-function setBusy(b){$("btnCreate").disabled=b;$("btnJoin").disabled=b}
+function setBusy(b){/* busca nunca trava a tela: criar/entrar sempre tocáveis (tocar cancela a busca) */$("btnCreate").disabled=false;$("btnJoin").disabled=false}
 function requireName(){
   var n=$("nome").value.trim();
   if(!n){$("statusHome").textContent="Põe seu nome de jogador primeiro.";$("nome").focus();return null}
@@ -966,7 +1111,10 @@ function requireName(){
 /* ---------- dono da sala ---------- */
 function createRoom(){
   var name=requireName();if(!name)return;
-  cleanupAll();
+  cleanupAll();          /* cancela a busca por dono de sala antiga na hora */
+  setBusy(false);
+  storeSet("pulsoGuestRoom",null);
+  $("codeIn").value="";$("statusHome").textContent="";
   var fixed=fixedRoom();
   me.name=name;me.isHost=true;me.code=fixed?fixed.code:genCode();
   roomName=($("roomName").value.trim()||(fixed?fixed.roomName:"")||"").slice(0,24);
@@ -997,6 +1145,7 @@ function createRoom(){
 /* Dono escuta nos DOIS transportes: PeerJS (principal, 443) + MQTT (reserva) */
 function hostPeerListen(){
   if(!sigActive||!me.isHost)return;
+  var gen=transportGen;
   sigPeer=peerjsClient(hostPeerId(me.code),hostPeerMsg,
     function(){
       peerOpen=true;
@@ -1005,7 +1154,7 @@ function hostPeerListen(){
     },
     function(why){
       peerOpen=false;updateConnStatus();
-      if(!sigActive||!me.isHost)return;
+      if(!sigActive||!me.isHost||gen!==transportGen)return;
       dlog(diag.stage,"Servidor principal: "+why+". Tentando de novo em 4s (reserva MQTT continua).");
       setTimeout(hostPeerListen,4000);
     });
@@ -1303,8 +1452,9 @@ function joinRoom(keepId){
 
   /* --- transporte principal: PeerJS (443) --- */
   var peerOffer=null,peerConnId="dc_"+Math.random().toString(36).slice(2,10);
+  var joinGen=transportGen;
   (function startPeer(){
-    if(!sigActive||guestJoined)return;
+    if(!sigActive||guestJoined||me.isHost||joinGen!==transportGen)return;
     var pc=new RTCPeerConnection(rtcConfig());guestPeerPc=pc;
     guestPeerRemoteSet=false;guestPeerIceQueue=[];peerOffer=null;
     var conn=wrapChannel("principal",pc.createDataChannel("pulso"));
@@ -1342,7 +1492,7 @@ function joinRoom(keepId){
       },
       function(why){
         peerOpen=false;
-        if(!sigActive||guestJoined)return;
+        if(!sigActive||guestJoined||me.isHost||joinGen!==transportGen)return;
         dlog(diag.stage,"Servidor principal: "+why+". Reconectando em 3s (reserva continua).");
         setTimeout(startPeer,3000);
       });
@@ -1453,6 +1603,8 @@ function guestHandleMsg(msg,hooks){
   else if(msg.t==="start"){phase="game";applySnapshot(msg.players);enterGame()}
   else if(msg.t==="shot"){onShotEvent(msg.shooter,msg.shooterName,msg.hit,msg.hitName,msg.eliminated)}
   else if(msg.t==="botaim"){botAimEvent(msg.botId,msg.botName,msg.targetId,msg.aimMs)}
+  else if(msg.t==="botdown"){botDownEvent(String(msg.botName||"Adversário").slice(0,16))}
+  else if(msg.t==="botrespawn"){botRespawnEvent(String(msg.botName||"Adversário").slice(0,16),clamp01(msg.x),clamp01(msg.y))}
   else if(msg.t==="end"){phase="end";applySnapshot(msg.players);showEnd()}
   else if(msg.t==="hostleaving"){
     if(msg.players)applySnapshot(msg.players);
@@ -1509,9 +1661,10 @@ function renderLobby(){
   $("plist").innerHTML=list.map(function(p){
     return '<li><span class="av" style="background:'+safeColor(p.color)+'">'+esc(p.name.charAt(0).toUpperCase())+'</span>'+esc(p.name)+
       (p.id===me.id?' <span style="color:#8fa8c9">(você)</span>':'')+
-      (me.isHost&&p.id===me.id?'<span class="tag">DONO DA SALA</span>':(p.bot?'<span class="tag">ROBÔ</span>':''))+'</li>';
+      (p.id===hostId?'<span class="tag">👑 DONO DA SALA</span>':(p.bot?'<span class="tag">TREINO</span>':''))+'</li>';
   }).join("");
   drawMap($("lobbyMap"),true);
+  renderHostLine();
 }
 function drawMap(el,labels){
   if(!el)return;
@@ -1607,12 +1760,14 @@ $("btnCompass").addEventListener("click",function(){enableCompass(false)});
 var dragX=null;
 $("game").addEventListener("pointerdown",function(e){
   if(e.target.id==="fireBtn"||e.target.tagName==="BUTTON"||e.target.closest("#pauseMenu,#end,#enterOverlay"))return;
-  dragX=e.clientX;
+  dragX=e.clientX;dragY=e.clientY;
   try{$("game").setPointerCapture(e.pointerId)}catch(err){}
 });
+var dragY=null;
 $("game").addEventListener("pointermove",function(e){
   if(dragX===null)return;
-  var dx=e.clientX-dragX;dragX=e.clientX;
+  var dx=forceLandscape?(e.clientY-dragY):(e.clientX-dragX);
+  dragX=e.clientX;dragY=e.clientY;
   if(dx===0)return;
   manualDragged=true;
   var hint=$("aimHint");if(hint)hint.classList.remove("on");
@@ -1693,17 +1848,48 @@ function startCamera(){
 $("btnCam").addEventListener("click",function(){$("pauseMenu").classList.remove("on");startCamera()});
 
 /* ---------- tela cheia imersiva + pausa ---------- */
+function unlockOrientation(){
+  /* NENHUMA trava de orientação: em pé ou deitado, o jogo acompanha.
+     O unlock só vale DEPOIS de entrar em tela cheia — por isso ele é
+     chamado também no fullscreenchange, não só no pedido. */
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+}
+document.addEventListener("fullscreenchange",function(){unlockOrientation();onViewportTurn()});
 function goFullscreen(){
   try{
     var el=document.documentElement;
     var p=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null);
-    if(p&&p.catch)p.catch(function(){
+    if(p&&p.then)p.then(unlockOrientation).catch(function(){
       toast("Tela cheia recusada. Adiciona o jogo à tela inicial do celular pra jogar sem a barra do navegador.");
     });
-    /* orientação livre: em pé ou deitado, o jogo acompanha */
-    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+    unlockOrientation();
   }catch(e){}
 }
+/* Modo deitado FORÇADO: se a rotação automática do celular estiver
+   desligada, a página não tem como girar sozinha — então o jogo gira
+   ele mesmo (CSS), e o jogador deita o aparelho e joga deitado. */
+var forceLandscape=false;
+function setForceLandscape(on){
+  forceLandscape=!!on;
+  document.body.classList.toggle("force-landscape",forceLandscape);
+  $("btnRotate").textContent=forceLandscape?"⟳ EM PÉ":"⟳ DEITADO";
+  $("btnRotatePause").textContent=forceLandscape?"⟳ VOLTAR A JOGAR EM PÉ":"⟳ JOGAR DEITADO (GIRAR A TELA)";
+  compassOffset=null;   /* recalibra sem pular a mira */
+  updateCompass();renderBots();
+  toast(forceLandscape?"Modo deitado ligado: deita o celular e joga!":"Modo em pé.");
+}
+function toggleForceLandscape(){setForceLandscape(!forceLandscape)}
+$("btnRotate").addEventListener("click",toggleForceLandscape);
+$("btnRotatePause").addEventListener("click",function(){$("pauseMenu").classList.remove("on");toggleForceLandscape()});
+function onViewportTurn(){
+  /* girou de verdade (rotação automática ligada): desliga o forçado,
+     recalibra a bússola e redesenha na nova posição */
+  if(forceLandscape&&window.innerWidth>window.innerHeight)setForceLandscape(false);
+  compassOffset=null;
+  if(phase==="game"){updateCompass();renderBots()}
+}
+window.addEventListener("orientationchange",function(){setTimeout(onViewportTurn,60)});
+window.addEventListener("resize",function(){if(phase==="game")renderBots()});
 function exitFullscreen(){
   try{if(document.exitFullscreen)document.exitFullscreen()}catch(e){}
 }
@@ -1735,7 +1921,7 @@ $("btnEnterGame").addEventListener("click",function(){
 });
 function enterGame(skipCam){
   show("game");$("end").classList.remove("on");
-  lastShot=0;updateFireBtn();renderBots();
+  lastShot=0;reloading=false;updateFireBtn();renderBots();
   $("btnEndGame").style.display=me.isHost?"block":"none";
   renderHud();renderMinimap();buildCompass();updateCompass();renderBots();
   if(me.isHost){
@@ -1814,13 +2000,58 @@ var DRONE_SVG='<svg class="drone" viewBox="0 0 100 100" aria-hidden="true">'
   +'<circle cx="92" cy="16" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/>'
   +'<circle cx="8" cy="84" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/>'
   +'<circle cx="92" cy="84" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/></svg>';
-var HUMANOIDE_SVG='<svg class="drone" viewBox="0 0 100 130" aria-hidden="true">'
-  +'<circle cx="50" cy="18" r="13" fill="#1a0530" stroke="#ff2d95" stroke-width="4"/>'
-  +'<circle cx="45" cy="17" r="2.6" fill="#ff0033"/><circle cx="55" cy="17" r="2.6" fill="#ff0033"/>'
-  +'<path d="M50 31 L50 72 M50 42 L26 60 M50 42 L74 56 M50 72 L34 112 M50 72 L66 112" stroke="#00e5ff" stroke-width="7" stroke-linecap="round" fill="none"/>'
-  +'<path d="M34 112 L30 124 M66 112 L70 124" stroke="#ff2d95" stroke-width="7" stroke-linecap="round"/>'
-  +'<rect x="68" y="48" width="24" height="9" rx="4" fill="#101a3d" stroke="#ff2d95" stroke-width="3"/>'
-  +'<circle cx="50" cy="54" r="7" fill="none" stroke="#ff2d95" stroke-width="3.5"/><circle cx="50" cy="54" r="2.6" fill="#ff2d95"/></svg>';
+var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-hidden="true">'
+  /* sombra no chão */
+  +'<ellipse cx="60" cy="188" rx="34" ry="7" fill="#000" opacity=".45"/>'
+  /* pernas: calça com joelheira, botas */
+  +'<path d="M47 104 L42 150 L40 178 L55 178 L57 140 L59 112 Z" fill="#1b2440" stroke="#0a0f22" stroke-width="2.5"/>'
+  +'<path d="M73 104 L79 148 L82 178 L67 178 L64 140 L62 112 Z" fill="#141c33" stroke="#0a0f22" stroke-width="2.5"/>'
+  +'<path d="M47 104 L42 150" stroke="#00e5ff" stroke-width="2.5" opacity=".75"/>'
+  +'<path d="M73 104 L79 148" stroke="#ff2d95" stroke-width="2.5" opacity=".75"/>'
+  +'<rect x="41" y="132" width="15" height="13" rx="4" fill="#2a3760" stroke="#00e5ff" stroke-width="1.8"/>'
+  +'<rect x="65" y="132" width="15" height="13" rx="4" fill="#2a3760" stroke="#ff2d95" stroke-width="1.8"/>'
+  +'<path d="M37 178 L58 178 L60 188 L34 188 Q33 181 37 178 Z" fill="#0d1226" stroke="#00e5ff" stroke-width="2"/>'
+  +'<path d="M64 178 L85 178 Q89 181 88 188 L62 188 Z" fill="#0d1226" stroke="#ff2d95" stroke-width="2"/>'
+  /* tronco: jaqueta/colete com zíper, cinto e núcleo neon no peito */
+  +'<path d="M40 52 Q60 44 80 52 L84 102 Q60 110 36 102 Z" fill="#232f55" stroke="#0a0f22" stroke-width="2.5"/>'
+  +'<path d="M40 52 Q48 48 56 47 L54 106 Q44 105 36 102 Z" fill="#2e3d6e" opacity=".85"/>'
+  +'<path d="M60 48 L60 104" stroke="#0d1430" stroke-width="3"/>'
+  +'<path d="M42 66 L78 66 M40 92 L82 92" stroke="#00e5ff" stroke-width="2" opacity=".55"/>'
+  +'<rect x="36" y="100" width="48" height="9" rx="3" fill="#0d1226" stroke="#0a0f22" stroke-width="2"/>'
+  +'<rect x="54" y="101" width="12" height="7" rx="2" fill="none" stroke="#ffd166" stroke-width="2"/>'
+  +'<circle cx="60" cy="78" r="8" fill="#101a3d" stroke="#ff2d95" stroke-width="3"/><circle cx="60" cy="78" r="3" fill="#ff2d95"/>'
+  /* braço direito (gatilho) e esquerdo apoiando o rifle, mãos de pele */
+  +'<path d="M79 56 Q94 64 92 82 Q91 94 82 96 L74 84 Q80 70 73 60 Z" fill="#1b2440" stroke="#0a0f22" stroke-width="2.5"/>'
+  +'<path d="M41 56 Q27 66 30 84 Q33 96 46 95 L50 82 Q40 74 47 60 Z" fill="#232f55" stroke="#0a0f22" stroke-width="2.5"/>'
+  +'<path d="M79 56 Q94 64 92 82" fill="none" stroke="#ff2d95" stroke-width="2.5" opacity=".8"/>'
+  +'<path d="M41 56 Q27 66 30 84" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity=".8"/>'
+  /* rifle neon segurado com as duas mãos, apontado pra você */
+  +'<path d="M38 96 L96 78 L99 86 L44 104 Z" fill="#141a29" stroke="#00e5ff" stroke-width="2.2"/>'
+  +'<rect x="92" y="72" width="17" height="8" rx="3" transform="rotate(-17 100 76)" fill="#202839" stroke="#ff2d95" stroke-width="2"/>'
+  +'<circle cx="109" cy="72" r="4" fill="#ff0033"/>'
+  +'<path d="M58 92 L64 108 L72 106 L68 90 Z" fill="#141a29" stroke="#00e5ff" stroke-width="2"/>'
+  +'<path d="M44 98 L52 112 L59 108 L54 95 Z" fill="#202839" stroke="#0a0f22" stroke-width="2"/>'
+  +'<circle cx="47" cy="96" r="7" fill="#d99a6c" stroke="#7c4a28" stroke-width="2"/>'
+  +'<circle cx="79" cy="87" r="7" fill="#e2a878" stroke="#7c4a28" stroke-width="2"/>'
+  +'<path d="M42 93 Q47 90 52 93 M74 84 Q79 81 84 84" stroke="#7c4a28" stroke-width="1.8" fill="none"/>'
+  /* pescoço, cabeça com rosto, cabelo e fone/visor neon */
+  +'<rect x="53" y="40" width="14" height="12" rx="4" fill="#c98a5c" stroke="#7c4a28" stroke-width="1.8"/>'
+  +'<ellipse cx="43" cy="28" rx="4" ry="6" fill="#d99a6c" stroke="#7c4a28" stroke-width="1.8"/>'
+  +'<ellipse cx="77" cy="28" rx="4" ry="6" fill="#d99a6c" stroke="#7c4a28" stroke-width="1.8"/>'
+  +'<path d="M44 14 Q60 4 76 14 Q79 30 74 41 Q67 50 60 50 Q53 50 46 41 Q41 30 44 14 Z" fill="#e0a474" stroke="#7c4a28" stroke-width="2.2"/>'
+  +'<path d="M44 16 Q46 4 60 3 Q75 4 76 16 Q70 10 60 11 Q49 10 44 16 Z" fill="#1c1410"/>'
+  +'<path d="M44 16 Q42 26 45 32 L49 30 Q47 21 48 13 Z" fill="#1c1410"/>'
+  +'<path d="M76 16 Q78 26 75 32 L71 30 Q73 21 72 13 Z" fill="#1c1410"/>'
+  +'<path d="M49 25 Q53 23 56 25 M64 25 Q67 23 71 25" stroke="#1c1410" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="52.5" cy="29" rx="2.6" ry="3" fill="#fff"/><ellipse cx="67.5" cy="29" rx="2.6" ry="3" fill="#fff"/>'
+  +'<circle cx="52.5" cy="29.5" r="1.5" fill="#14100c"/><circle cx="67.5" cy="29.5" r="1.5" fill="#14100c"/>'
+  +'<path d="M60 30 L58.5 37 Q60 38.5 62 37" stroke="#a96a42" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  +'<path d="M54 43 Q60 46 66 43" stroke="#8a4b32" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+  +'<path d="M42 22 Q60 12 78 22" fill="none" stroke="#00e5ff" stroke-width="3" opacity=".9"/>'
+  +'<rect x="39" y="20" width="7" height="14" rx="3" fill="#101a3d" stroke="#00e5ff" stroke-width="2"/>'
+  +'<rect x="74" y="20" width="7" height="14" rx="3" fill="#101a3d" stroke="#ff2d95" stroke-width="2"/>'
+  +'<path d="M77 34 Q76 43 68 44" fill="none" stroke="#ff2d95" stroke-width="2.4"/><circle cx="67" cy="44" r="2.6" fill="#ff2d95"/>'
+  +'</svg>';
 var ROBO_SVG='<svg class="drone" viewBox="0 0 100 120" aria-hidden="true">'
   +'<path d="M50 4 L50 16" stroke="#00e5ff" stroke-width="4"/><circle cx="50" cy="6" r="5" fill="#ff0033"/>'
   +'<rect x="28" y="16" width="44" height="34" rx="9" fill="#101a3d" stroke="#ff2d95" stroke-width="4"/>'
@@ -1864,23 +2095,22 @@ function renderBots(){
 /* Botão ATIRAR: sempre visível e tocável na partida. Nunca fica
    "disabled" (era isso que travava: ao ser eliminado ele apagava e
    parecia quebrado). Só mostra recarga curta de 0,6s entre tiros. */
-var RELOAD_MS=600;
+var RELOAD_MS=600,reloading=false;
 function updateFireBtn(){
   var b=$("fireBtn");if(!b)return;
   b.disabled=false;
-  var left=RELOAD_MS-(Date.now()-lastShot);
   if(phase==="game"&&!me.alive){b.className="eliminated";b.textContent="ELIMINADO"}
-  else if(left>0&&lastShot>0){b.className="reloading";b.textContent="RECARREGANDO…"}
+  else if(reloading){b.className="reloading";b.textContent="RECARREGANDO…"}
   else{b.className="";b.textContent="ATIRAR"}
 }
 $("fireBtn").addEventListener("click",function(){
   var now=Date.now();
   if(phase!=="game")return;
   if(!me.alive){buzz(60);bigMsg("Você foi eliminado. Aguarda o fim da partida!",1500);return}
-  if(now-lastShot<RELOAD_MS){buzz(30);return}
-  lastShot=now;
+  if(reloading){buzz(30);return}
+  lastShot=now;reloading=true;
   updateFireBtn();
-  setTimeout(updateFireBtn,RELOAD_MS+20);
+  setTimeout(function(){reloading=false;updateFireBtn()},RELOAD_MS);
   var gun=$("gun");gun.classList.remove("kick");void gun.offsetWidth;gun.classList.add("kick");
   var beam=$("beam");beam.classList.remove("go");void beam.offsetWidth;beam.classList.add("go");
   var fl=$("flash");if(fl){fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go")}
@@ -1889,9 +2119,9 @@ $("fireBtn").addEventListener("click",function(){
   sendToHost({t:"shoot",heading:me.heading});
 });
 function showEnd(){
-  stopBots();
+  stopBots();clearRespawnTimers();
   var list=playerList().slice().sort(function(a,b){return b.score-a.score});
-  var winner=list.filter(function(p){return p.alive})[0]||list[0];
+  var winner=list.filter(function(p){return p.alive&&!p.bot})[0]||list.filter(function(p){return p.alive})[0]||list[0];
   $("endTitle").textContent=winner?("🏆 "+winner.name+" VENCEU!"):"FIM DE JOGO";
   $("podium").innerHTML=list.map(function(p,i){
     return "<li><span>"+(i+1)+"º "+esc(p.name)+(p.alive?"":" (eliminado)")+"</span><span>"+p.score+" pts</span></li>";
@@ -2041,8 +2271,7 @@ $("btnDiag").addEventListener("click",function(){
     var g0=storeGet("pulsoGuestRoom");
     if(g0&&g0.code===m[1].toUpperCase()&&g0.name){
       $("nome").value=g0.name;
-      $("statusHome").textContent="Reentrando automaticamente na sala "+g0.code+"…";
-      joinRoom(false);
+      $("statusHome").textContent="Convite para a sala "+g0.code+". Aperta ENTRAR pra entrar — ou CRIAR pra abrir a tua sala.";
     }else{
       $("statusHome").textContent="Convite recebido para a sala "+m[1].toUpperCase()+"! Põe seu nome e aperta ENTRAR.";
       $("nome").focus();
@@ -2058,9 +2287,10 @@ $("btnDiag").addEventListener("click",function(){
   if(fixed){$("nome").value=fixed.name||"";$("roomName").value=fixed.roomName||""}
   var g=storeGet("pulsoGuestRoom");
   if(g&&g.code&&g.name&&!fixed){
+    /* NÃO busca sozinho (era isso que travava a tela inicial procurando
+       dono de sala antiga): só deixa o código preenchido pra quem quiser */
     $("nome").value=g.name;$("codeIn").value=g.code;
-    $("statusHome").textContent="Reentrando automaticamente na sala "+g.code+"…";
-    joinRoom(false);
+    $("statusHome").textContent="Sala anterior: "+g.code+". Aperta ENTRAR pra voltar nela, ou CRIAR / ABRIR MINHA SALA pra abrir a tua.";
   }
 })();
 })();
