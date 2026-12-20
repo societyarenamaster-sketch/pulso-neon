@@ -560,7 +560,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v20dez-19</span>
+    <span class="versionStamp">VERSÃO v20dez-20</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -628,8 +628,8 @@
     <ol class="steps">
       <li>Um cria a sala e manda o <b>link do convite</b> (botão WhatsApp) para os amigos. O link é <b>fixo</b>: pode sair pro WhatsApp pra mandar — quem abrir o link <b>entra no lobby na hora</b>, mesmo com o dono fora do jogo, e tudo <b>sincroniza quando o dono voltar</b> pro jogo.</li>
       <li>Cada um abre o link no próprio celular, põe o nome e entra.</li>
-      <li>No lobby, toque no <b>mapinha</b> para marcar onde você está na casa (ou use o GPS).</li>
-      <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: quando a mira ficar <b>rosa</b> e aparecer <b>🎯 ALVO</b>, o tiro acerta.</li>
+      <li>No lobby, o <b>GPS detecta sua posição sozinho</b> — não precisa marcar nada no mapa (se o celular pedir, libera a localização). O mapinha é só pra ver onde cada um está.</li>
+      <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: o tiro só acerta com a <b>mira direta no alvo</b> — quando a mira ficar <b>rosa</b> e aparecer <b>🎯 ALVO</b>, atira. Apontar só pra direção dele, com a mira ao lado, erra.</li>
       <li><b>Jogando com outra pessoa de verdade?</b> Antes de atirar, fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares (no lobby, no ícone 🎯 pequeno no canto da partida ou no menu de pausa ⏸). A bússola de cada celular aponta pra um lado diferente — é a calibração que faz o adversário na sua frente virar <b>ALVO</b> de verdade. Mudou de cômodo ou a mira ficou estranha? Calibra de novo, frente a frente.</li>
       <li>Aperte <b>ATIRAR</b> — sai <b>som de tiro de verdade</b>, e o tiro dos outros chega <b>abafado, de longe</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
       <li>Na tela inicial dá pra <b>instalar o jogo como aplicativo</b> (botão <b>📲 INSTALAR APP</b>) e criar teu <b>perfil</b> em <b>MEU PERFIL</b>: nome, avatar e cor ficam salvos no aparelho e aparecem no lobby pros outros.</li>
@@ -675,7 +675,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-19</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-20</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -726,13 +726,13 @@
   </div>
 
   <div class="card" id="mapCard">
-    <label>Sua posição — toque no mapinha</label>
+    <label>Sua posição — GPS automático</label>
     <div class="mapwrap" id="lobbyMap"></div>
     <div class="row mt">
-      <button class="btn btn-ghost" id="btnGps">USAR GPS</button>
+      <button class="btn btn-ghost" id="btnGps">📍 GPS AUTOMÁTICO</button>
       <button class="btn btn-ghost" id="btnCompass">ATIVAR BÚSSOLA</button>
     </div>
-    <p class="hint" id="lobbyHint" style="margin-top:10px">O acerto é calculado pela direção que você aponta em relação à posição dos outros no mapa. Marcar a posição direito deixa o jogo justo.</p>
+    <p class="hint" id="lobbyHint" style="margin-top:10px">O GPS detecta sua posição sozinho — não precisa marcar nada no mapa. O acerto é pela mira direta no alvo: mira rosa 🎯 ALVO = tiro que acerta.</p>
   </div>
 
   <button class="btn btn-cyan" id="btnReturnGame" style="display:none">↩ VOLTAR PRA PARTIDA</button>
@@ -869,7 +869,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-19</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-20</span></p>
   </div>
 </div>
 
@@ -888,8 +888,9 @@
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var COLORS=["#00e5ff","#ff2d95","#ffd166","#7CFC00","#b388ff","#ff8a5c","#4dd0e1","#f48fb1","#aed581","#90caf9","#fff176","#ce93d8"];
-var MAXP=12, HPMAX=3, HIT_DEG=45;   /* tolerância larga: bússola de celular erra fácil */
+var MAXP=12, HPMAX=3;
 var me={id:null,name:"",isHost:false,isCreator:false,code:"",x:.5,y:.85,heading:0,hp:HPMAX,score:0,alive:true};
+var gpsWatchId=null,gpsHasFix=false,gpsAutoTried=false;   /* v20dez-20: posição só pelo GPS automático */
 var players={};           // id -> {id,name,x,y,heading,hp,score,alive,bot,color}
 var phase="home";         // home | lobby | game | end
 var botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
@@ -1700,7 +1701,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-19</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-20</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -1815,22 +1816,31 @@ function hostHandle(fromId,msg){
     hostBroadcastState();checkEnd();
   }
 }
-/* Quem está na mira de verdade. Três caminhos, do mais preciso ao
-   mais generoso — a MESMA conta roda no dono (acerto) e em cada
-   celular (trava 🎯 ALVO), então ALVO rosa na tela = tiro que acerta:
-   1) direção CALIBRADA apontando pro adversário no mapa (até 45°) —
-      sem calibrar essa direção é chute e não conta pra humano;
-   2) FRENTE A FRENTE: as bússolas brutas dos dois celulares apontando
-      uma pra outra (direções opostas) e perto no mapinha — vale mesmo
-      sem calibrar, é o adversário que você está vendo na câmera;
-   3) trava que o celular de quem atirou já mostrava, com folga extra
-      pra atraso de rede (só no resolveShot, via opts.lockId). */
+/* Quem está na mira de verdade — MIRA DIRETA NO ALVO (v20dez-20,
+   pedido do Brian: acerto pela mira direta, não só pela direção).
+   A MESMA conta roda no dono (acerto) e em cada celular (trava
+   🎯 ALVO), então ALVO rosa na tela = tiro que acerta, e sem ALVO
+   rosa o tiro erra:
+   1) robô de treino: a mira tem que estar SOBRE O CORPO dele na
+      tela — tolerância horizontal é a largura do corpo naquela
+      distância (+ folga curta pro sensor) e a vertical continua
+      cabeça-aos-pés (v20dez-19). Apontar só "pra direção dele",
+      com a mira ao lado do corpo, erra;
+   2) pessoa de verdade: mira direta nela = celulares apontando um
+      pro outro (bússolas opostas, ou direções calibradas opostas)
+      dentro de 32° — não mais os 78° de antes — ou direção
+      calibrada apontando pra posição dela dentro de 16°;
+   3) trava que o celular de quem atirou já mostrava, com folga
+      curta pra atraso de rede (só no resolveShot, via opts.lockId). */
 function faceToFaceDiff(shooter,heading,raw,t){
+  var best=null;
   if(raw!==null&&raw!==undefined&&typeof t.raw==="number")
-    return Math.abs(180-angDiff(raw,t.raw));        /* bússola bruta: opostas = um olhando pro outro */
-  if(shooter.cal)
-    return Math.abs(180-angDiff(heading,t.heading));/* sem bússola, mas quem atira calibrou: direções opostas */
-  return null;   /* sem bússola e sem calibrar, direção do jogo é chute: não conta */
+    best=Math.abs(180-angDiff(raw,t.raw));          /* bússola bruta: opostas = um olhando pro outro */
+  if(shooter.cal&&typeof t.heading==="number"){
+    var byHeading=Math.abs(180-angDiff(heading,t.heading));/* calibrado: direções do jogo opostas */
+    if(best===null||byHeading<best)best=byHeading;
+  }
+  return best;   /* sem bússola e sem calibrar, direção do jogo é chute: não conta */
 }
 function aimCandidate(shooter,heading,raw,grace,pitch){
   var best=null,bestScore=1e9;
@@ -1847,17 +1857,25 @@ function aimCandidate(shooter,heading,raw,grace,pitch){
       var ga=groundAngles(dist);
       if(pitch<ga.head-3||pitch>ga.feet+3)return;
     }
-    var diff=dist<0.04?0:angDiff(heading,angleTo(shooter,t));
+    /* posições praticamente iguais (GPS na mesma casa): a direção
+       entre elas é ruído e NÃO conta como mira — pra pessoa vale o
+       frente a frente abaixo; o robô nunca fica tão perto assim. */
+    var diff=dist<0.04?null:angDiff(heading,angleTo(shooter,t));
     var score=null;
     /* direção do mapa só é verdade depois de calibrar — antes disso ela
        é zerada pra onde cada celular estava apontando, e acertar por ela
        era sorteio (inclusive de costas). Exceção: robô de treino nasce
        na frente do DONO, então pro dono a direção dele já nasce certa. */
     var bearingTrusted=!!shooter.cal||(t.bot&&shooter.isHostPlayer);
-    if(bearingTrusted&&diff<=HIT_DEG+(grace||0))score=diff;
+    if(bearingTrusted&&diff!==null){
+      /* mira direta: robô = largura do corpo na distância dele;
+         pessoa = apontar pra posição dela, sem folga larga */
+      var tol=t.bot?Math.max(8,Math.atan(.38/Math.max(1.2,dist*12))*180/Math.PI+4):16;
+      if(diff<=tol+(grace||0))score=diff;
+    }
     if(!t.bot){
       var face=faceToFaceDiff(shooter,heading,raw,t);
-      var faceLimit=(dist<=0.5?78:dist<=0.9?64:-1)+(grace||0);
+      var faceLimit=(dist<=0.9?32:-1)+(grace||0);
       if(face!==null&&faceLimit>0&&face<=faceLimit)score=(score===null)?(18+face*0.35):Math.min(score,18+face*0.35);
     }
     if(score!==null&&score<bestScore){bestScore=score;best=t}
@@ -1875,7 +1893,7 @@ function resolveShot(shooter,heading,opts){
   if(!hit&&opts.lockId){
     var lt=players[opts.lockId];
     if(lt&&lt.alive&&!lt.hidden&&!lt.provisional&&lt.id!==shooter.id&&
-       aimCandidate(shooter,heading,raw,22,pitch)===lt)hit=lt;
+       aimCandidate(shooter,heading,raw,8,pitch)===lt)hit=lt;
   }
   if(opts.forceMiss)hit=null;
   if(opts.forceTarget){var ft=players[opts.forceTarget];hit=(ft&&ft.alive&&ft.id!==shooter.id)?ft:null}
@@ -2767,6 +2785,7 @@ function watchHost(){
 
 function cleanupAll(){
   transportGen++;
+  stopGps();
   sigActive=false;stopBots();clearRespawnTimers();
   if(stateTimer){clearInterval(stateTimer);stateTimer=null}
   if(guestSyncTimer){clearInterval(guestSyncTimer);guestSyncTimer=null}
@@ -3309,6 +3328,7 @@ function hostEnterLobby(id){
   $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
   $("statusHome").textContent="";$("statusLobby").textContent="";renderLobby();
   applyLobbyActionUi();pushBackTrap();
+  startGpsAuto(false);   /* posição detectada pelo GPS, sem tocar no mapa */
 }
 
 /* ---------- migração de dono ----------
@@ -3431,6 +3451,7 @@ function joinRoom(keepId){
   $("statusHome").textContent="";$("statusLobby").textContent="";
   renderLobby();
   applyLobbyActionUi();pushBackTrap();
+  startGpsAuto(false);   /* posição detectada pelo GPS, sem tocar no mapa */
   connectBrokers();
   startHeartbeat();
   startGuestSync();
@@ -3545,30 +3566,78 @@ function drawMap(el,labels){
   });
   el.innerHTML=html;
 }
-$("lobbyMap").addEventListener("pointerdown",function(e){
-  var r=this.getBoundingClientRect();
-  me.x=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));
-  me.y=Math.min(.97,Math.max(.03,(e.clientY-r.top)/r.height));
+/* v20dez-20 (pedido do Brian): NADA de marcar posição tocando no
+   mapa — o mapinha é só pra VER onde cada um está. A posição é
+   detectada AUTOMATICAMENTE pelo GPS (watchPosition ligado sozinho
+   ao entrar no lobby/partida, atualizando conforme a pessoa anda).
+   O botão virou só status/reatívo: se a permissão foi negada, tocar
+   nele tenta de novo. Posição relativa grosseira, como antes: usa
+   os últimos dígitos das coordenadas pra espalhar no mapa — a
+   coordenada exata nunca sai do aparelho. */
+function gpsBtnStatus(txt){var b=$("btnGps");if(b)b.textContent=txt}
+function stopGps(){
+  if(gpsWatchId!==null&&navigator.geolocation){
+    try{navigator.geolocation.clearWatch(gpsWatchId)}catch(e){}
+  }
+  gpsWatchId=null;gpsHasFix=false;gpsAutoTried=false;
+  gpsBtnStatus("📍 GPS AUTOMÁTICO");
+}
+function applyGpsFix(pos){
+  if(phase==="home"||!me.code)return;
+  var la=pos.coords.latitude,lo=pos.coords.longitude;
+  if(!isFinite(la)||!isFinite(lo))return;
+  var nx=.5+(((lo*10000)%100)/100-.5)*.6;
+  var ny=.5-(((la*10000)%100)/100-.5)*.6;
+  nx=Math.min(.95,Math.max(.05,nx));ny=Math.min(.95,Math.max(.05,ny));
+  if(gpsHasFix){
+    /* tremida do GPS dentro de casa não pode teleportar o jogador:
+       salto absurdo ignora, o resto entra suavizado */
+    if(Math.hypot(nx-me.x,ny-me.y)>.25)return;
+    nx=me.x+(nx-me.x)*.4;ny=me.y+(ny-me.y)*.4;
+  }
+  var moved=Math.hypot(nx-me.x,ny-me.y);
+  me.x=nx;me.y=ny;
   if(players[me.id]){players[me.id].x=me.x;players[me.id].y=me.y}
-  sendToHost(myPosMsg());
-  if(me.isHost)hostBroadcastState();else renderLobby();
-  toast("Sua posição foi marcada no mapa.");
-});
-$("btnGps").addEventListener("click",function(){
-  if(!navigator.geolocation){toast("GPS não disponível neste aparelho.");return}
-  toast("Buscando sua localização…");
-  navigator.geolocation.getCurrentPosition(function(pos){
-    // Posição relativa grosseira: usa os últimos dígitos para espalhar no mapa.
-    var la=pos.coords.latitude,lo=pos.coords.longitude;
-    me.x=.5+(((lo*10000)%100)/100-.5)*.6;
-    me.y=.5-(((la*10000)%100)/100-.5)*.6;
-    me.x=Math.min(.95,Math.max(.05,me.x));me.y=Math.min(.95,Math.max(.05,me.y));
-    if(players[me.id]){players[me.id].x=me.x;players[me.id].y=me.y}
+  var first=!gpsHasFix;gpsHasFix=true;
+  gpsBtnStatus("📍 GPS ATIVO ✓");
+  if(first)toast("📍 GPS detectou sua posição automaticamente.");
+  if(first||moved>.004){
     sendToHost(myPosMsg());
-    if(me.isHost)hostBroadcastState();else renderLobby();
-    toast("GPS marcou sua posição aproximada. Ajuste tocando no mapa se precisar.");
-  },function(){toast("Não consegui o GPS. Marca tocando no mapinha.")},{timeout:8000});
-});
+    if(me.isHost)hostBroadcastState();
+    else if(phase==="lobby")renderLobby();
+    if(phase==="game")renderMinimap();
+  }
+}
+function startGpsAuto(manual){
+  if(!navigator.geolocation){
+    gpsBtnStatus("GPS INDISPONÍVEL");
+    if(manual)toast("GPS não disponível neste aparelho.");
+    return;
+  }
+  if(gpsWatchId!==null){
+    if(manual)toast(gpsHasFix?"📍 GPS ativo: sua posição é detectada automaticamente.":"Buscando sua localização pelo GPS…");
+    return;
+  }
+  if(!manual&&gpsAutoTried)return;   /* automático tenta 1x por sala; negado, só o botão reativa */
+  gpsAutoTried=true;
+  gpsBtnStatus("📍 GPS: BUSCANDO…");
+  try{
+    gpsWatchId=navigator.geolocation.watchPosition(applyGpsFix,function(err){
+      if(err&&err.code===1){   /* permissão negada: para de insistir sozinho */
+        if(gpsWatchId!==null){
+          try{navigator.geolocation.clearWatch(gpsWatchId)}catch(e){}
+          gpsWatchId=null;
+        }
+        gpsBtnStatus("📍 ATIVAR GPS");
+        if(manual)toast("GPS negado. Libera a localização nas permissões do navegador pra posição ser detectada sozinha.",4200);
+      }else{
+        gpsBtnStatus("📍 GPS: BUSCANDO…");
+        if(manual)toast("Ainda não consegui o GPS — ele continua tentando sozinho.");
+      }
+    },{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+  }catch(e){gpsWatchId=null;gpsBtnStatus("📍 ATIVAR GPS")}
+}
+$("btnGps").addEventListener("click",function(){startGpsAuto(true)});
 
 /* ---------- calibração frente a frente ---------- */
 function humanOpponents(){
@@ -3991,6 +4060,7 @@ function enterGame(skipCam){
     $("enterOverlay").classList.add("on");
   }
   calibUiSig="";updateCalibUi();
+  startGpsAuto(false);   /* garantia: GPS ligado na partida também, sem marcar nada */
   if(humanOpponents().length&&!calibrated)bigMsg("🎯 Frente a frente? Apertem CALIBRAR nos dois celulares!",2800);
   else bigMsg("Adversário na sua frente — ATIRE! (arraste a tela pra mirar)",2400);
   compassFallbackCheck();
