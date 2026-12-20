@@ -80,7 +80,11 @@
   .mapdir{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #fff;transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 0 4px #00e5ff)}
   .maplbl{position:absolute;transform:translate(-50%,0);font-size:11px;font-weight:800;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
   /* ---------- GAME ---------- */
-  #game{position:fixed;inset:0;background:#05070f;overflow:hidden;touch-action:none}
+  /* v20dez-11: altura = viewport DINÂMICA (dvh). Com inset:0 a tela do
+     jogo podia passar da área visível (barra do navegador / navegação
+     do Android) e os botões de baixo ficavam escondidos/cortados.
+     dvh acompanha a área que dá pra ver, em pé e deitado. */
+  #game{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;background:#05070f;overflow:hidden;touch-action:none}
   #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   #arena{position:absolute;inset:0;background:
     radial-gradient(ellipse at 50% 110%,#123a5e 0%,transparent 60%),
@@ -226,7 +230,8 @@
     #beam{top:50%}
     #fireBtn{width:92px;height:92px;font-size:16px;right:16px;bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #minimap{width:92px;height:92px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    #btnPause{width:46px;height:46px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #btnPause{width:46px;height:46px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #btnRotate{bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .botTarget .drone{width:70px;height:70px}
     .botTarget .drone.humanoidFigure{width:84px;height:auto}
     #btnRotate{display:none}
@@ -288,7 +293,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-10</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-11</span></p>
   </div>
 
   <div class="card" id="profileBar">
@@ -401,7 +406,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-10</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-11</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -602,7 +607,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-10</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-11</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
@@ -826,33 +831,35 @@ function inviteLink(){
 }
 function ensureAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}catch(e){return null}}
 function beep(f,d,type){var ctx=ensureAudio();if(!ctx)return;try{var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(d||.15));o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(d||.15))}catch(e){}}
-/* Som de tiro REAL sintetizado (v20dez-10, sem arquivo externo) —
-   pedido do Brian: nada de "pew" de laser. Um disparo de verdade tem
-   4 camadas, todas geradas na hora com WebAudio:
-   1) estalo inicial (crack): ruído curtíssimo e agudo;
-   2) estampido (blast): ruído grave com filtro fechando + leve
-      saturação, é o "corpo" do tiro;
-   3) baque grave (thump): senoide caindo de ~150Hz pra ~42Hz +
-      harmônico pra o alto-falante do celular conseguir reproduzir;
-   4) eco curto de ambiente fechado (delay com filtro), como tiro
-      dentro de casa.
+/* Som de tiro REALISTA sintetizado (v20dez-11, sem arquivo externo) —
+   pedido do Brian: som de tiro de verdade, não laser nem "estouro de
+   desenho". Um disparo real dentro de casa tem, nesta ordem:
+   1) estalo supersônico: transiente agudíssimo de ~8ms;
+   2) estampido da boca do cano: ruído "marrom" (grave, com corpo —
+      ruído branco puro soa como chiado de TV) com o filtro fechando
+      rápido, energia quase toda nos primeiros 150ms;
+   3) ressonância grave do cômodo (~110-220Hz) por baixo;
+   4) clique mecânico da arma (ferrolho/gatilho) logo depois;
+   5) eco de ambiente fechado por convolução (resposta de impulso de
+      cômodo gerada na hora), em vez de delay repetindo — é o que faz
+      soar "dentro de casa" e não efeito de estúdio.
    vol=1 é o TEU tiro, colado e estalando; vol menor é tiro dos
-   outros: além de mais baixo, vem ABAFADO (filtro fechado, sem
-   estalo agudo) e com mais eco — som de tiro de longe, de outro
-   cômodo. */
-var shotNoiseBuf=null,shotMaster=null,shotCurve=null;
+   outros: mais baixo, ABAFADO (sem estalo, filtro fechado) e com
+   mais eco — tiro de longe, de outro cômodo. */
+var shotNoiseBuf=null,shotBrownBuf=null,shotMaster=null,shotCurve=null,shotRoomIR=null;
 function sfxShot(vol){
   var ctx=ensureAudio();if(!ctx)return;
   try{
     var t=ctx.currentTime+.001;
     var v=Math.max(.05,Math.min(1,vol||1));
     var dist=1-v;                       /* 0 = teu tiro, .65 = longe */
-    var vary=.94+Math.random()*.12;     /* cada tiro um tiquinho diferente */
+    var vary=.95+Math.random()*.1;      /* cada tiro um tiquinho diferente */
     if(!shotMaster){
+      /* compressor leve: segura o pico sem achatar o estampido */
       var comp=ctx.createDynamicsCompressor();
-      comp.threshold.value=-14;comp.knee.value=18;comp.ratio.value=12;
-      comp.attack.value=.001;comp.release.value=.18;
-      var mg=ctx.createGain();mg.gain.value=.95;
+      comp.threshold.value=-9;comp.knee.value=12;comp.ratio.value=5;
+      comp.attack.value=.0005;comp.release.value=.12;
+      var mg=ctx.createGain();mg.gain.value=1;
       comp.connect(mg);mg.connect(ctx.destination);
       shotMaster=comp;
     }
@@ -860,55 +867,87 @@ function sfxShot(vol){
       var len=ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
       for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
       shotNoiseBuf=buf;
+      /* ruído marrom: integra o branco com vazamento = grave com corpo */
+      var bb=ctx.createBuffer(1,len,ctx.sampleRate),bd=bb.getChannelData(0),last=0;
+      for(var k=0;k<len;k++){last=(last+.02*(Math.random()*2-1))/1.02;bd[k]=last*3.2}
+      shotBrownBuf=bb;
     }
     if(!shotCurve){
       shotCurve=new Float32Array(256);
-      for(var j=0;j<256;j++){var x=j/128-1;shotCurve[j]=Math.tanh(2.2*x)}
+      for(var j=0;j<256;j++){var x=j/128-1;shotCurve[j]=Math.tanh(1.8*x)}
+    }
+    if(!shotRoomIR){
+      /* impulso de cômodo: ruído estéreo morrendo em ~0,55s, com as
+         primeiras reflexões mais fortes (paredes perto) */
+      var irLen=Math.floor(ctx.sampleRate*.55);
+      shotRoomIR=ctx.createBuffer(2,irLen,ctx.sampleRate);
+      for(var ch=0;ch<2;ch++){
+        var id=shotRoomIR.getChannelData(ch),lpState=0;
+        for(var n=0;n<irLen;n++){
+          var tt=n/ctx.sampleRate;
+          var decay=Math.exp(-tt*9)*(tt<.012?tt/.012:1);
+          lpState+=.28*((Math.random()*2-1)-lpState);  /* eco abafado */
+          id[n]=lpState*decay*1.6;
+        }
+      }
     }
     var out=ctx.createGain();out.gain.value=1;out.connect(shotMaster);
-    function noise(dur){
-      var src=ctx.createBufferSource();src.buffer=shotNoiseBuf;src.loop=true;
-      src.start(t,Math.random()*.5);src.stop(t+dur+.05);return src;
+    /* eco do cômodo: uma parte do tiro vai pra convolução */
+    var wet=ctx.createGain();wet.gain.value=.16+.5*dist;
+    var conv=ctx.createConvolver();conv.buffer=shotRoomIR;
+    var wetLp=ctx.createBiquadFilter();wetLp.type="lowpass";
+    wetLp.frequency.value=3200-2100*dist;
+    out.connect(wet);wet.connect(conv);conv.connect(wetLp);wetLp.connect(shotMaster);
+    function noise(buffer,dur,delay){
+      var src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;
+      src.start(t+(delay||0),Math.random()*.5);src.stop(t+(delay||0)+dur+.05);return src;
     }
-    function env(g,peak,attack,decayEnd){
-      g.gain.setValueAtTime(.0001,t);
-      g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+attack);
-      g.gain.exponentialRampToValueAtTime(.0001,t+decayEnd);
+    function env(g,peak,attack,decayEnd,delay){
+      var st=t+(delay||0);
+      g.gain.setValueAtTime(.0001,st);
+      g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),st+attack);
+      g.gain.exponentialRampToValueAtTime(.0001,st+decayEnd);
     }
     /* 1) estalo inicial — some quando o tiro é de longe */
-    var crack=noise(.08),hp=ctx.createBiquadFilter(),cg=ctx.createGain();
-    hp.type="highpass";hp.frequency.value=(1500-1050*dist)*vary;
-    env(cg,.85*v*(1-.75*dist),.002,.05+.04*dist);
-    crack.connect(hp);hp.connect(cg);cg.connect(out);
-    /* 2) estampido: ruído grave saturado, filtro fechando rápido */
-    var blast=noise(.5),lp=ctx.createBiquadFilter(),sh=ctx.createWaveShaper(),bg=ctx.createGain();
-    lp.type="lowpass";lp.Q.value=.7;
-    lp.frequency.setValueAtTime((6800-4900*dist)*vary,t);
-    lp.frequency.exponentialRampToValueAtTime(300,t+.17);
+    var crack=noise(shotNoiseBuf,.05),bp=ctx.createBiquadFilter(),cg=ctx.createGain();
+    bp.type="bandpass";bp.frequency.value=(3600-2400*dist)*vary;bp.Q.value=.6;
+    env(cg,.9*v*(1-.85*dist),.001,.028+.03*dist);
+    crack.connect(bp);bp.connect(cg);cg.connect(out);
+    /* 2) estampido: ruído marrom saturado, filtro fechando rápido */
+    var blast=noise(shotBrownBuf,.45),lp=ctx.createBiquadFilter(),sh=ctx.createWaveShaper(),bg=ctx.createGain();
+    lp.type="lowpass";lp.Q.value=.5;
+    lp.frequency.setValueAtTime((5200-3800*dist)*vary,t);
+    lp.frequency.exponentialRampToValueAtTime(220,t+.13);
     sh.curve=shotCurve;
-    env(bg,1.05*v,.003,.30+.16*dist);
+    env(bg,1.5*v,.002,.20+.18*dist);
     blast.connect(lp);lp.connect(sh);sh.connect(bg);bg.connect(out);
-    /* 3) baque grave + harmônico audível no celular */
-    [[150,42,.95,"sine"],[330,95,.30,"triangle"]].forEach(function(o){
+    /* camada de ar do estampido (médio-agudo, morre em ~70ms) */
+    var air=noise(shotNoiseBuf,.16),alp=ctx.createBiquadFilter(),ag=ctx.createGain();
+    alp.type="lowpass";alp.Q.value=.4;
+    alp.frequency.setValueAtTime((7500-5500*dist)*vary,t);
+    alp.frequency.exponentialRampToValueAtTime(600,t+.07);
+    env(ag,.55*v,.0015,.085+.06*dist);
+    air.connect(alp);alp.connect(ag);ag.connect(out);
+    /* 3) ressonância grave do cômodo + baque curto (sem tom eletrônico:
+       ganho menor, queda rápida) */
+    [[118,40,.55],[205,88,.20]].forEach(function(o){
       var osc=ctx.createOscillator(),og=ctx.createGain();
-      osc.type=o[3];
+      osc.type="sine";
       osc.frequency.setValueAtTime(o[0]*vary,t);
-      osc.frequency.exponentialRampToValueAtTime(o[1],t+.15);
-      env(og,o[2]*v*(1-.35*dist),.004,.24);
-      osc.connect(og);og.connect(out);osc.start(t);osc.stop(t+.3);
+      osc.frequency.exponentialRampToValueAtTime(o[1],t+.11);
+      env(og,o[2]*v*(1-.3*dist),.003,.17);
+      osc.connect(og);og.connect(out);osc.start(t);osc.stop(t+.22);
     });
-    /* 4) eco curto de casa: duas reflexões abafadas + realimentação
-       que morre sozinha (ganho zerado e desconecta no fim) */
-    var echoIn=ctx.createGain();echoIn.gain.value=.20+.22*dist;
-    var dly=ctx.createDelay(.5);dly.delayTime.value=.085;
-    var ef=ctx.createBiquadFilter();ef.type="lowpass";
-    ef.frequency.value=1900-1150*dist;
-    var fb=ctx.createGain();fb.gain.value=.34;
-    fb.gain.setValueAtTime(.34,t);
-    fb.gain.exponentialRampToValueAtTime(.001,t+.65);
-    out.connect(echoIn);echoIn.connect(dly);dly.connect(ef);
-    ef.connect(fb);fb.connect(dly);ef.connect(shotMaster);
-    setTimeout(function(){try{out.disconnect();echoIn.disconnect()}catch(e){}},950);
+    /* 4) clique mecânico da arma, ~45ms depois (só no teu tiro) */
+    if(dist<.3){
+      [0,.028].forEach(function(dly,idx){
+        var clk=noise(shotNoiseBuf,.03,dly+.042),hp=ctx.createBiquadFilter(),kg=ctx.createGain();
+        hp.type="highpass";hp.frequency.value=idx?2600:3400;
+        env(kg,(idx?.10:.14)*v,.001,.018,dly+.042);
+        clk.connect(hp);hp.connect(kg);kg.connect(out);
+      });
+    }
+    setTimeout(function(){try{out.disconnect();wet.disconnect()}catch(e){}},1300);
   }catch(e){}
 }
 function sfxHit(eliminated){
@@ -1121,7 +1160,7 @@ $("btnGoogleOut").addEventListener("click",function(){
 /* ---------- instalar como aplicativo (PWA, v20dez-10) ----------
    Manifest real em data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA3MGIxYSIsImNhdGVnb3JpZXMiOlsiZ2FtZXMiLCJlbnRlcnRhaW5tZW50Il0sImRlc2NyaXB0aW9uIjoiTGFzZXIgdGFnIGNvbSBhIGPDom1lcmEgZG8gY2VsdWxhci4gVm9jw6ogZSBzZXVzIGFtaWdvcywgbmEgbWVzbWEgY2FzYS4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tbWFza2FibGUtNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImlkIjoiLi4vIiwibGFuZyI6InB0LUJSIiwibmFtZSI6IlB1bHNvIE5lb24gT25saW5lIiwib3JpZW50YXRpb24iOiJhbnkiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJQdWxzbyBOZW9uIiwic3RhcnRfdXJsIjoiLi4vIiwidGhlbWVfY29sb3IiOiIjMDcwYjFhIn0= + ícones PNG
    192/512/maskable. Service worker: só controla a página se estiver
-   na raiz do site como sw.js (publicar data:application/javascript;base64,LyogUHVsc28gTmVvbiDigJQgc2VydmljZSB3b3JrZXIgKHYyMGRlei0xMCkKICAgQVRFTsOHw4NPIE5BIFBVQkxJQ0HDh8ODTzogc2VydmljZSB3b3JrZXIgc8OzIGNvbnRyb2xhIGEgcMOhZ2luYSBzZSBlc3RpdmVyCiAgIG5hIE1FU01BIHBhc3RhIGRlbGEgKG91IGFjaW1hKS4gRXN0ZSBhcnF1aXZvIGZpY2EgZW0gYXNzZXRzLyBubwogICBwcm9qZXRvLCBtYXMgbm8gbGluayBvZmljaWFsIGVsZSBwcmVjaXNhIHNlciBwdWJsaWNhZG8gVEFNQsOJTSBuYQogICByYWl6IGRvIHNpdGUgY29tbyAic3cuanMiIChhbyBsYWRvIGRvIGluZGV4Lmh0bWwpLCBqdW50byBkYSBwYXN0YQogICBhc3NldHMvIGludGVpcmEgKG1hbmlmZXN0ICsgw61jb25lcykuIE8gaW5kZXguaHRtbCByZWdpc3RyYSAic3cuanMiCiAgIChyYWl6KTsgc2UgZWxlIG7Do28gZXN0aXZlciBsw6EsIG8gcmVnaXN0cm8gZmFsaGEgZW0gc2lsw6puY2lvIGUgbwogICBib3TDo28gSU5TVEFMQVIgQVBQIGNhaSBuYXMgaW5zdHJ1w6fDtWVzIG1hbnVhaXMuCiAgIEVzdHJhdMOpZ2lhOiByZWRlIHByaW1laXJvIChvIGpvZ28gYXR1YWxpemEgc2VtcHJlIG5vIG1lc21vIGxpbmssCiAgIG5hZGEgZGUgdmVyc8OjbyB2ZWxoYSBwcmVzYSBubyBjYWNoZSksIGNhY2hlIHPDsyBjb21vIHJlc2VydmEKICAgb2ZmbGluZSBkYSB0ZWxhIGluaWNpYWwgZSBkb3Mgw61jb25lcy4gKi8KdmFyIENBQ0hFID0gInB1bHNvLW5lb24tdjIwZGV6LTEwIjsKdmFyIENPUkUgPSBbIi4vIiwgIi4vaW5kZXguaHRtbCIsICIuL2Fzc2V0cy9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgIi4vYXNzZXRzL2ljb24tMTkyLnBuZyIsICIuL2Fzc2V0cy9pY29uLTUxMi5wbmciLAogICIuL2Fzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLCAiLi9hc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGMpIHsgcmV0dXJuIGMuYWRkQWxsKENPUkUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsgfSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgcmV0dXJuIGsgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGUpIHsKICB2YXIgcmVxID0gZS5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmw7CiAgdHJ5IHsgdXJsID0gbmV3IFVSTChyZXEudXJsKTsgfSBjYXRjaCAoZXJyKSB7IHJldHVybjsgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBmb250ZXMvTVFUVDogZGlyZXRvIG5hIHJlZGUgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfQogICAgICByZXR1cm4gcmVzOwogICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vaW5kZXguaHRtbCIpOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg== TAMBÉM na raiz,
+   na raiz do site como sw.js (publicar data:application/javascript;base64,LyogUHVsc28gTmVvbiDigJQgc2VydmljZSB3b3JrZXIgKHYyMGRlei0xMSkKICAgQVRFTsOHw4NPIE5BIFBVQkxJQ0HDh8ODTzogc2VydmljZSB3b3JrZXIgc8OzIGNvbnRyb2xhIGEgcMOhZ2luYSBzZSBlc3RpdmVyCiAgIG5hIE1FU01BIHBhc3RhIGRlbGEgKG91IGFjaW1hKS4gRXN0ZSBhcnF1aXZvIGZpY2EgZW0gYXNzZXRzLyBubwogICBwcm9qZXRvLCBtYXMgbm8gbGluayBvZmljaWFsIGVsZSBwcmVjaXNhIHNlciBwdWJsaWNhZG8gVEFNQsOJTSBuYQogICByYWl6IGRvIHNpdGUgY29tbyAic3cuanMiIChhbyBsYWRvIGRvIGluZGV4Lmh0bWwpLCBqdW50byBkYSBwYXN0YQogICBhc3NldHMvIGludGVpcmEgKG1hbmlmZXN0ICsgw61jb25lcykuIE8gaW5kZXguaHRtbCByZWdpc3RyYSAic3cuanMiCiAgIChyYWl6KTsgc2UgZWxlIG7Do28gZXN0aXZlciBsw6EsIG8gcmVnaXN0cm8gZmFsaGEgZW0gc2lsw6puY2lvIGUgbwogICBib3TDo28gSU5TVEFMQVIgQVBQIGNhaSBuYXMgaW5zdHJ1w6fDtWVzIG1hbnVhaXMuCiAgIEVzdHJhdMOpZ2lhOiByZWRlIHByaW1laXJvIChvIGpvZ28gYXR1YWxpemEgc2VtcHJlIG5vIG1lc21vIGxpbmssCiAgIG5hZGEgZGUgdmVyc8OjbyB2ZWxoYSBwcmVzYSBubyBjYWNoZSksIGNhY2hlIHPDsyBjb21vIHJlc2VydmEKICAgb2ZmbGluZSBkYSB0ZWxhIGluaWNpYWwgZSBkb3Mgw61jb25lcy4gKi8KdmFyIENBQ0hFID0gInB1bHNvLW5lb24tdjIwZGV6LTExIjsKdmFyIENPUkUgPSBbIi4vIiwgIi4vaW5kZXguaHRtbCIsICIuL2Fzc2V0cy9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgIi4vYXNzZXRzL2ljb24tMTkyLnBuZyIsICIuL2Fzc2V0cy9pY29uLTUxMi5wbmciLAogICIuL2Fzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLCAiLi9hc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGMpIHsgcmV0dXJuIGMuYWRkQWxsKENPUkUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsgfSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgcmV0dXJuIGsgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGUpIHsKICB2YXIgcmVxID0gZS5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmw7CiAgdHJ5IHsgdXJsID0gbmV3IFVSTChyZXEudXJsKTsgfSBjYXRjaCAoZXJyKSB7IHJldHVybjsgfQogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOyAvKiBmb250ZXMvTVFUVDogZGlyZXRvIG5hIHJlZGUgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfQogICAgICByZXR1cm4gcmVzOwogICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vaW5kZXguaHRtbCIpOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg== TAMBÉM na raiz,
    ao lado do index.html — ver comentário dentro dele); aqui o
    registro é tentado só fora de iframe e em HTTPS, e falha em
    silêncio se o arquivo não estiver lá. Se o navegador não oferecer
@@ -1183,7 +1222,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-10</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-11</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -3160,7 +3199,7 @@ window.addEventListener("keydown",function(e){
 /* Câmera: só esconde a arena virtual quando o vídeo tem imagem de
    verdade (videoWidth>0). Se falhar, arena clara + aviso — nunca tela
    preta silenciosa. Fallbacks de facingMode em cadeia. */
-var camStream=null,camOn=false;
+var camStream=null,camOn=false,camGen=0;
 function camFail(msg){
   camOn=false;
   var v=$("cam");v.style.display="none";$("arena").style.display="block";
@@ -3168,49 +3207,66 @@ function camFail(msg){
   w.textContent=msg+" Arena virtual ativada — dá pra jogar igual. Toca em ⏸ → CÂMERA pra tentar de novo.";
   w.classList.add("on");
 }
-function startCamera(){
+function startCamera(force){
+  /* v20dez-11 (regressão da v10): câmera do jeito que funcionava.
+     - NENHUMA resolução forçada (sem width/height): o aparelho usa a
+       câmera traseira na resolução natural dele;
+     - se a câmera já está ligada e mostrando imagem, NÃO reinicia
+       (reiniciar no meio era o que deixava a tela preta);
+     - a arena virtual só some quando o primeiro quadro de verdade
+       chega — nunca tela preta silenciosa;
+     - se uma tentativa não mostrar imagem, tenta a próxima sozinha,
+       e no fim cai na arena com aviso (fallback de sempre). */
+  if(!force&&camOn&&camStream&&camStream.getVideoTracks().some(function(t){return t.readyState==="live"}))return;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     camFail("Câmera não disponível neste navegador.");
     return;
   }
+  var gen=++camGen;
   if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+  camOn=false;
   var tries=[
-    {video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false},
+    {video:{facingMode:{ideal:"environment"}},audio:false},
     {video:{facingMode:"environment"},audio:false},
     {video:true,audio:false}
   ];
   (function attempt(i){
+    if(gen!==camGen)return;               /* chamada mais nova manda */
     if(i>=tries.length){camFail("Não consegui ligar a câmera (permissão negada ou câmera ocupada).");return}
     navigator.mediaDevices.getUserMedia(tries[i]).then(function(s){
+      if(gen!==camGen){s.getTracks().forEach(function(t){t.stop()});return}
       camStream=s;
       var v=$("cam");
       v.muted=true;v.playsInline=true;v.autoplay=true;
       v.srcObject=s;
       var track=s.getVideoTracks()[0];
-      if(track)track.onended=function(){camFail("A câmera desligou.")};
+      if(track)track.onended=function(){if(gen===camGen&&camOn)camFail("A câmera desligou.")};
       var shown=false;
       function showVideo(){
-        if(shown)return;
-        if(v.videoWidth>0){
+        if(shown||gen!==camGen)return;
+        /* só mostra quando tem quadro de verdade rodando */
+        if(v.videoWidth>0&&v.readyState>=2&&!v.paused){
           shown=true;camOn=true;
           v.style.display="block";$("arena").style.display="none";
           $("camWarn").classList.remove("on");
           toast("Câmera ligada. Nada é gravado nem enviado.");
         }
       }
-      v.onloadedmetadata=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});showVideo()};
+      v.onloadedmetadata=function(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});showVideo()};
+      v.onplaying=showVideo;
       v.ontimeupdate=showVideo;
+      if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){showVideo()});
       var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});
       setTimeout(function(){
-        if(!shown&&v.videoWidth===0){
-          if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
-          camFail("A câmera abriu mas não mostrou imagem.");
-        }
-      },3500);
-    }).catch(function(){attempt(i+1)});
+        if(gen!==camGen||shown)return;
+        /* abriu mas não mostrou imagem: tenta a próxima opção */
+        if(camStream===s){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+        attempt(i+1);
+      },4000);
+    }).catch(function(){if(gen===camGen)attempt(i+1)});
   })(0);
 }
-$("btnCam").addEventListener("click",function(){$("pauseMenu").classList.remove("on");startCamera()});
+$("btnCam").addEventListener("click",function(){$("pauseMenu").classList.remove("on");startCamera(true)});
 
 /* ---------- tela cheia imersiva + pausa ---------- */
 function unlockOrientation(){
