@@ -95,7 +95,7 @@
   .mapdot{position:absolute;width:26px;height:26px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:12px;font-weight:800;color:#04121a;border:2px solid #fff3;pointer-events:none}
   .mapdot.me{box-shadow:0 0 0 3px #fff,0 0 16px #00e5ff}
   .mapdir{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #fff;transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 0 4px #00e5ff)}
-  .maplbl{position:absolute;transform:translate(-50%,0);font-size:11px;font-weight:800;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
+  .maplbl{position:absolute;transform:translate(-50%,0);font-size:11px;font-weight:800;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap;background:#050a1ed9;border:1px solid #2a3c7d;border-radius:999px;padding:1px 6px;z-index:2}
   /* ---------- GAME ---------- */
   /* v20dez-12: altura = viewport DINÂMICA (dvh). Com inset:0 a tela do
      jogo podia passar da área visível (barra do navegador / navegação
@@ -160,8 +160,14 @@
   .botTarget{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;transition:left .12s linear}
   .botTarget .drone{width:92px;height:92px;margin:0 auto;filter:drop-shadow(0 0 14px #ff2d95aa);animation:bob 1.6s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-9px)}}
-  .botTarget .bname{font-family:Orbitron,sans-serif;font-weight:800;color:#ff7ab8;text-shadow:0 2px 8px #000;font-size:16px;margin-top:2px}
-  .botTarget .bhp{color:#ff2d95;font-size:17px;letter-spacing:3px;text-shadow:0 2px 6px #000;line-height:1}
+  /* v20dez-14: nome, dificuldade, estado e vidas num ÚNICO rótulo
+     por adversário (antes eram três linhas que se sobrepunham). */
+  .botTarget .blabel{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:92vw;background:#050a1ed9;border:1.5px solid #ff2d9588;border-radius:999px;padding:3px 9px;white-space:nowrap;position:relative;z-index:2;box-shadow:0 2px 10px #0009}
+  .botTarget .blabel.locked{background:#c2185bd9;border-color:#ff7ab8;box-shadow:0 0 16px #ff2d9588}
+  .botTarget .bname{font-family:Orbitron,sans-serif;font-weight:800;color:#ff7ab8;text-shadow:0 2px 8px #000;font-size:14px;line-height:1.15}
+  .botTarget .blabel.locked .bname{color:#fff}
+  .botTarget .bstatus{font-size:11px;font-weight:800;color:#ffd166;letter-spacing:.5px;text-transform:uppercase}
+  .botTarget .bhp{color:#ff2d95;font-size:14px;letter-spacing:1px;text-shadow:0 2px 6px #000;line-height:1}
   .botTarget .bhp .off{opacity:.25;filter:grayscale(1)}
   .botTarget.aiming .drone{filter:drop-shadow(0 0 26px #ff0033);animation:bob .35s ease-in-out infinite}
   .botTarget .charge{width:84px;height:8px;margin:5px auto 0;background:#0009;border:1px solid #ff2d95;border-radius:5px;overflow:hidden;display:none}
@@ -172,7 +178,7 @@
   .botEdge .arr{font-size:30px;line-height:1;color:#ff2d95}
   .botTarget.hiddenBot{opacity:.45}
   .botTarget.hiddenBot .drone{clip-path:inset(0 55% 0 0)}
-  .botTarget .bdiff{font-size:12px;font-weight:800;color:#ffd166;text-shadow:0 2px 6px #000;letter-spacing:1px}
+  .botTarget .bdiff{font-size:10px;font-weight:800;color:#ffd166;text-shadow:0 2px 6px #000;letter-spacing:.7px;text-transform:uppercase}
   #aimWarn{position:absolute;left:50%;top:16%;transform:translateX(-50%);z-index:7;pointer-events:none;background:#3d0218e6;border:2px solid #ff0033;color:#fff;font-family:Orbitron,sans-serif;font-weight:800;font-size:17px;text-align:center;padding:12px 16px;border-radius:16px;width:min(92vw,420px);display:none;box-shadow:0 0 26px #ff003388}
   #aimWarn.on{display:block;animation:warnPulse .4s ease-in-out infinite alternate}
   @keyframes warnPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.04)}}
@@ -209,8 +215,8 @@
   #end .box{width:min(94vw,440px);background:#0d1430;border:1px solid #24356e;border-radius:20px;padding:22px}
   .podium{list-style:none;margin:14px 0;padding:0}
   .podium li{display:flex;justify-content:space-between;padding:11px 6px;border-bottom:1px solid #1a2752;font-size:18px;font-weight:700}
-  .toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:#0e2a1a;border:1px solid #25d366;color:#d8ffe6;font-weight:800;font-size:16px;padding:13px 20px;border-radius:14px;z-index:50;transition:transform .25s;max-width:92vw;text-align:center}
-  .toast.on{transform:translateX(-50%) translateY(0)}
+  .toast{position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,calc(100% + 56px));opacity:0;visibility:hidden;pointer-events:none;background:#0e2a1a;border:1px solid #25d366;color:#d8ffe6;font-weight:800;font-size:16px;padding:13px 20px;border-radius:14px;z-index:50;transition:transform .25s,opacity .25s,visibility .25s;max-width:92vw;text-align:center}
+  .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
   #diagText{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.5;color:#c7dcf5;background:#080f26;border:1px solid #24356e;border-radius:12px;padding:12px;max-height:240px;overflow:auto;margin:0 0 12px;font-family:ui-monospace,Menlo,Consolas,monospace}
   #connStatus{text-align:center;font-weight:700;color:#ffd166;min-height:24px;margin:-4px 0 14px;font-size:16px}
   #aimHint{position:absolute;left:50%;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:7;background:#050a1ee6;border:1.5px solid #ffd166;color:#ffe9b0;font-weight:800;font-size:15px;text-align:center;padding:9px 14px;border-radius:14px;width:min(88vw,380px);display:none;pointer-events:none}
@@ -315,7 +321,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-13</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-14</span></p>
   </div>
 
   <div class="card" id="profileBar">
@@ -428,7 +434,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-13</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-14</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -629,7 +635,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-13</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-14</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
@@ -839,7 +845,8 @@ var backInLobbyDuringGame=false;
 /* ---------- util ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function safeColor(c){return COLORS.indexOf(c)>=0?c:COLORS[0]}
-function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},2600)}
+function hideToast(){var el=$("toast");if(!el)return;clearTimeout(el._t);el.classList.remove("on")}
+function toast(t,ms){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(hideToast,ms||2600)}
 function show(id){["home","profile","lobby","game"].forEach(function(s){$(s).classList.toggle("on",s===id)})}
 function normDeg(d){d=d%360;return d<0?d+360:d}
 function angDiff(a,b){var d=Math.abs(normDeg(a)-normDeg(b));return d>180?360-d:d}
@@ -1250,7 +1257,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-13</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-14</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -3057,12 +3064,36 @@ $("plist").addEventListener("click",function(e){
 });
 function drawMap(el,labels){
   if(!el)return;
+  var visible=playerList().filter(function(p){
+    return p.bot||p.id===me.id||isOnlinePlayer(p);
+  });
+  /* v20dez-14: um nome por jogador no mapa, em faixas separadas
+     quando estão perto e preso dentro das bordas do mapinha. */
+  var labelLane={};
+  if(labels){
+    visible.slice().sort(function(a,b){return a.y-b.y||a.x-b.x})
+      .forEach(function(p,i,arr){
+        var lane=0;
+        for(var j=0;j<i;j++){
+          var q=arr[j];
+          if(Math.abs(p.x-q.x)<.30&&Math.abs(p.y-q.y)<.10)
+            lane=Math.max(lane,(labelLane[q.id]||0)+1);
+        }
+        labelLane[p.id]=lane;
+      });
+  }
   var html="";
-  playerList().forEach(function(p){
-    if(!p.bot&&p.id!==me.id&&!isOnlinePlayer(p))return;
+  visible.forEach(function(p){
     html+='<div class="mapdot'+(p.id===me.id?" me":"")+'" style="left:'+(p.x*100)+'%;top:'+(p.y*100)+'%;background:'+safeColor(p.color)+';opacity:'+(p.alive?1:.3)+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>';
     if(p.id===me.id)html+='<div class="mapdir" style="left:calc('+(p.x*100)+'% - 7px);top:calc('+(p.y*100)+'% - 30px);transform:rotate('+me.heading+'deg)"></div>';
-    if(labels)html+='<div class="maplbl" style="left:'+(p.x*100)+'%;top:calc('+(p.y*100)+'% + 15px)">'+esc(p.name)+'</div>';
+    if(labels){
+      var lx=Math.min(.84,Math.max(.16,p.x))*100;
+      var lane=labelLane[p.id]||0;
+      var top=p.y>.82
+        ?"calc("+(p.y*100)+"% - "+(36+lane*18)+"px)"
+        :"calc("+(p.y*100)+"% + "+(15+lane*18)+"px)";
+      html+='<div class="maplbl" style="left:'+lx+'%;top:'+top+'">'+esc(p.name)+'</div>';
+    }
   });
   el.innerHTML=html;
 }
@@ -3120,7 +3151,12 @@ function calibrateAim(){
     opps=anyHumanOpponents().filter(function(p){return p.alive});
   }
   if(!opps.length){
-    toast("Calibração é com outra pessoa na sala: fiquem frente a frente, apontem um pro outro e apertem CALIBRAR nos dois celulares. Assim que o adversário entrar na sala, este botão calibra.");
+    /* v20dez-14: no treino não há calibração com humanoide e o aviso
+       não pode ficar na tela da partida. No lobby ele some sozinho. */
+    var training=playerList().some(function(p){return p.bot});
+    if(phase==="game"&&training){sweepPresence();return}
+    if(phase==="game")bigMsg("Calibração é com outra pessoa na sala",2200);
+    else toast("Calibração é com outra pessoa na sala. Quando ela entrar, fiquem frente a frente e apertem CALIBRAR nos dois celulares.",3600);
     sweepPresence();renderLobby();
     return;
   }
@@ -3433,7 +3469,7 @@ $("btnEnterGame").addEventListener("click",function(){
 function enterGame(skipCam){
   var wasGameScreen=$("game").classList.contains("on");
   backInLobbyDuringGame=false;
-  show("game");$("end").classList.remove("on");
+  show("game");$("end").classList.remove("on");hideToast();
   if(!wasGameScreen)pushBackTrap();
   applyLobbyActionUi();
   lastShot=0;reloading=false;updateFireBtn();renderBots();
@@ -3499,7 +3535,8 @@ function updateCompass(){
   var t=(phase==="game")?lockTarget():null;
   $("cross").classList.toggle("lock",!!t);
   var ln=$("lockName");
-  if(t){ln.className="";ln.textContent="🎯 ALVO: "+t.name+" — ATIRA!"}
+  if(t&&!t.bot){ln.className="";ln.textContent="🎯 ALVO: "+t.name+" — ATIRA!"}
+  else if(t&&t.bot){ln.className="";ln.textContent=""}
   else if(phase==="game"&&calibrated&&humanOpponents().length){
     /* calibrado e sem trava: mostra pra que lado o adversário está */
     var mine2=players[me.id]||{x:me.x,y:me.y};
@@ -3592,13 +3629,36 @@ function renderBots(){
   var box=$("bots");if(!box)return;
   if(phase!=="game"){box.innerHTML="";return}
   var mine=players[me.id]||{x:me.x,y:me.y};
+  var locked=lockTarget();
   /* v20dez-12: elemento PERSISTENTE por robô. Antes o innerHTML era
      refeito a cada giro da bússola: a animação de balanço reiniciava
      sem parar e o humanoide parecia estátua no mesmo canto. Agora
      só posição/estado mudam; o desenho só é refeito quando vida,
-     mira ou escondido mudam. */
+     mira ou escondido mudam.
+     v20dez-14: um rótulo só por adversário; quando dois estão perto
+     na tela, os rótulos sobem em faixas diferentes em vez de se
+     sobreporem. Fora da vista, as setas também ganham alturas
+     diferentes em cada borda. */
+  var aliveBots=playerList().filter(function(p){return p.bot&&p.alive});
+  var labelLane={},edgeOffset={},edgeCount={left:0,right:0};
+  aliveBots.map(function(bot){
+      var diff=signedDiff(angleTo(mine,bot),me.heading);
+      return{bot:bot,diff:diff,left:50+(diff/70)*46};
+    }).filter(function(e){return Math.abs(e.diff)<=70})
+    .sort(function(a,b){return a.left-b.left})
+    .forEach(function(e,i,arr){
+      var viewW=forceLandscape?window.innerHeight:window.innerWidth;
+      var laneGap=Math.max(24,Math.min(70,260/viewW*100));
+      labelLane[e.bot.id]=(i&&e.left-arr[i-1].left<laneGap)?(labelLane[arr[i-1].bot.id]||0)+1:0;
+    });
+  aliveBots.forEach(function(bot){
+    var diff=signedDiff(angleTo(mine,bot),me.heading);
+    if(Math.abs(diff)<=70)return;
+    var side=diff>0?"right":"left",n=edgeCount[side]++;
+    edgeOffset[bot.id]=[0,-88,88,-176,176][n]||(n%2?-1:1)*88*Math.ceil(n/2);
+  });
   var seen={};
-  playerList().filter(function(p){return p.bot&&p.alive}).forEach(function(bot){
+  aliveBots.forEach(function(bot){
     seen[bot.id]=1;
     var bearing=angleTo(mine,bot);
     var diff=signedDiff(bearing,me.heading);
@@ -3611,11 +3671,14 @@ function renderBots(){
       var left=50+(diff/70)*46;
       var dist=Math.sqrt(Math.pow(bot.x-mine.x,2)+Math.pow(bot.y-mine.y,2));
       var hearts="";for(var h=0;h<HPMAX;h++)hearts+='<span class="'+(h<bot.hp?"":"off")+'">♥</span>';
-      var labels='<div class="bname">'+esc(bot.name)+(aiming?" — MIRANDO!":(bot.hidden?" — escondido":""))+'</div>'
-        +'<div class="bdiff">'+(BOT_DIFF[bot.diff]||BOT_DIFF.medio).label+(bot.hidden?" · atrás da parede (simulação)":"")+'</div>'
-        +'<div class="bhp">'+hearts+'</div>'
+      var status=aiming?"mirando":(bot.hidden?"escondido":"");
+      var labels='<div class="blabel"><span class="bname">'+esc(bot.name)+'</span>'
+        +'<span class="bdiff">'+(BOT_DIFF[bot.diff]||BOT_DIFF.medio).label+'</span>'
+        +(status?'<span class="bstatus">'+status+'</span>':"")
+        +'<span class="bhp">'+hearts+'</span></div>'
         +'<div class="charge"><i></i></div>';
-      var cls,style,sig=bot.model+"|"+bot.hp+"|"+(aiming?1:0)+"|"+(bot.hidden?1:0)+"|"+bot.name+"|"+bot.diff;
+      var cls,style,currentScale=1,sig=bot.model+"|"+bot.hp+"|"+(aiming?1:0)+"|"+(bot.hidden?1:0)+"|"+bot.name+"|"+bot.diff;
+      var zIndex=Math.max(1,Math.round(30-dist*20));
       if(bot.model==="humanoide"||bot.model==="robo"){
         var landscapeNow=forceLandscape||window.innerWidth>window.innerHeight;
         var vfov=landscapeNow?40:62;
@@ -3626,19 +3689,34 @@ function renderBots(){
         feetPct=Math.min(96,feetPct);
         var viewH=forceLandscape?window.innerWidth:window.innerHeight;
         var figH=Math.max(70,(feetPct-headPct)/100*viewH);
-        var gscale=Math.max(.38,Math.min(2.4,figH/196));
+        var gscale=Math.max(.38,Math.min(2.4,figH/196));currentScale=gscale;
         cls="botTarget grounded"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
-        style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%";
+        style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;z-index:"+zIndex+";transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%";
         if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
         el.className=cls;el.style.cssText=style;
         if(el.dataset.sig!==sig){el.innerHTML=labels+botSvg(bot.model)+'<div class="groundShadow"></div>';el.dataset.sig=sig}
       }else{
-        var scale=Math.max(.65,Math.min(1.35,1.25-dist));
+        var scale=Math.max(.65,Math.min(1.35,1.25-dist));currentScale=scale;
         cls="botTarget"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
-        style="left:"+left+"%;top:44%;transform:translate(-50%,-50%) scale("+scale.toFixed(2)+")";
+        style="left:"+left+"%;top:44%;z-index:"+zIndex+";transform:translate(-50%,-50%) scale("+scale.toFixed(2)+")";
         if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
         el.className=cls;el.style.cssText=style;
         if(el.dataset.sig!==sig){el.innerHTML=botSvg(bot.model)+labels;el.dataset.sig=sig}
+      }
+      var lab=el.querySelector(".blabel");
+      if(lab){
+        /* prende o rótulo dentro da tela mesmo com o humanoide na
+           borda; a faixa vertical separa rótulos próximos */
+        var viewW=forceLandscape?window.innerHeight:window.innerWidth;
+        var half=Math.min(viewW/2-4,lab.offsetWidth/2+4);
+        var center=left/100*viewW;
+        var desired=Math.min(viewW-half,Math.max(half,center));
+        var shift=(desired-center)/(currentScale||1);
+        var laneShift=-(labelLane[bot.id]||0)*32/(currentScale||1);
+        /* contra-escala: o rótulo mantém tamanho legível e fixo na
+           tela, sem crescer junto com a figura quando ela aproxima */
+        lab.style.transform="translate("+shift.toFixed(1)+"px,"+laneShift.toFixed(1)+"px) scale("+(1/(currentScale||1)).toFixed(3)+")";
+        lab.classList.toggle("locked",!!(locked&&locked.id===bot.id));
       }
       if(aiming){
         var bar=el.querySelector(".charge i");
@@ -3648,7 +3726,8 @@ function renderBots(){
       var side=diff>0?"right":"left";
       var esig=side+"|"+(aiming?1:0)+"|"+(bot.hidden?1:0)+"|"+bot.name;
       if(!el||el.dataset.kind!=="edge"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="edge";box.appendChild(el)}
-      el.className="botEdge "+side;el.style.cssText="";
+      el.className="botEdge "+side;
+      el.style.cssText="top:calc(42% + "+(edgeOffset[bot.id]||0)+"px)";
       if(el.dataset.sig!==esig){
         el.innerHTML='<div class="arr">'+(diff>0?"▶":"◀")+'</div>'
           +esc(bot.name)+'<br>'+(aiming?"MIRANDO!":(bot.hidden?"escondido":"vira pra cá"));
@@ -3686,13 +3765,29 @@ $("fireBtn").addEventListener("click",function(){
   var lock=lockTarget();
   sendToHost({t:"shoot",heading:me.heading,raw:rawHeading,cal:calibrated,lockId:lock?lock.id:null});
 });
+function matchRanking(){
+  var list=playerList().slice();
+  var byScore=function(a,b){
+    return b.score-a.score||(b.alive?1:0)-(a.alive?1:0)||b.hp-a.hp||String(a.name).localeCompare(String(b.name));
+  };
+  var humans=list.filter(function(pl){return !pl.bot&&!pl.provisional});
+  var aliveHumans=humans.filter(function(pl){return pl.alive});
+  var winner=null;
+  /* Com 2+ pessoas, quem sobreviveu vence; encerrando com mais de
+     uma pessoa viva, vence a maior pontuação entre as vivas. No
+     treino solo os humanoides renascem, então "sobrevivente" não
+     decide: vale a maior pontuação da partida. */
+  if(humans.length>1&&aliveHumans.length===1)winner=aliveHumans[0];
+  else if(humans.length>1&&aliveHumans.length>1)winner=aliveHumans.slice().sort(byScore)[0];
+  else winner=list.slice().sort(byScore)[0]||null;
+  var rest=list.filter(function(pl){return pl!==winner}).sort(byScore);
+  return{winner:winner,list:winner?[winner].concat(rest):rest};
+}
 function showEnd(){
-  stopBots();clearRespawnTimers();
+  stopBots();clearRespawnTimers();hideToast();
   pruneEliminatedOffline();
   var key=matchId||endSignature();
-  var list=playerList().slice().sort(function(a,b){return b.score-a.score});
-  var winner=list.filter(function(pl){return pl.alive&&!pl.bot&&(pl.id===me.id||isOnlinePlayer(pl))})[0]
-    ||list.filter(function(pl){return pl.alive})[0]||list[0];
+  var ranking=matchRanking(),list=ranking.list,winner=ranking.winner;
   $("endTitle").textContent=winner?("🏆 "+winner.name+" VENCEU!"):"FIM DE JOGO";
   $("podium").innerHTML=list.map(function(pl,i){
     var note=!pl.alive?" (eliminado)":((!pl.bot&&pl.id!==me.id&&!isOnlinePlayer(pl))?" (sem sinal)":"");
