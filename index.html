@@ -104,14 +104,21 @@
   #cross.lock .r{border-color:#ff2d95;border-width:5px;box-shadow:0 0 30px #ff2d95,inset 0 0 22px #ff2d9577;animation:lockPulse .45s ease-in-out infinite alternate}
   #cross.lock .d{background:#fff;box-shadow:0 0 16px #ff2d95,0 0 6px #fff}
   @keyframes lockPulse{from{transform:scale(1)}to{transform:scale(1.09)}}
-  #lockName{position:absolute;left:50%;top:calc(46% + 52px);transform:translateX(-50%);font-family:Orbitron,sans-serif;font-weight:800;color:#fff;text-shadow:0 2px 8px #000;font-size:18px;z-index:4;pointer-events:none;white-space:nowrap;background:#c2185be6;border:2px solid #ff7ab8;border-radius:999px;padding:6px 16px;box-shadow:0 0 22px #ff2d95aa}
+  #lockName{position:absolute;left:50%;top:calc(46% + 50px);transform:translateX(-50%);font-family:Orbitron,sans-serif;font-weight:800;color:#fff;text-shadow:0 2px 8px #000;font-size:15px;z-index:4;pointer-events:none;white-space:nowrap;background:#c2185bd9;border:1.5px solid #ff7ab8;border-radius:999px;padding:4px 13px;box-shadow:0 0 16px #ff2d9588}
   #lockName:empty{display:none}
   #lockName.near{background:#050a1ed9;border-color:#00e5ff88;color:#9fefff;box-shadow:none;font-size:15px}
-  /* barra de calibração frente a frente (2 celulares reais) */
-  #calibBar{position:absolute;left:50%;top:calc(114px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:7;width:min(94vw,460px);display:none;align-items:center;gap:10px;background:#1a0530e8;border:2px solid #ff2d95;border-radius:16px;padding:9px 10px 9px 14px;box-shadow:0 0 24px #ff2d9566}
-  #calibBar.on{display:flex}
-  #calibBar span{flex:1;font-weight:800;font-size:15px;line-height:1.3;color:#ffe3f1}
-  #calibBar button{flex:none;border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(90deg,#d81b72,#ff2d95);color:#fff;font-family:Orbitron,sans-serif;font-weight:800;font-size:15px;letter-spacing:.5px;box-shadow:0 0 18px #ff2d9588}
+  /* v20dez-8: calibração na partida virou só um ícone 🎯 pequeno e
+     discreto no canto (a faixa grande RECALIBRAR saiu da tela a
+     pedido do Brian). O texto de status fica no title/aria-label e
+     o botão grande continua no lobby e no menu de pausa. */
+  #calibBar{position:absolute;left:12px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6;display:none}
+  #calibBar.on{display:block}
+  #calibBar span{display:none}
+  #calibBar button{width:46px;height:46px;min-height:46px;border-radius:50%;border:1.5px solid #ff2d9588;background:#1a0530cc;color:#fff;font-size:20px;line-height:1;padding:0;box-shadow:0 0 12px #ff2d9544;backdrop-filter:blur(4px)}
+  #calibBar button:active{transform:scale(.92)}
+  #calibBar.needs button{border-color:#ff2d95;animation:calibPulse 1s ease-in-out infinite alternate}
+  #calibBar.done button{opacity:.55;border-color:#25d36688;box-shadow:none}
+  @keyframes calibPulse{from{box-shadow:0 0 6px #ff2d9555}to{box-shadow:0 0 20px #ff2d95cc}}
   #gun{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:min(80vw,340px);z-index:3;pointer-events:none;filter:drop-shadow(0 0 14px #00e5ff66)}
   #gun.kick{animation:kick .24s ease-out}
   #flash{position:absolute;left:50%;bottom:calc(min(80vw,340px)*.722 - 74px);transform:translateX(-50%) scale(.4);width:120px;z-index:4;pointer-events:none;opacity:0;filter:drop-shadow(0 0 22px #ffb300)}
@@ -159,7 +166,10 @@
   #btnPause{position:absolute;left:12px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;background:#050a1ed9;color:#cfe6ff;border:1px solid #2a3c7d;font-size:20px;z-index:6}
   #pauseMenu{position:fixed;inset:0;background:#05070fd9;z-index:30;display:none;place-items:center;padding:20px}
   #pauseMenu.on{display:grid}
-  #pauseMenu .box{width:min(94vw,400px);background:#0d1430;border:1px solid #24356e;border-radius:20px;padding:22px}
+  #pauseMenu .box{width:min(94vw,400px);max-height:94dvh;overflow:auto;background:#0d1430;border:1px solid #24356e;border-radius:20px;padding:22px}
+  #confirmRemove{position:fixed;inset:0;background:#05070fd9;z-index:60;display:none;place-items:center;padding:20px}
+  #confirmRemove.on{display:grid}
+  #confirmRemove .box{width:min(94vw,400px);background:#0d1430;border:2px solid #ff2d95;border-radius:20px;padding:22px;text-align:center}
   #camWarn{position:absolute;left:50%;top:calc(196px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:6;background:#2a1e02e6;border:1.5px solid #ffd166;color:#ffe9b0;font-weight:800;font-size:15px;text-align:center;padding:10px 14px;border-radius:14px;width:min(92vw,440px);display:none}
   #camWarn.on{display:block}
   #enterOverlay{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:#05070f99;padding:22px}
@@ -201,9 +211,8 @@
     #btnRotate{display:none}
     .botEdge{top:50%;max-width:88px;padding:7px 6px;font-size:12px}
     #aimWarn{top:12%;font-size:15px;padding:9px 12px}
-    #calibBar{top:calc(90px + env(safe-area-inset-top,0px));width:min(72vw,460px);padding:6px 8px 6px 12px}
-    #calibBar span{font-size:13.5px}
-    #calibBar button{padding:9px 13px;font-size:14px}
+    #calibBar{left:66px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #calibBar button{width:46px;height:46px}
     #msg{top:31%;font-size:20px}
     #camWarn{top:calc(150px + env(safe-area-inset-top,0px))}
     #aimHint{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -245,9 +254,8 @@
   body.force-landscape #aimHint{bottom:118px;width:min(88dvh,380px)}
   body.force-landscape #camWarn{width:min(92dvh,560px)}
   body.force-landscape #aimWarn{width:min(92dvh,420px)}
-  body.force-landscape #calibBar{top:90px;width:min(72dvh,460px);padding:6px 8px 6px 12px}
-  body.force-landscape #calibBar span{font-size:13.5px}
-  body.force-landscape #calibBar button{padding:9px 13px;font-size:14px}
+  body.force-landscape #calibBar{left:66px;bottom:14px}
+  body.force-landscape #calibBar button{width:46px;height:46px}
   body.force-landscape #msg{width:92dvh}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -259,7 +267,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-7</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-8</span></p>
   </div>
 
   <div class="card">
@@ -300,11 +308,11 @@
       <li>Cada um abre o link no próprio celular, põe o nome e entra.</li>
       <li>No lobby, toque no <b>mapinha</b> para marcar onde você está na casa (ou use o GPS).</li>
       <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: quando a mira ficar <b>rosa</b> e aparecer <b>🎯 ALVO</b>, o tiro acerta.</li>
-      <li><b>Jogando com outra pessoa de verdade?</b> Antes de atirar, fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares (no lobby ou na barra rosa da partida). A bússola de cada celular aponta pra um lado diferente — é a calibração que faz o adversário na sua frente virar <b>ALVO</b> de verdade. Mudou de cômodo ou a mira ficou estranha? Calibra de novo, frente a frente.</li>
+      <li><b>Jogando com outra pessoa de verdade?</b> Antes de atirar, fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares (no lobby, no ícone 🎯 pequeno no canto da partida ou no menu de pausa ⏸). A bússola de cada celular aponta pra um lado diferente — é a calibração que faz o adversário na sua frente virar <b>ALVO</b> de verdade. Mudou de cômodo ou a mira ficou estranha? Calibra de novo, frente a frente.</li>
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
       <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b>: gira o celular que o jogo gira junto (precisa da <b>rotação automática ligada</b> no celular). Se a tela não girar, toca no botão <b>⟳ DEITADO</b> na partida que o jogo gira na marra. Quando o adversário de treino morre, ele <b>renasce em outro lugar</b> (frente, lado ou atrás) e o jogo <b>avisa onde</b>. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
       <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
-      <li>Quem <b>sair do jogo</b> some da sala em <b>~20 segundos</b> (sem sinal = fora do lobby e do mapinha). O dono também pode apertar <b>REMOVER</b> do lado do nome pra tirar um jogador fantasma na hora. O botão <b>CALIBRAR</b> fica visível pro <b>dono e pro participante</b> no lobby e na partida; se o adversário estiver sem sinal por instantes, dá pra calibrar em direção a ele mesmo assim.</li>
+      <li>Quem <b>sair do jogo</b> some da sala em <b>~20 segundos</b> (sem sinal = fora do lobby e do mapinha). O <b>dono da sala</b> pode apertar <b>REMOVER</b> do lado do nome — no <b>lobby</b> e, durante a partida, no <b>menu de pausa ⏸</b> — pra tirar um participante ou jogador fantasma na hora, com confirmação. Quem é removido sai da sala e <b>não reentra sozinho</b>. O <b>CALIBRAR</b> fica disponível pro <b>dono e pro participante</b> no lobby, no ícone 🎯 pequeno no canto da partida e no menu de pausa; se o adversário estiver sem sinal por instantes, dá pra calibrar em direção a ele mesmo assim.</li>
       <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente e a partida continua no <b>mesmo código e mesmo link</b>. Se o dono só trocar de aplicativo por um tempo, ao voltar ele <b>reconecta e sincroniza sozinho</b>.</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — só posição aproximada, direção da mira, vida e pontos passam entre os celulares.</p>
@@ -315,7 +323,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-7</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-8</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -361,7 +369,7 @@
 
   <div class="card" id="calibCard">
     <label>🎯 Calibrar a mira — dono E participante</label>
-    <p class="hint" style="margin:0 0 10px">Fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares — <b>quem criou a sala e quem entrou pelo link</b>, os dois têm este botão aqui no lobby e na partida. Sem isso, a bússola de cada aparelho aponta pra um lado e o adversário na sua frente <b>não vira alvo</b> — você atira e o jogo diz que errou.</p>
+    <p class="hint" style="margin:0 0 10px">Fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares — <b>quem criou a sala e quem entrou pelo link</b>, os dois têm este botão aqui no lobby, o ícone 🎯 pequeno no canto da partida e o botão no menu de pausa. Sem isso, a bússola de cada aparelho aponta pra um lado e o adversário na sua frente <b>não vira alvo</b> — você atira e o jogo diz que errou.</p>
     <button class="btn btn-pink" id="btnCalibrateLobby">🎯 CALIBRAR — ESTOU APONTANDO PRO ADVERSÁRIO</button>
     <p class="hint" id="calibStatus" style="margin-top:10px;text-align:center"></p>
   </div>
@@ -402,7 +410,7 @@
   <div id="compass"><div id="compassStrip"></div><div id="compassMarks"></div></div>
   <div id="cross"><div class="r"></div><div class="d"></div></div>
   <div id="lockName"></div>
-  <div id="calibBar"><span id="calibBarText"></span><button id="btnCalibrateGame">🎯 CALIBRAR</button></div>
+  <div id="calibBar"><span id="calibBarText"></span><button id="btnCalibrateGame" aria-label="Calibrar mira: frente a frente com o adversário, aperta aqui nos dois celulares" title="Calibrar mira (frente a frente)">🎯</button></div>
   <div id="bots"></div>
   <div id="aimWarn"></div>
   <div id="beam"></div>
@@ -509,10 +517,22 @@
     <button class="btn btn-ghost mt" id="btnFullscreen">TELA CHEIA: ENTRAR / SAIR</button>
     <button class="btn btn-ghost mt" id="btnRotatePause">⟳ JOGAR DEITADO (GIRAR A TELA)</button>
     <button class="btn btn-pink mt" id="btnCalibratePause">🎯 CALIBRAR MIRA (FRENTE A FRENTE)</button>
+    <div id="pausePlayersWrap" style="display:none;margin-top:16px;text-align:left">
+      <label>👑 Dono da sala — remover participante</label>
+      <ul class="plist" id="pausePlist"></ul>
+    </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-7</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-8</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
+  </div>
+</div>
+
+<div id="confirmRemove" role="alertdialog" aria-modal="true" aria-labelledby="confirmRemoveText">
+  <div class="box">
+    <p id="confirmRemoveText" style="font-weight:800;font-size:19px;line-height:1.45;margin:4px 0 18px"></p>
+    <button class="btn btn-pink" id="btnConfirmRemove">SIM, REMOVER</button>
+    <button class="btn btn-ghost mt" id="btnCancelRemove">CANCELAR</button>
   </div>
 </div>
 
@@ -530,7 +550,7 @@ var phase="home";         // home | lobby | game | end
 var botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
 var headingSource="arrastar a tela";
 var roomName="",hostId=null,checkingIncumbent=false,migrating=false;
-/* Transporte v20dez-7: MQTT sobre WSS (porta 443 primeiro) é o canal
+/* Transporte v20dez-8: MQTT sobre WSS (porta 443 primeiro) é o canal
    PRINCIPAL do jogo — presença retida, estado retido da sala, lobby,
    tiros/vida/pontos por tópicos da sala. Nada de WebRTC nem de dono
    precisando estar online pra o convidado entrar: ele entra no lobby
@@ -561,14 +581,14 @@ function deleteFixedRoom(){
   toast("Sala fixa excluída. Próxima sala terá código novo.");
 }
 var rawHeading=null,compassOffset=null,compassListening=false,compassMoved=false,manualDragged=false,compassHintTimer=null;
-/* Calibração frente a frente (v20dez-7): a direção do jogo de cada
+/* Calibração frente a frente (v20dez-8): a direção do jogo de cada
    celular nasce zerada pra onde ele estava apontando, e a bússola de
    cada aparelho tem erro próprio — por isso o adversário REAL na mira
    não virava alvo e o tiro dizia "errou". Ao apertar CALIBRAR apontando
    pro adversário, a direção atual vira a direção dele no mapa; girar o
    corpo gira a partir daí. Os dois calibrando, as direções sincronizam. */
 var calibrated=false,calibUiSig="";
-/* v20dez-7: presença expira sem heartbeat, popup de vitória uma vez
+/* v20dez-8: presença expira sem heartbeat, popup de vitória uma vez
    por partida, dono remove fantasma, calibração só com quem está online */
 var PRESENCE_TTL_MS=20000;
 var matchId=null,endShownFor=null,removedIds={},eliminatedInMatch={};
@@ -589,12 +609,79 @@ function inviteLink(){
      onde a página foi aberta */
   return "https://societyarenamaster-sketch.github.io/pulso-neon/?sala="+me.code;
 }
-function beep(f,d,type){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.15));o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.15))}catch(e){}}
+function ensureAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}catch(e){return null}}
+function beep(f,d,type){var ctx=ensureAudio();if(!ctx)return;try{var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(d||.15));o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(d||.15))}catch(e){}}
+/* Som de tiro a laser sintetizado (v20dez-8, sem arquivo externo):
+   "pew" descendente + chiado curto. vol<1 = tiro dos outros, mais longe. */
+function sfxShot(vol){
+  var ctx=ensureAudio();if(!ctx)return;
+  try{
+    var t=ctx.currentTime,v=(vol||1);
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sawtooth";
+    o.frequency.setValueAtTime(1650,t);
+    o.frequency.exponentialRampToValueAtTime(160,t+.22);
+    g.gain.setValueAtTime(.22*v,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.24);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.25);
+    var o2=ctx.createOscillator(),g2=ctx.createGain();
+    o2.type="square";
+    o2.frequency.setValueAtTime(2300,t);
+    o2.frequency.exponentialRampToValueAtTime(320,t+.16);
+    g2.gain.setValueAtTime(.08*v,t);
+    g2.gain.exponentialRampToValueAtTime(.001,t+.17);
+    o2.connect(g2);g2.connect(ctx.destination);o2.start(t);o2.stop(t+.18);
+    /* chiado do disparo */
+    var len=Math.floor(ctx.sampleRate*.12),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    var src=ctx.createBufferSource();src.buffer=buf;
+    var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.1;
+    bp.frequency.setValueAtTime(3200,t);
+    bp.frequency.exponentialRampToValueAtTime(700,t+.12);
+    var ng=ctx.createGain();ng.gain.setValueAtTime(.16*v,t);
+    ng.gain.exponentialRampToValueAtTime(.001,t+.12);
+    src.connect(bp);bp.connect(ng);ng.connect(ctx.destination);src.start(t);
+  }catch(e){}
+}
+function sfxHit(eliminated){
+  var ctx=ensureAudio();if(!ctx)return;
+  try{
+    var t=ctx.currentTime;
+    [eliminated?784:659,eliminated?1047:880,eliminated?1319:1175].forEach(function(f,i){
+      var o=ctx.createOscillator(),g=ctx.createGain(),st=t+i*.07;
+      o.type="triangle";o.frequency.value=f;
+      g.gain.setValueAtTime(.2,st);
+      g.gain.exponentialRampToValueAtTime(.001,st+.22);
+      o.connect(g);g.connect(ctx.destination);o.start(st);o.stop(st+.23);
+    });
+  }catch(e){}
+}
+function sfxHurt(){
+  var ctx=ensureAudio();if(!ctx)return;
+  try{
+    var t=ctx.currentTime;
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sawtooth";
+    o.frequency.setValueAtTime(240,t);
+    o.frequency.exponentialRampToValueAtTime(55,t+.32);
+    g.gain.setValueAtTime(.28,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.34);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.35);
+    var len=Math.floor(ctx.sampleRate*.2),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    var src=ctx.createBufferSource();src.buffer=buf;
+    var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;
+    var ng=ctx.createGain();ng.gain.setValueAtTime(.22,t);
+    ng.gain.exponentialRampToValueAtTime(.001,t+.2);
+    src.connect(lp);lp.connect(ng);ng.connect(ctx.destination);src.start(t);
+  }catch(e){}
+}
+function sfxMiss(){var ctx=ensureAudio();if(!ctx)return;try{var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(170,t+.16);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.18)}catch(e){}}
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-7</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-8</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -999,20 +1086,21 @@ var msgTimer=null;
 function bigMsg(t,ms){var el=$("msg");el.textContent=t;el.style.opacity="1";clearTimeout(msgTimer);msgTimer=setTimeout(function(){el.style.opacity="0"},ms||1600)}
 function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated){
   if(shooterId===me.id){
-    if(hitId){beep(eliminated?880:660,.18,"square");buzz(40);bigMsg(eliminated?("ELIMINOU "+hitName+"! +300"):("ACERTOU "+hitName+"! +100"))}
-    else{beep(180,.12,"sawtooth");bigMsg("ERROU…",800)}
+    if(hitId){sfxHit(eliminated);buzz(40);bigMsg(eliminated?("ELIMINOU "+hitName+"! +300"):("ACERTOU "+hitName+"! +100"))}
+    else{sfxMiss();bigMsg("ERROU…",800)}
   }else if(hitId===me.id){
     var d=$("dmg");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");
-    beep(120,.3,"sawtooth");buzz([120,60,120]);
+    sfxShot(.7);sfxHurt();buzz([120,60,120]);
     bigMsg(eliminated?"VOCÊ FOI ELIMINADO!":("ATINGIDO POR "+shooterName+"!"),2000);
     updateFireBtn();
-  }else if(hitId){
-    bigMsg(shooterName+" acertou "+hitName,1100);
+  }else{
+    sfxShot(.35);   /* tiro de outro jogador / robô, ao longe */
+    if(hitId)bigMsg(shooterName+" acertou "+hitName,1100);
   }
 }
 
 /* ---------- transporte: MQTT sobre WSS (443 primeiro) ----------
-   Arquitetura v20dez-7 (o WebRTC/PeerJS foi abandonado: ao sair pro
+   Arquitetura v20dez-8 (o WebRTC/PeerJS foi abandonado: ao sair pro
    WhatsApp pra mandar o convite, o celular suspende o dono e o
    convidado chamava um endereço morto por 45s).
    Agora o estado do jogo anda por tópicos MQTT da sala:
@@ -1292,7 +1380,33 @@ function resetToLobby(announce){
     hostBroadcastState();
   }
 }
-/* Dono remove jogador fantasma na hora, sem esperar expirar. */
+/* Dono remove participante (v20dez-8): botão REMOVER no lobby e no
+   menu de pausa durante a partida, sempre com confirmação na tela.
+   O removido recebe o aviso, sai, apaga a sala salva do aparelho e
+   fica bloqueado de reentrar sozinho por 10 min (presença, join e
+   mensagens dele são ignorados pelo dono nesse período). */
+var pendingRemoveId=null;
+function renderPausePlayers(){
+  var wrap=$("pausePlayersWrap"),ul=$("pausePlist");
+  if(!wrap||!ul)return;
+  var others=me.isHost?playerList().filter(function(pl){return pl.id!==me.id}):[];
+  wrap.style.display=me.isHost?"block":"none";
+  if(!me.isHost)return;
+  ul.innerHTML=others.length?others.map(function(pl){
+    var online=isOnlinePlayer(pl);
+    return '<li><span class="av" style="background:'+safeColor(pl.color)+'">'+esc(pl.name.charAt(0).toUpperCase())+'</span>'+esc(pl.name)
+      +(pl.bot?' <span class="tag">TREINO</span>':(!online?' <span class="tag" style="color:#ff7ab8">SEM SINAL</span>':""))
+      +(!pl.alive?' <span class="tag" style="color:#ff7ab8">ELIMINADO</span>':"")
+      +'<button type="button" class="rm" data-remove="'+esc(pl.id)+'">REMOVER</button></li>';
+  }).join(""):'<li style="color:#8fa8c9">Nenhum outro participante na sala.</li>';
+}
+function askRemovePlayer(id){
+  if(!me.isHost||id===me.id)return;
+  var pl=players[id];if(!pl)return;
+  pendingRemoveId=id;
+  $("confirmRemoveText").textContent="Remover "+pl.name+" da sala? Ele sai na hora e não reentra sozinho.";
+  $("confirmRemove").classList.add("on");
+}
 function removePlayer(id){
   if(!me.isHost||id===me.id)return;
   var pl=players[id];if(!pl)return;
@@ -1303,9 +1417,21 @@ function removePlayer(id){
   if(!pl.bot)broadcast({t:"removed",to:id});
   toast(name+" removido da sala.");
   dlog(diag.stage,name+" removido da sala pelo dono.");
-  hostBroadcastState();renderLobby();
+  hostBroadcastState();renderLobby();renderPausePlayers();renderMinimap();renderHud();updateCalibUi();
   if(phase==="game")checkEnd();
 }
+$("btnConfirmRemove").addEventListener("click",function(){
+  $("confirmRemove").classList.remove("on");
+  var id=pendingRemoveId;pendingRemoveId=null;
+  if(id)removePlayer(id);
+});
+$("btnCancelRemove").addEventListener("click",function(){
+  pendingRemoveId=null;$("confirmRemove").classList.remove("on");
+});
+$("pausePlist").addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-remove]"):null;
+  if(b)askRemovePlayer(b.getAttribute("data-remove"));
+});
 function mergePresenceIntoLobby(){
   if(phase!=="lobby")return;
   presenceList().forEach(function(pr){
@@ -1661,9 +1787,15 @@ function onRoomEvent(m){
     removedIds[m.to]=Date.now();
     delete players[m.to];delete presenceMap[m.to];
     if(m.to===me.id){
+      /* removido pelo dono: sai e NÃO reentra sozinho — apaga a sala
+         salva deste aparelho (sem isso, reabrir o jogo reconectava) */
+      storeSet("pulsoGuestRoom",null);
+      $("pauseMenu").classList.remove("on");$("end").classList.remove("on");
+      exitFullscreen();
       toast("O dono da sala removeu você da partida.");
       leaveRoomCleanup();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
-    }else renderLobby();
+      $("statusHome").textContent="O dono da sala removeu você. Pra voltar, precisa entrar de novo pelo link/código — e o dono pode remover de novo.";
+    }else{renderLobby();renderPausePlayers();renderMinimap();updateCalibUi()}
     return;
   }
   if(m.t==="welcome"&&m.to===me.id){
@@ -1700,6 +1832,10 @@ function onRoomEvent(m){
 }
 function onInbox(m){
   if(!me.isHost||checkingIncumbent||!m||m.from===me.id)return;
+  if(recentlyRemoved(String(m.from).slice(0,80))){
+    if(m.t==="join")broadcast({t:"removed",to:String(m.from).slice(0,80)});
+    return;   /* removido não reentra sozinho nem manda tiro/posição */
+  }
   touchPresence(String(m.from).slice(0,80),m.name||(players[m.from]&&players[m.from].name),"guest");
   if(m.t==="join"){
     var pid=String(m.from).slice(0,80);
@@ -1948,12 +2084,12 @@ function renderLobby(){
       (pl.id===me.id?' <span style="color:#8fa8c9">(você)</span>':'')+tags+rm+'</li>';
   }).join("");
   drawMap($("lobbyMap"),true);
-  renderHostLine();
+  renderHostLine();renderPausePlayers();
   updateCalibUi();
 }
 $("plist").addEventListener("click",function(e){
   var b=e.target&&e.target.closest?e.target.closest("[data-remove]"):null;
-  if(b)removePlayer(b.getAttribute("data-remove"));
+  if(b)askRemovePlayer(b.getAttribute("data-remove"));
 });
 function drawMap(el,labels){
   if(!el)return;
@@ -2005,7 +2141,7 @@ function humanOpponents(){
 function anyHumanOpponents(){
   /* qualquer humano na lista da sala, mesmo sem sinal no momento:
      serve pra barra CALIBRAR da partida nunca sumir da tela do
-     participante (v20dez-7: "não tem esse botão pra calibrar") */
+     participante (v20dez-8: "não tem esse botão pra calibrar") */
   return playerList().filter(function(p){return p.id!==me.id&&!p.bot});
 }
 function calibrateAim(){
@@ -2058,26 +2194,24 @@ function updateCalibUi(){
   }
   var bar=$("calibBar"),txt=$("calibBarText"),btn=$("btnCalibrateGame");
   if(!bar)return;
-  /* v20dez-7: na partida a barra CALIBRAR fica SEMPRE visível pro
-     dono E pro participante enquanto houver humano na sala — mesmo
-     depois de calibrar (vira RECALIBRAR), mesmo se o adversário
-     estiver sem sinal no momento. Sumir era o bug relatado. */
+  /* v20dez-8: na partida NÃO há faixa grande — só o ícone 🎯 pequeno
+     no canto (pulsa enquanto falta calibrar, apaga quando todos
+     calibraram). Disponível pro dono E pro participante enquanto
+     houver humano na sala; o botão grande fica no lobby e na pausa. */
   var show=phase==="game"&&humans.length>0;
   bar.classList.toggle("on",!!show);
   if(show){
-    if(calibrated&&opps.length&&!waiting.length){
-      txt.innerHTML="✅ <b>Todos calibrados!</b> Mudou de cômodo ou a mira estranhou? Recalibra frente a frente.";
-      btn.textContent="🎯 RECALIBRAR";
-    }else if(calibrated&&waiting.length){
-      txt.innerHTML="✅ Você calibrou. Falta <b>"+esc(waiting[0].name)+"</b> apertar CALIBRAR no celular dele, apontando pra você.";
-      btn.textContent="🎯 RECALIBRAR";
-    }else if(calibrated){
-      txt.innerHTML="✅ Você calibrou. Falta o adversário apertar CALIBRAR no celular dele, apontando pra você.";
-      btn.textContent="🎯 RECALIBRAR";
-    }else{
-      txt.innerHTML="🎯 <b>Frente a frente?</b> Apontem um celular pro outro e apertem <b>CALIBRAR</b> nos dois — senão o tiro diz que errou.";
-      btn.textContent="🎯 CALIBRAR";
-    }
+    var status;
+    if(calibrated&&opps.length&&!waiting.length)status="Todos calibrados! Toca pra recalibrar frente a frente se mudar de cômodo.";
+    else if(calibrated&&waiting.length)status="Você calibrou. Falta "+waiting[0].name+" apertar CALIBRAR no celular dele, apontando pra você.";
+    else if(calibrated)status="Você calibrou. Falta o adversário apertar CALIBRAR no celular dele, apontando pra você.";
+    else status="Calibrar mira: frente a frente, apontem um celular pro outro e apertem nos dois — senão o tiro diz que errou.";
+    txt.textContent=status;
+    btn.textContent="🎯";
+    btn.title=status;
+    btn.setAttribute("aria-label",status);
+    bar.classList.toggle("needs",!calibrated||waiting.length>0);
+    bar.classList.toggle("done",!!(calibrated&&opps.length&&!waiting.length));
   }
 }
 $("btnCalibrateLobby").addEventListener("click",calibrateAim);
@@ -2280,6 +2414,7 @@ function exitFullscreen(){
 }
 $("btnPause").addEventListener("click",function(){
   $("btnEndGame").style.display=me.isHost?"block":"none";
+  renderPausePlayers();
   $("pauseMenu").classList.add("on");
 });
 $("btnResume").addEventListener("click",function(){$("pauseMenu").classList.remove("on")});
@@ -2525,7 +2660,7 @@ $("fireBtn").addEventListener("click",function(){
   var gun=$("gun");gun.classList.remove("kick");void gun.offsetWidth;gun.classList.add("kick");
   var beam=$("beam");beam.classList.remove("go");void beam.offsetWidth;beam.classList.add("go");
   var fl=$("flash");if(fl){fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go")}
-  beep(1250,.1,"square");buzz(25);
+  sfxShot(1);buzz(25);
   if(players[me.id]){players[me.id].x=me.x;players[me.id].y=me.y;players[me.id].heading=me.heading;players[me.id].raw=rawHeading;players[me.id].cal=calibrated}
   var lock=lockTarget();
   sendToHost({t:"shoot",heading:me.heading,raw:rawHeading,cal:calibrated,lockId:lock?lock.id:null});
@@ -2550,7 +2685,7 @@ function showEnd(){
 }
 
 /* ---------- diagnóstico: 2 jogadores simulados no transporte MQTT ----------
-   Mesmo caminho de verdade na v20dez-7: o convidado simulado entra
+   Mesmo caminho de verdade na v20dez-8: o convidado simulado entra
    PRIMEIRO (lobby + presença retida + join), o dono simulado chega
    depois, adota o convidado e publica o estado retido da sala; o
    convidado sincroniza. Brokers em paralelo (443 primeiro), igual ao jogo. */
