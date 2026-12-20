@@ -282,7 +282,7 @@
   @keyframes humanSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
   .botTarget.aiming .drone.humanoidFigure{animation:humanSway .45s ease-in-out infinite}
   .botTarget.grounded{transition:left .12s linear,top .12s linear}
-  .groundShadow{width:104px;height:20px;margin:-13px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,#000c 0%,#0007 55%,transparent 72%)}
+  .groundShadow{width:118px;height:24px;margin:-14px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,#000e 0%,#000a 45%,#0005 62%,transparent 72%)}
   /* modo deitado FORÇADO: gira o jogo mesmo com a rotação automática desligada */
   body.force-landscape #game{width:100dvh;height:100dvw;min-height:0;inset:auto;top:0;left:0;transform:translateX(100dvw) rotate(90deg);transform-origin:0 0}
   body.force-landscape .hud{padding-top:8px}
@@ -560,7 +560,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v20dez-18</span>
+    <span class="versionStamp">VERSÃO v20dez-19</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -675,7 +675,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-18</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-19</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -869,7 +869,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-18</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-19</span></p>
   </div>
 </div>
 
@@ -1059,18 +1059,32 @@ function deleteFixedRoom(){
   toast("Sala fixa excluída. Próxima sala terá código novo.");
 }
 var rawHeading=null,compassOffset=null,compassListening=false,compassMoved=false,manualDragged=false,compassHintTimer=null;
-/* Mira vertical (v20dez-18): o humanoide fica ancorado no chão do
-   mundo. camPitch = quanto a câmera baixou em relação à pose do
-   início da partida (graus, positivo = câmera pra baixo). Baixar a
-   câmera sobe o humanoide na tela e a mira (fixa no centro) desce
-   pelo corpo: cabeça, tronco, pernas. Levantar faz o contrário.
-   Vem da inclinação do aparelho (beta/gamma); arrastar a tela na
-   vertical é a reserva sem sensor. */
-var camPitch=0,sensorPitch=null,pitchBase=null,manualPitch=0;
-function clampPitch(v){return Math.max(-38,Math.min(42,v))}
+/* Mira vertical ancorada no chão (v20dez-19): camPitch é a
+   inclinação ABSOLUTA da câmera em relação ao horizonte (graus,
+   positivo = câmera pra baixo), lida da gravidade (beta/gamma) —
+   não é mais relativa à pose do início da partida. O humanoide
+   (1,70 m) fica de pé no chão de verdade, com os pés no chão e
+   sombra de contato: câmera a ~1,6 m de altura, cabeça um pouco
+   acima da linha da câmera e pés abaixo dela, conforme a
+   distância. Baixar a câmera faz a mira descer pelo corpo
+   (cabeça, tronco, pernas); baixar demais mira abaixo dos pés e
+   erra, levantar demais mira acima da cabeça e erra — igual
+   apontar pra uma pessoa de verdade na frente. Arrastar a tela
+   na vertical é a reserva sem sensor. */
+var CAM_H_M=1.6,BOT_H_M=1.7;
+var camPitch=0,sensorPitch=null,manualPitch=0;
+function clampPitch(v){return Math.max(-55,Math.min(70,v))}
 function updateCamPitch(){
-  var rel=(sensorPitch!==null&&pitchBase!==null)?sensorPitch-pitchBase:0;
-  camPitch=clampPitch(rel+manualPitch);
+  var abs=(sensorPitch!==null)?sensorPitch:0;
+  camPitch=clampPitch(abs+manualPitch);
+}
+/* ângulos da cabeça e dos pés abaixo do horizonte, na distância
+   do robô — a MESMA geometria desenha o corpo e decide o acerto */
+function groundAngles(dist){
+  var distM=Math.max(1.2,dist*12);
+  return{distM:distM,
+    head:-Math.atan((BOT_H_M-CAM_H_M)/distM)*180/Math.PI,
+    feet:Math.atan(CAM_H_M/distM)*180/Math.PI};
 }
 /* Calibração frente a frente (v20dez-8): a direção do jogo de cada
    celular nasce zerada pra onde ele estava apontando, e a bússola de
@@ -1686,7 +1700,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-18</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-19</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -1823,17 +1837,15 @@ function aimCandidate(shooter,heading,raw,grace,pitch){
   playerList().forEach(function(t){
     if(t.id===shooter.id||!t.alive||t.hidden||t.provisional||(!t.bot&&t.id!==me.id&&!isOnlinePlayer(t)))return;
     var dx=t.x-shooter.x,dy=t.y-shooter.y,dist=Math.sqrt(dx*dx+dy*dy);
-    /* mira vertical (v20dez-18): robô no chão só é alvo com a mira
-       sobre o corpo dele — da cabeça aos pés vale, acima da cabeça
-       ou abaixo dos pés (câmera pro céu/chão) não conta. Mesma
-       geometria do desenho: câmera a 1,55 m, topo da cabeça 0,15 m
-       acima dela. Sem pitch informado (tiro do robô, cliente antigo)
-       não filtra, como antes. */
+    /* mira vertical (v20dez-19): robô no chão só é alvo com a mira
+       sobre o corpo dele — da cabeça aos pés vale; acima da cabeça
+       ou abaixo dos pés (câmera levantada/baixada demais) erra.
+       Mesma geometria do desenho (groundAngles), folga de 3° só
+       pro ruído do sensor. Sem pitch informado (tiro do robô,
+       cliente antigo) não filtra, como antes. */
     if(t.bot&&(t.model==="humanoide"||t.model==="robo")&&typeof pitch==="number"&&isFinite(pitch)){
-      var distM=Math.max(1.4,dist*12);
-      var headPitch=-Math.atan(0.15/distM)*180/Math.PI;
-      var feetPitch=Math.atan(1.55/distM)*180/Math.PI;
-      if(pitch<headPitch-4||pitch>feetPitch+4)return;
+      var ga=groundAngles(dist);
+      if(pitch<ga.head-3||pitch>ga.feet+3)return;
     }
     var diff=dist<0.04?0:angDiff(heading,angleTo(shooter,t));
     var score=null;
@@ -3664,9 +3676,8 @@ function onOrient(e){
     var cz=Math.cos(e.beta*Math.PI/180)*Math.cos(e.gamma*Math.PI/180);
     var pDown=Math.asin(Math.max(-1,Math.min(1,cz)))*180/Math.PI;
     sensorPitch=(sensorPitch===null)?pDown:sensorPitch+(pDown-sensorPitch)*.35;
-    /* a pose do início da partida é o zero: enquadramento de sempre,
-       baixar/levantar a partir daí move o humanoide na tela */
-    if(pitchBase===null&&phase==="game")pitchBase=sensorPitch;
+    /* v20dez-19: pitch absoluto — 0 é câmera na horizontal, o chão
+       é o chão de verdade; nada de zerar na pose inicial */
     updateCamPitch();
   }
   var h=null;
@@ -3742,7 +3753,7 @@ $("game").addEventListener("pointermove",function(e){
   manualDragged=true;
   var hint=$("aimHint");if(hint)hint.classList.remove("on");
   me.heading=normDeg(me.heading+dx*.45);
-  if(dy!==0){manualPitch=Math.max(-45,Math.min(50,manualPitch-dy*.22));updateCamPitch()}
+  if(dy!==0){manualPitch=Math.max(-60,Math.min(70,manualPitch-dy*.22));updateCamPitch()}
   /* arrastar recalibra a bússola: os dois passam a andar juntos */
   if(rawHeading!==null)compassOffset=me.heading-rawHeading;
   headingSource="arrastar a tela";
@@ -3762,7 +3773,7 @@ window.addEventListener("keydown",function(e){
   }else if(e.key==="ArrowUp"||e.key==="ArrowDown"){
     /* seta pra baixo = mira desce pelo corpo (câmera baixando) */
     manualDragged=true;
-    manualPitch=Math.max(-45,Math.min(50,manualPitch+(e.key==="ArrowDown"?6:-6)));
+    manualPitch=Math.max(-60,Math.min(70,manualPitch+(e.key==="ArrowDown"?6:-6)));
     updateCamPitch();updateCompass();e.preventDefault();
   }
 });
@@ -3948,9 +3959,9 @@ $("btnQuitGame").addEventListener("click",function(){
 });
 $("btnEnterGame").addEventListener("click",function(){
   $("enterOverlay").classList.remove("on");
-  /* convidado entra no toque: a pose desse momento é o zero da
-     mira vertical (sem sensor ainda, o primeiro que chegar zera) */
-  pitchBase=sensorPitch;manualPitch=0;updateCamPitch();
+  /* convidado entra no toque: mira vertical absoluta pelo sensor,
+     só o arrasto manual zera */
+  manualPitch=0;updateCamPitch();
   /* câmera primeiro, dentro do toque (permissão pedida aqui);
      tela cheia depois, pra não atrapalhar o pedido */
   startCamera();
@@ -3959,9 +3970,9 @@ $("btnEnterGame").addEventListener("click",function(){
 });
 function enterGame(skipCam){
   var wasGameScreen=$("game").classList.contains("on");
-  /* mira vertical: partida nova zera a pose (o primeiro sensor na
-     partida vira o zero); voltar do lobby mantém a pose de antes */
-  if(!wasGameScreen){pitchBase=sensorPitch;manualPitch=0;updateCamPitch()}
+  /* mira vertical absoluta (v20dez-19): partida nova só zera o
+     arrasto manual; o chão continua sendo o chão */
+  if(!wasGameScreen){manualPitch=0;updateCamPitch()}
   backInLobbyDuringGame=false;
   show("game");$("end").classList.remove("on");hideToast();
   if(!wasGameScreen)pushBackTrap();
@@ -4176,23 +4187,36 @@ function renderBots(){
       if(bot.model==="humanoide"||bot.model==="robo"){
         var landscapeNow=forceLandscape||window.innerWidth>window.innerHeight;
         var vfov=landscapeNow?40:62;
-        /* v20dez-18: horizonte ancorado no mundo — baixar a câmera
-           (camPitch positivo) sobe o horizonte e o humanoide na
-           tela, e a mira fixa desce pelo corpo dele; levantar a
-           câmera desce o humanoide. Sem trava nos pés: olhar pro
-           céu/chão tira ele da mira de verdade. */
-        var horizon=(landscapeNow?50:46)-camPitch/vfov*100;
-        var distM=Math.max(1.4,dist*12);
-        var feetPct=horizon+Math.atan(1.55/distM)*180/Math.PI/vfov*100;
-        var headPct=horizon-Math.atan(0.15/distM)*180/Math.PI/vfov*100;
+        /* v20dez-19: perspectiva de verdade com os pés no chão.
+           Cabeça e pés são projetados pelo ângulo real em relação
+           à câmera (tangente), em volta da mira fixa: câmera na
+           horizontal põe a cabeça na altura da mira e os pés bem
+           abaixo; baixar a câmera sobe o corpo inteiro na tela e
+           a mira desce por ele, até passar dos pés e ele sair por
+           cima — baixar demais não deixa ele "em pé na frente".
+           Levantar demais desce ele até a cabeça passar pra baixo
+           da mira. Tamanho sai da mesma projeção (perto = grande,
+           longe = pequeno), sem altura mínima inventada. */
+        var ga=groundAngles(dist);
+        var crossPct=landscapeNow?50:46;
+        var tanHalf=Math.tan(vfov/2*Math.PI/180);
+        var projY=function(ang){return crossPct+Math.tan((ang-camPitch)*Math.PI/180)/tanHalf*50};
+        var feetPct=projY(ga.feet),headPct=projY(ga.head);
         var viewH=forceLandscape?window.innerWidth:window.innerHeight;
-        var figH=Math.max(70,(feetPct-headPct)/100*viewH);
-        var gscale=Math.max(.38,Math.min(2.4,figH/196));currentScale=gscale;
+        var figH=(feetPct-headPct)/100*viewH;
+        var baseH=bot.model==="humanoide"?(landscapeNow?137:193):(landscapeNow?70:92);
+        var gscale=Math.max(.3,Math.min(3.2,figH/baseH));currentScale=gscale;
         cls="botTarget grounded"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
         style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;z-index:"+zIndex+";transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%";
         if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
         el.className=cls;el.style.cssText=style;
         if(el.dataset.sig!==sig){el.innerHTML=labels+botSvg(bot.model)+'<div class="groundShadow"></div>';el.dataset.sig=sig}
+        var gsh=el.querySelector(".groundShadow");
+        if(gsh){
+          var open=Math.max(0,Math.min(45,camPitch))/45;
+          gsh.style.transform="scaleY("+(0.55+open*0.75).toFixed(2)+")";
+          gsh.style.opacity=Math.max(.45,Math.min(1,1.15-ga.distM*.09)).toFixed(2);
+        }
       }else{
         var scale=Math.max(.65,Math.min(1.35,1.25-dist));currentScale=scale;
         cls="botTarget"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
