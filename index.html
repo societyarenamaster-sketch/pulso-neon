@@ -141,12 +141,18 @@
   #calibBar.needs button{border-color:#ff2d95;animation:calibPulse 1s ease-in-out infinite alternate}
   #calibBar.done button{opacity:.55;border-color:#25d36688;box-shadow:none}
   @keyframes calibPulse{from{box-shadow:0 0 6px #ff2d9555}to{box-shadow:0 0 20px #ff2d95cc}}
-  #gun{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:min(80vw,340px);z-index:3;pointer-events:none;filter:drop-shadow(0 0 14px #00e5ff66)}
-  #gun.kick{animation:kick .24s ease-out}
-  #flash{position:absolute;left:50%;bottom:calc(min(80vw,340px)*.722 - 74px);transform:translateX(-50%) scale(.4);width:120px;z-index:4;pointer-events:none;opacity:0;filter:drop-shadow(0 0 22px #ffb300)}
+  /* v20dez-21: pistola realista (referência do Brian) — preta fosca,
+     duas mãos de luva preta, vista de trás, bem no centro da tela com
+     a alça/massa de mira alinhadas ao centro. Recuo: a arma sobe e
+     volta pra mão e o ferrolho cicla. */
+  #gun{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);width:min(88vw,350px);z-index:3;pointer-events:none;filter:drop-shadow(0 12px 20px #000c);transform-origin:50% 94%}
+  #gun.kick{animation:kick .26s ease-out}
+  #gun.kick .slidePart{animation:slideCycle .26s ease-out}
+  #flash{position:absolute;left:50%;bottom:calc(min(88vw,350px)*.776 - 60px);transform:translateX(-50%) scale(.4);width:120px;z-index:4;pointer-events:none;opacity:0;filter:drop-shadow(0 0 22px #ffb300)}
   #flash.go{animation:flashA .18s ease-out}
   @keyframes flashA{0%{opacity:1;transform:translateX(-50%) scale(1.15) rotate(8deg)}100%{opacity:0;transform:translateX(-50%) scale(.55) rotate(-6deg)}}
-  @keyframes kick{35%{transform:translateX(-50%) translateY(24px) rotate(-2.6deg) scale(.965)}70%{transform:translateX(-50%) translateY(6px) rotate(-.6deg)}}
+  @keyframes kick{18%{transform:translateX(-50%) translateY(15px) rotate(-1.7deg) scale(.976)}48%{transform:translateX(-50%) translateY(4px) rotate(.4deg)}100%{transform:translateX(-50%)}}
+  @keyframes slideCycle{0%{transform:translateY(0)}30%{transform:translateY(13px)}58%{transform:translateY(2px)}100%{transform:translateY(0)}}
   #beam{position:absolute;left:50%;top:46%;width:5px;height:34vh;margin-left:-2.5px;background:linear-gradient(#fff,#00e5ff,transparent);border-radius:4px;box-shadow:0 0 16px #00e5ff;opacity:0;z-index:3;pointer-events:none;transform-origin:bottom}
   #beam.go{animation:beam .22s ease-out}
   @keyframes beam{0%{opacity:1;transform:scaleY(.2)}30%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
@@ -253,8 +259,8 @@
     #compassStrip{line-height:26px;font-size:13px}
     #cross{top:50%;width:62px;height:62px}
     #lockName{top:calc(50% + 44px)}
-    #gun{width:min(34vw,250px)}
-    #flash{bottom:calc(min(34vw,250px)*.722 - 60px);width:92px}
+    #gun{width:min(34vw,238px)}
+    #flash{bottom:calc(min(34vw,238px)*.776 - 46px);width:92px}
     #beam{top:50%}
     #fireBtn{width:92px;height:92px;font-size:16px;right:16px;bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     #minimap{width:92px;height:92px;bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -278,9 +284,28 @@
   #connStatus.ok{border-color:#25d366;background:#0e2a1a;color:#d8ffe6}
   #hostStatusLine{text-align:center;font-weight:800;font-size:16px;color:#cfe6ff;margin:-6px 0 14px}
   #btnRotate{position:absolute;left:calc(74px + env(safe-area-inset-left,0px));bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:44px;padding:0 14px;border-radius:999px;background:#050a1ed9;color:#9fefff;border:1.5px solid #00e5ff88;font-weight:800;font-size:14px;z-index:6}
-  .botTarget .drone.humanoidFigure{width:118px;height:auto;display:block;margin:0 auto;animation:humanSway .8s ease-in-out infinite;transform-origin:50% 100%}
-  @keyframes humanSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-  .botTarget.aiming .drone.humanoidFigure{animation:humanSway .45s ease-in-out infinite}
+  /* v20dez-21: humanoide = soldado virtual realista (capacete, colete
+     plate carrier, carabina mirando em você) sobreposto ao cenário
+     real da câmera. Anda de verdade: pernas alternam, corpo balança,
+     arma acompanha; mirando, ele firma a mira; escondido, espia da
+     quina; ao surgir/renascer, entra pelo canto. Só visual — posição,
+     mira, dano e tempos do jogo não mudaram. */
+  .botTarget .drone.humanoidFigure{width:118px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 8px 12px #000b);animation:soldierBob 1.15s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes soldierBob{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-3.5px) rotate(.7deg)}}
+  .humanoidFigure .legL,.humanoidFigure .legR{transform-box:fill-box;transform-origin:50% 4%;animation:legSwing 1.15s ease-in-out infinite alternate}
+  .humanoidFigure .legR{animation-delay:-.575s}
+  @keyframes legSwing{from{transform:rotate(4.6deg)}to{transform:rotate(-4.6deg)}}
+  .humanoidFigure .aimGroup{transform-box:fill-box;transform-origin:50% 82%;animation:aimSway 2.3s ease-in-out infinite}
+  @keyframes aimSway{0%,100%{transform:rotate(-1.1deg) translateY(0)}50%{transform:rotate(1.1deg) translateY(-1.6px)}}
+  .humanoidFigure .headGroup{transform-box:fill-box;transform-origin:50% 88%;animation:headScan 3.4s ease-in-out infinite}
+  @keyframes headScan{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+  .botTarget.aiming .drone.humanoidFigure{animation:soldierBob .5s ease-in-out infinite;filter:drop-shadow(0 8px 12px #000b) drop-shadow(0 0 13px #ff003355)}
+  .botTarget.aiming .humanoidFigure .aimGroup{animation:aimSteady .45s ease-in-out infinite}
+  @keyframes aimSteady{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.35deg) translateY(-.8px)}}
+  .botTarget.hiddenBot .drone.humanoidFigure{clip-path:inset(0 47% 0 4%);animation:soldierPeek 1.6s ease-in-out infinite}
+  @keyframes soldierPeek{0%,100%{transform:translateX(-7px) rotate(-2.6deg)}50%{transform:translateX(-3px) rotate(-1.4deg)}}
+  .botTarget.emerging .drone.humanoidFigure{animation:emergeIn .55s ease-out}
+  @keyframes emergeIn{0%{transform:translateX(var(--emerge-x,-54px)) rotate(-3deg);opacity:0}55%{opacity:1}100%{transform:translateX(0) rotate(0);opacity:1}}
   .botTarget.grounded{transition:left .12s linear,top .12s linear}
   .groundShadow{width:118px;height:24px;margin:-14px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,#000e 0%,#000a 45%,#0005 62%,transparent 72%)}
   /* modo deitado FORÇADO: gira o jogo mesmo com a rotação automática desligada */
@@ -292,8 +317,8 @@
   body.force-landscape #compassStrip{line-height:26px;font-size:13px}
   body.force-landscape #cross{top:50%;width:62px;height:62px}
   body.force-landscape #lockName{top:calc(50% + 44px)}
-  body.force-landscape #gun{width:min(34dvh,250px)}
-  body.force-landscape #flash{bottom:calc(min(34dvh,250px)*.722 - 60px);width:92px}
+  body.force-landscape #gun{width:min(34dvh,238px)}
+  body.force-landscape #flash{bottom:calc(min(34dvh,238px)*.776 - 46px);width:92px}
   body.force-landscape #beam{top:50%}
   body.force-landscape #fireBtn{width:92px;height:92px;font-size:16px;right:16px;bottom:34px}
   body.force-landscape #minimap{width:92px;height:92px;bottom:124px}
@@ -560,7 +585,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v20dez-20</span>
+    <span class="versionStamp">VERSÃO v20dez-21</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -675,7 +700,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-20</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-21</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -764,67 +789,139 @@
   <div id="bots"></div>
   <div id="aimWarn"></div>
   <div id="beam"></div>
-  <svg id="gun" viewBox="0 0 360 260" aria-hidden="true">
+  <svg id="gun" viewBox="0 0 420 340" aria-hidden="true">
+    <!-- v20dez-21: pistola realista original, estilo da referência do
+         Brian (preta fosca, luvas pretas, vista de trás/cima), bem
+         centralizada: massa de mira no centro da alça, eixo da arma
+         no centro da tela. Não é recorte da foto. -->
     <defs>
-      <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#2b3242"/><stop offset=".38" stop-color="#5a657c"/>
-        <stop offset=".55" stop-color="#39435a"/><stop offset="1" stop-color="#171c29"/>
+      <linearGradient id="pnSlideTop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4b5058"/><stop offset=".45" stop-color="#2b2f36"/><stop offset="1" stop-color="#171a1f"/>
       </linearGradient>
-      <linearGradient id="gGrip" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#232936"/><stop offset=".5" stop-color="#454f66"/><stop offset="1" stop-color="#141926"/>
+      <linearGradient id="pnSlideL" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#3c4048"/><stop offset="1" stop-color="#1d2026"/>
       </linearGradient>
-      <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#d99a6c"/><stop offset="1" stop-color="#a96a42"/>
+      <linearGradient id="pnSlideR" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#262a31"/><stop offset="1" stop-color="#0f1115"/>
       </linearGradient>
-      <linearGradient id="gSkin2" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#e2a878"/><stop offset="1" stop-color="#9c5f38"/>
+      <linearGradient id="pnFrame" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#343942"/><stop offset=".5" stop-color="#22262d"/><stop offset="1" stop-color="#14161b"/>
       </linearGradient>
-      <linearGradient id="gSleeve" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#10182e"/><stop offset=".5" stop-color="#24335c"/><stop offset="1" stop-color="#0a1020"/>
+      <linearGradient id="pnGlove" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4a4f58"/><stop offset=".5" stop-color="#1e2025"/><stop offset="1" stop-color="#0c0d10"/>
       </linearGradient>
+      <linearGradient id="pnGlove2" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#434750"/><stop offset=".55" stop-color="#1a1c20"/><stop offset="1" stop-color="#0a0b0e"/>
+      </linearGradient>
+      <linearGradient id="pnSleeve" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2f333b"/><stop offset="1" stop-color="#111318"/>
+      </linearGradient>
+      <linearGradient id="pnSkin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b57f56"/><stop offset="1" stop-color="#7d5233"/>
+      </linearGradient>
+      <linearGradient id="pnSteel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5d646f"/><stop offset="1" stop-color="#2c313a"/>
+      </linearGradient>
+      <pattern id="pnFabric" width="6" height="6" patternUnits="userSpaceOnUse">
+        <path d="M0 3 L6 3 M3 0 L3 6" stroke="#ffffff" stroke-width=".7" opacity=".06"/>
+      </pattern>
+      <pattern id="pnStipple" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.15" fill="#000" opacity=".4"/><circle cx="5.5" cy="5.5" r="1.15" fill="#ffffff" opacity=".07"/>
+      </pattern>
     </defs>
-    <!-- braços / mangas -->
-    <path d="M8 260 L58 176 Q70 156 96 158 L128 166 L112 260 Z" fill="url(#gSleeve)" stroke="#00e5ff" stroke-width="2"/>
-    <path d="M352 260 L302 176 Q290 156 264 158 L232 166 L248 260 Z" fill="url(#gSleeve)" stroke="#00e5ff" stroke-width="2"/>
-    <!-- cano / slide em perspectiva, centro alinhado com a mira -->
-    <path d="M158 128 L166 34 Q167 24 176 24 L184 24 Q193 24 194 34 L202 128 Z" fill="url(#gMetal)" stroke="#0b0f1a" stroke-width="2.5"/>
-    <rect x="172" y="10" width="16" height="26" rx="3" fill="#202839" stroke="#0b0f1a" stroke-width="2"/>
-    <rect x="177" y="14" width="6" height="10" fill="#ff2d95"/>
-    <path d="M164 52 L196 52 M162 74 L198 74 M160 96 L200 96" stroke="#141a29" stroke-width="4"/>
-    <path d="M176 34 L176 124" stroke="#8fa3c4" stroke-width="3" opacity=".55"/>
-    <!-- armação -->
-    <path d="M146 128 L214 128 L224 176 Q225 190 210 192 L150 192 Q135 190 136 176 Z" fill="url(#gMetal)" stroke="#0b0f1a" stroke-width="2.5"/>
-    <circle cx="180" cy="152" r="13" fill="#141a29" stroke="#00e5ff" stroke-width="3"/>
-    <circle cx="180" cy="152" r="5" fill="#ff2d95"/>
-    <rect x="152" y="170" width="56" height="8" rx="4" fill="#141a29"/>
-    <!-- empunhadura -->
-    <path d="M150 190 L210 190 L220 260 L140 260 Z" fill="url(#gGrip)" stroke="#0b0f1a" stroke-width="2.5"/>
-    <path d="M148 210 L214 210 M146 230 L216 230 M144 248 L218 248" stroke="#10151f" stroke-width="5"/>
-    <!-- mão direita segurando (dedos enrolados na empunhadura) -->
-    <path d="M214 196 Q244 190 250 214 Q254 236 236 250 L218 260 L206 260 Q214 226 214 196 Z" fill="url(#gSkin)" stroke="#7c4a28" stroke-width="2"/>
-    <g fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2">
-      <rect x="196" y="196" width="46" height="17" rx="8.5" transform="rotate(4 219 204)"/>
-      <rect x="194" y="215" width="48" height="17" rx="8.5" transform="rotate(3 218 223)"/>
-      <rect x="194" y="234" width="46" height="16" rx="8" transform="rotate(2 217 242)"/>
+    <!-- antebraços / mangas entrando pelos cantos de baixo -->
+    <path d="M24 340 L92 264 Q114 245 144 251 L170 260 L150 340 Z" fill="url(#pnSleeve)" stroke="#050607" stroke-width="2.5"/>
+    <path d="M396 340 L328 264 Q306 245 276 251 L250 260 L270 340 Z" fill="url(#pnSleeve)" stroke="#050607" stroke-width="2.5"/>
+    <path d="M34 330 L104 272 M58 340 L122 282" stroke="#000" stroke-width="3" opacity=".4" fill="none"/>
+    <path d="M386 330 L316 272 M362 340 L298 282" stroke="#000" stroke-width="3" opacity=".4" fill="none"/>
+    <!-- punhos da manga + faixa de pele do pulso (como na referência) -->
+    <path d="M104 268 L150 254 L160 276 L114 292 Z" fill="#1b1e24" stroke="#050607" stroke-width="2"/>
+    <path d="M316 268 L270 254 L260 276 L306 292 Z" fill="#171a1f" stroke="#050607" stroke-width="2"/>
+    <!-- empunhadura (atrás dos dedos) -->
+    <path d="M172 186 L248 186 L259 340 L161 340 Z" fill="url(#pnFrame)" stroke="#050607" stroke-width="2.5"/>
+    <path d="M172 186 L248 186 L259 340 L161 340 Z" fill="url(#pnStipple)"/>
+    <path d="M166 314 L254 314 L256 330 L164 330 Z" fill="#101216" stroke="#050607" stroke-width="2"/>
+    <!-- armação / dust cover com trilho -->
+    <path d="M166 148 L254 148 L250 192 L170 192 Z" fill="url(#pnFrame)" stroke="#050607" stroke-width="2.5"/>
+    <path d="M168 162 L252 162 M169 174 L251 174" stroke="#0b0c0f" stroke-width="3.5" opacity=".8"/>
+    <path d="M168 156 L252 156" stroke="#565d68" stroke-width="1.6" opacity=".55"/>
+    <!-- guarda-mato (laterais, em volta do dedo do gatilho) -->
+    <path d="M172 176 Q154 200 164 228" fill="none" stroke="#14161b" stroke-width="8" stroke-linecap="round"/>
+    <path d="M248 176 Q266 200 256 228" fill="none" stroke="#101216" stroke-width="8" stroke-linecap="round"/>
+    <!-- comandos: retém do ferrolho, desmontagem, botão do carregador, pinos -->
+    <rect x="163" y="156" width="8" height="26" rx="3" transform="rotate(6 164 169)" fill="#0e1013" stroke="#3c424c" stroke-width="1.2"/>
+    <circle cx="171" cy="197" r="7.5" fill="#101216" stroke="#454c58" stroke-width="1.6"/>
+    <circle cx="171" cy="197" r="3" fill="#050607"/>
+    <circle cx="243" cy="196" r="3.4" fill="#0b0c0f" stroke="#3c424c" stroke-width="1.2"/>
+    <!-- ferrolho (cicla ao atirar) -->
+    <g class="slidePart">
+      <path d="M186 42 L199 35 L178 154 L159 154 Z" fill="url(#pnSlideL)" stroke="#050607" stroke-width="2"/>
+      <path d="M221 35 L234 42 L261 154 L242 154 Z" fill="url(#pnSlideR)" stroke="#050607" stroke-width="2"/>
+      <path d="M199 35 L221 35 L242 154 L178 154 Z" fill="url(#pnSlideTop)" stroke="#050607" stroke-width="2"/>
+      <path d="M186 42 L234 42 L232 55 L188 55 Z" fill="#191c21" stroke="#050607" stroke-width="1.6"/>
+      <!-- serrilhado antirreflexo no topo + linha central -->
+      <path d="M210 42 L210 150" stroke="#5b636f" stroke-width="2" opacity=".5"/>
+      <path d="M201 60 L219 60 M198 78 L222 78 M195 96 L225 96 M191 114 L229 114 M187 132 L233 132" stroke="#0d0f12" stroke-width="2.6" opacity=".26"/>
+      <path d="M199 35 L178 154 M221 35 L242 154" stroke="#6a727f" stroke-width="1.6" opacity=".6"/>
+      <!-- janela de ejeção + bloco do cano -->
+      <path d="M224 56 L237 61 L247 104 L230 100 Z" fill="#08090b" stroke="#050607" stroke-width="1.6"/>
+      <path d="M227 62 L234 65 L241 98 L231 95 Z" fill="url(#pnSteel)"/>
+      <rect x="242" y="110" width="4" height="12" rx="2" fill="#0c0e11" stroke="#343a44" stroke-width="1"/>
+      <!-- serrilhados traseiros e dianteiros -->
+      <path d="M170 118 L182 115 M172 130 L184 127 M174 142 L186 139" stroke="#0a0b0d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M250 118 L238 115 M248 130 L236 127 M246 142 L234 139" stroke="#070809" stroke-width="4" stroke-linecap="round"/>
+      <path d="M186 62 L192 61 M188 74 L194 73" stroke="#0a0b0d" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <!-- gravação discreta na lateral (sem marca) -->
+      <path d="M186 84 L196 82 M185 92 L194 90" stroke="#7d8593" stroke-width="1.6" opacity=".45"/>
+      <!-- placa traseira + alça de mira (notch no centro) -->
+      <path d="M159 154 L261 154 L257 169 L163 169 Z" fill="#1c1f25" stroke="#050607" stroke-width="2"/>
+      <path d="M196 158 L224 158 M200 164 L220 164" stroke="#0b0c0f" stroke-width="2.4" opacity=".8"/>
+      <rect x="177" y="139" width="66" height="16" rx="3" fill="#131519" stroke="#050607" stroke-width="2"/>
+      <path d="M179 141 L201 141 L201 122 Q201 118 196 118 L184 118 Q179 118 179 124 Z" fill="#191c21" stroke="#050607" stroke-width="2"/>
+      <path d="M241 141 L219 141 L219 122 Q219 118 224 118 L236 118 Q241 118 241 124 Z" fill="#14161b" stroke="#050607" stroke-width="2"/>
+      <circle cx="190" cy="132" r="3.1" fill="#e9e6d8"/><circle cx="230" cy="132" r="3.1" fill="#e9e6d8"/>
+      <!-- massa de mira alinhada no centro da alça -->
+      <path d="M199 37 L221 37 L217 45 L203 45 Z" fill="#14161b" stroke="#050607" stroke-width="1.6"/>
+      <rect x="205.5" y="13" width="9" height="25" rx="1.6" fill="#15171c" stroke="#050607" stroke-width="1.8"/>
+      <circle cx="210" cy="21" r="2.7" fill="#d9f2c4"/>
     </g>
-    <g fill="#f3c9a5" opacity=".9">
-      <ellipse cx="238" cy="205" rx="6" ry="4.5"/><ellipse cx="238" cy="224" rx="6" ry="4.5"/><ellipse cx="236" cy="242" rx="5.5" ry="4"/>
+    <!-- costas das mãos de luva preta -->
+    <path d="M174 204 Q126 196 113 240 Q102 288 126 340 L178 340 Q168 270 174 204 Z" fill="url(#pnGlove)" stroke="#050607" stroke-width="2.5"/>
+    <path d="M246 204 Q294 196 307 240 Q318 288 294 340 L242 340 Q252 270 246 204 Z" fill="url(#pnGlove2)" stroke="#050607" stroke-width="2.5"/>
+    <path d="M174 204 Q126 196 113 240 Q102 288 126 340 L178 340 Q168 270 174 204 Z" fill="url(#pnFabric)"/>
+    <path d="M246 204 Q294 196 307 240 Q318 288 294 340 L242 340 Q252 270 246 204 Z" fill="url(#pnFabric)"/>
+    <!-- painéis acolchoados dos nós dos dedos + costuras -->
+    <path d="M126 238 Q146 226 168 232 L166 262 Q144 258 128 264 Z" fill="#26292f" stroke="#050607" stroke-width="1.8"/>
+    <path d="M294 238 Q274 226 252 232 L254 262 Q276 258 292 264 Z" fill="#212429" stroke="#050607" stroke-width="1.8"/>
+    <path d="M132 244 Q147 236 162 240 M288 244 Q273 236 258 240" stroke="#8b929e" stroke-width="1.5" stroke-dasharray="4 3" fill="none" opacity=".65"/>
+    <path d="M120 292 Q142 282 164 288 M300 292 Q278 282 256 288" stroke="#000" stroke-width="2.6" fill="none" opacity=".55"/>
+    <!-- dedos enrolados na empunhadura, entrelaçados no centro -->
+    <g stroke="#050607" stroke-width="2.2">
+      <rect x="146" y="216" width="104" height="27" rx="13.5" transform="rotate(-2.5 198 229)" fill="url(#pnGlove)"/>
+      <rect x="170" y="242" width="104" height="27" rx="13.5" transform="rotate(2 222 255)" fill="url(#pnGlove2)"/>
+      <rect x="146" y="268" width="100" height="26" rx="13" transform="rotate(-2 196 281)" fill="url(#pnGlove)"/>
+      <rect x="172" y="293" width="98" height="26" rx="13" transform="rotate(1.6 221 306)" fill="url(#pnGlove2)"/>
     </g>
-    <!-- mão esquerda apoiando por baixo / lateral -->
-    <path d="M146 196 Q116 190 110 214 Q106 236 124 250 L142 260 L154 260 Q146 226 146 196 Z" fill="url(#gSkin)" stroke="#7c4a28" stroke-width="2"/>
-    <g fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2">
-      <rect x="118" y="196" width="46" height="17" rx="8.5" transform="rotate(-4 141 204)"/>
-      <rect x="118" y="215" width="48" height="17" rx="8.5" transform="rotate(-3 142 223)"/>
-      <rect x="120" y="234" width="46" height="16" rx="8" transform="rotate(-2 143 242)"/>
-    </g>
-    <g fill="#f3c9a5" opacity=".9">
-      <ellipse cx="122" cy="205" rx="6" ry="4.5"/><ellipse cx="122" cy="224" rx="6" ry="4.5"/><ellipse cx="124" cy="242" rx="5.5" ry="4"/>
-    </g>
-    <!-- polegares sobre a armação -->
-    <path d="M150 188 Q138 168 152 158 Q164 150 170 162 Q172 176 162 190 Z" fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2"/>
-    <path d="M210 188 Q222 168 208 158 Q196 150 190 162 Q188 176 198 190 Z" fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2"/>
-    <!-- detalhes neon -->
-    <path d="M146 128 L136 176 M214 128 L224 176" stroke="#00e5ff" stroke-width="2.5" opacity=".8"/>
+    <path d="M158 224 Q196 216 238 222 M182 250 Q220 243 262 249 M158 276 Q194 269 234 275 M184 301 Q220 295 258 300" stroke="#ffffff" stroke-width="2" fill="none" opacity=".1"/>
+    <path d="M160 236 L160 226 M196 233 L196 223 M232 235 L232 225 M196 262 L196 252 M232 264 L232 254 M196 288 L196 278 M228 290 L228 280" stroke="#000" stroke-width="2" opacity=".5"/>
+    <path d="M154 240 Q198 232 242 238 M178 266 Q222 259 266 265" stroke="#8b929e" stroke-width="1.4" stroke-dasharray="4 3" fill="none" opacity=".55"/>
+    <!-- polegares esticados ao longo da armação, apontando pra frente -->
+    <path d="M160 256 Q142 212 151 176 Q155 159 167 161 Q178 163 177 183 Q173 222 180 250 Q171 264 160 256 Z" fill="url(#pnGlove)" stroke="#050607" stroke-width="2.4"/>
+    <path d="M260 262 Q278 220 269 186 Q265 169 253 171 Q242 173 243 193 Q247 230 240 256 Q249 270 260 262 Z" fill="url(#pnGlove2)" stroke="#050607" stroke-width="2.4"/>
+    <path d="M160 256 Q142 212 151 176 Q155 159 167 161 Q178 163 177 183 Q173 222 180 250 Q171 264 160 256 Z" fill="url(#pnFabric)"/>
+    <path d="M260 262 Q278 220 269 186 Q265 169 253 171 Q242 173 243 193 Q247 230 240 256 Q249 270 260 262 Z" fill="url(#pnFabric)"/>
+    <path d="M154 182 Q163 174 173 178 M266 192 Q257 184 247 188" stroke="#000" stroke-width="2.2" fill="none" opacity=".6"/>
+    <path d="M150 206 Q160 198 172 202 M270 216 Q260 208 248 212" stroke="#8b929e" stroke-width="1.4" stroke-dasharray="4 3" fill="none" opacity=".6"/>
+    <!-- faixa de pele do pulso entre a luva e a manga -->
+    <path d="M106 300 L133 290 L137 302 L110 312 Z" fill="url(#pnSkin)" stroke="#050607" stroke-width="1.8"/>
+    <path d="M314 300 L287 290 L283 302 L310 312 Z" fill="url(#pnSkin)" stroke="#050607" stroke-width="1.8"/>
+    <!-- tiras de pulso da luva -->
+    <path d="M118 312 L172 304 L176 330 L124 340 Z" fill="#15171c" stroke="#050607" stroke-width="2"/>
+    <path d="M302 312 L248 304 L244 330 L296 340 Z" fill="#121419" stroke="#050607" stroke-width="2"/>
+    <path d="M126 318 L166 312 M294 318 L254 312" stroke="#8b929e" stroke-width="1.4" stroke-dasharray="4 3" opacity=".6"/>
+    <!-- luz suave nos nós dos dedos -->
+    <ellipse cx="146" cy="250" rx="26" ry="12" transform="rotate(-24 146 250)" fill="#fff" opacity=".07"/>
+    <ellipse cx="274" cy="250" rx="26" ry="12" transform="rotate(24 274 250)" fill="#fff" opacity=".06"/>
   </svg>
   <svg id="flash" viewBox="0 0 120 120" aria-hidden="true">
     <path d="M60 2 L70 38 L104 20 L82 50 L118 60 L82 70 L104 100 L70 82 L60 118 L50 82 L16 100 L38 70 L2 60 L38 50 L16 20 L50 38 Z" fill="#ffd54a" stroke="#ff8f00" stroke-width="3"/>
@@ -869,7 +966,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-20</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v20dez-21</span></p>
   </div>
 </div>
 
@@ -1701,7 +1798,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-20</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-21</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -4138,57 +4235,107 @@ var DRONE_SVG='<svg class="drone" viewBox="0 0 100 100" aria-hidden="true">'
   +'<circle cx="92" cy="16" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/>'
   +'<circle cx="8" cy="84" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/>'
   +'<circle cx="92" cy="84" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/></svg>';
+/* v20dez-21: soldado virtual realista (arte original, estilo da
+   referência do Brian): capacete balístico com suporte NVG e fone,
+   óculos, colete plate carrier com bolsos, carabina mirando em você,
+   luvas pretas, joelheiras e botas. Pernas/braços/cabeça animados
+   por CSS (caminhada, mira, espiar da quina, surgir do canto). */
 var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-hidden="true">'
-  /* sombra no chão */
-  +'<ellipse cx="60" cy="189" rx="42" ry="7.5" fill="#000" opacity=".62"/>'
-  /* pernas: calça com joelheira, botas */
-  +'<path d="M47 104 L42 150 L40 178 L55 178 L57 140 L59 112 Z" fill="#1b2440" stroke="#0a0f22" stroke-width="2.5"/>'
-  +'<path d="M73 104 L79 148 L82 178 L67 178 L64 140 L62 112 Z" fill="#141c33" stroke="#0a0f22" stroke-width="2.5"/>'
-  +'<path d="M47 104 L42 150" stroke="#00e5ff" stroke-width="2.5" opacity=".75"/>'
-  +'<path d="M73 104 L79 148" stroke="#ff2d95" stroke-width="2.5" opacity=".75"/>'
-  +'<rect x="41" y="132" width="15" height="13" rx="4" fill="#2a3760" stroke="#00e5ff" stroke-width="1.8"/>'
-  +'<rect x="65" y="132" width="15" height="13" rx="4" fill="#2a3760" stroke="#ff2d95" stroke-width="1.8"/>'
-  +'<path d="M37 178 L58 178 L60 188 L34 188 Q33 181 37 178 Z" fill="#0d1226" stroke="#00e5ff" stroke-width="2"/>'
-  +'<path d="M64 178 L85 178 Q89 181 88 188 L62 188 Z" fill="#0d1226" stroke="#ff2d95" stroke-width="2"/>'
-  /* tronco: jaqueta/colete com zíper, cinto e núcleo neon no peito */
-  +'<path d="M40 52 Q60 44 80 52 L84 102 Q60 110 36 102 Z" fill="#232f55" stroke="#0a0f22" stroke-width="2.5"/>'
-  +'<path d="M40 52 Q48 48 56 47 L54 106 Q44 105 36 102 Z" fill="#2e3d6e" opacity=".85"/>'
-  +'<path d="M60 48 L60 104" stroke="#0d1430" stroke-width="3"/>'
-  +'<path d="M42 66 L78 66 M40 92 L82 92" stroke="#00e5ff" stroke-width="2" opacity=".55"/>'
-  +'<rect x="36" y="100" width="48" height="9" rx="3" fill="#0d1226" stroke="#0a0f22" stroke-width="2"/>'
-  +'<rect x="54" y="101" width="12" height="7" rx="2" fill="none" stroke="#ffd166" stroke-width="2"/>'
-  +'<circle cx="60" cy="78" r="8" fill="#101a3d" stroke="#ff2d95" stroke-width="3"/><circle cx="60" cy="78" r="3" fill="#ff2d95"/>'
-  /* braço direito (gatilho) e esquerdo apoiando o rifle, mãos de pele */
-  +'<path d="M79 56 Q94 64 92 82 Q91 94 82 96 L74 84 Q80 70 73 60 Z" fill="#1b2440" stroke="#0a0f22" stroke-width="2.5"/>'
-  +'<path d="M41 56 Q27 66 30 84 Q33 96 46 95 L50 82 Q40 74 47 60 Z" fill="#232f55" stroke="#0a0f22" stroke-width="2.5"/>'
-  +'<path d="M79 56 Q94 64 92 82" fill="none" stroke="#ff2d95" stroke-width="2.5" opacity=".8"/>'
-  +'<path d="M41 56 Q27 66 30 84" fill="none" stroke="#00e5ff" stroke-width="2.5" opacity=".8"/>'
-  /* rifle neon segurado com as duas mãos, apontado pra você */
-  +'<path d="M38 96 L96 78 L99 86 L44 104 Z" fill="#141a29" stroke="#00e5ff" stroke-width="2.2"/>'
-  +'<rect x="92" y="72" width="17" height="8" rx="3" transform="rotate(-17 100 76)" fill="#202839" stroke="#ff2d95" stroke-width="2"/>'
-  +'<circle cx="109" cy="72" r="4" fill="#ff0033"/>'
-  +'<path d="M58 92 L64 108 L72 106 L68 90 Z" fill="#141a29" stroke="#00e5ff" stroke-width="2"/>'
-  +'<path d="M44 98 L52 112 L59 108 L54 95 Z" fill="#202839" stroke="#0a0f22" stroke-width="2"/>'
-  +'<circle cx="47" cy="96" r="7" fill="#d99a6c" stroke="#7c4a28" stroke-width="2"/>'
-  +'<circle cx="79" cy="87" r="7" fill="#e2a878" stroke="#7c4a28" stroke-width="2"/>'
-  +'<path d="M42 93 Q47 90 52 93 M74 84 Q79 81 84 84" stroke="#7c4a28" stroke-width="1.8" fill="none"/>'
-  /* pescoço, cabeça com rosto, cabelo e fone/visor neon */
-  +'<rect x="53" y="40" width="14" height="12" rx="4" fill="#c98a5c" stroke="#7c4a28" stroke-width="1.8"/>'
-  +'<ellipse cx="43" cy="28" rx="4" ry="6" fill="#d99a6c" stroke="#7c4a28" stroke-width="1.8"/>'
-  +'<ellipse cx="77" cy="28" rx="4" ry="6" fill="#d99a6c" stroke="#7c4a28" stroke-width="1.8"/>'
-  +'<path d="M44 14 Q60 4 76 14 Q79 30 74 41 Q67 50 60 50 Q53 50 46 41 Q41 30 44 14 Z" fill="#e0a474" stroke="#7c4a28" stroke-width="2.2"/>'
-  +'<path d="M44 16 Q46 4 60 3 Q75 4 76 16 Q70 10 60 11 Q49 10 44 16 Z" fill="#1c1410"/>'
-  +'<path d="M44 16 Q42 26 45 32 L49 30 Q47 21 48 13 Z" fill="#1c1410"/>'
-  +'<path d="M76 16 Q78 26 75 32 L71 30 Q73 21 72 13 Z" fill="#1c1410"/>'
-  +'<path d="M49 25 Q53 23 56 25 M64 25 Q67 23 71 25" stroke="#1c1410" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-  +'<ellipse cx="52.5" cy="29" rx="2.6" ry="3" fill="#fff"/><ellipse cx="67.5" cy="29" rx="2.6" ry="3" fill="#fff"/>'
-  +'<circle cx="52.5" cy="29.5" r="1.5" fill="#14100c"/><circle cx="67.5" cy="29.5" r="1.5" fill="#14100c"/>'
-  +'<path d="M60 30 L58.5 37 Q60 38.5 62 37" stroke="#a96a42" stroke-width="2" fill="none" stroke-linecap="round"/>'
-  +'<path d="M54 43 Q60 46 66 43" stroke="#8a4b32" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-  +'<path d="M42 22 Q60 12 78 22" fill="none" stroke="#00e5ff" stroke-width="3" opacity=".9"/>'
-  +'<rect x="39" y="20" width="7" height="14" rx="3" fill="#101a3d" stroke="#00e5ff" stroke-width="2"/>'
-  +'<rect x="74" y="20" width="7" height="14" rx="3" fill="#101a3d" stroke="#ff2d95" stroke-width="2"/>'
-  +'<path d="M77 34 Q76 43 68 44" fill="none" stroke="#ff2d95" stroke-width="2.4"/><circle cx="67" cy="44" r="2.6" fill="#ff2d95"/>'
+  +'<defs>'
+  +'<linearGradient id="hsUni" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4038"/><stop offset=".55" stop-color="#262b26"/><stop offset="1" stop-color="#171b18"/></linearGradient>'
+  +'<linearGradient id="hsVest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a3c"/><stop offset=".5" stop-color="#33332a"/><stop offset="1" stop-color="#20211b"/></linearGradient>'
+  +'<linearGradient id="hsHelm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#565a4c"/><stop offset=".55" stop-color="#363a30"/><stop offset="1" stop-color="#1e211b"/></linearGradient>'
+  +'<linearGradient id="hsSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57f56"/><stop offset="1" stop-color="#7d5233"/></linearGradient>'
+  +'<linearGradient id="hsRifle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#33373d"/><stop offset=".5" stop-color="#1d2024"/><stop offset="1" stop-color="#101215"/></linearGradient>'
+  +'</defs>'
+  +'<ellipse cx="60" cy="189" rx="43" ry="7.5" fill="#000" opacity=".62"/>'
+  +'<g class="legL">'
+  +'<path d="M50 100 L41 128 L37 156 L34 180 L50 180 L54 148 L58 116 L57 100 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M44 118 Q50 114 56 118 L55 132 Q49 129 44 132 Z" fill="#2e332c" opacity=".8"/>'
+  +'<rect x="36" y="134" width="16" height="15" rx="4" fill="#22261f" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M39 138 L49 138 M39 144 L49 144" stroke="#454b40" stroke-width="1.6"/>'
+  +'<path d="M31 180 L52 180 L54 189 L28 189 Q27 182 31 180 Z" fill="#141310" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M31 184 L53 184" stroke="#3a382e" stroke-width="2"/>'
+  +'</g>'
+  +'<g class="legR">'
+  +'<path d="M70 100 L80 126 L86 154 L90 180 L75 180 L68 148 L63 116 L64 100 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M68 116 Q75 112 80 117 L82 130 Q74 127 68 130 Z" fill="#272c25" opacity=".85"/>'
+  +'<rect x="74" y="133" width="16" height="15" rx="4" fill="#1e221c" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M77 137 L87 137 M77 143 L87 143" stroke="#3d433a" stroke-width="1.6"/>'
+  +'<path d="M72 180 L94 180 Q98 182 97 189 L70 189 Z" fill="#12110e" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M73 184 L96 184" stroke="#333126" stroke-width="2"/>'
+  +'<path d="M76 108 L87 112 L85 130 L75 126 Z" fill="#1b1c17" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<rect x="79" y="104" width="7" height="9" rx="2" transform="rotate(14 82 108)" fill="#26282b" stroke="#0a0b08" stroke-width="1.4"/>'
+  +'</g>'
+  +'<path d="M42 94 L78 94 L80 108 Q60 113 40 108 Z" fill="#23261f" stroke="#0a0b08" stroke-width="2"/>'
+  +'<rect x="42" y="97" width="36" height="6" fill="#15160f"/>'
+  +'<rect x="55" y="97" width="10" height="6" rx="1.5" fill="none" stroke="#6b6a55" stroke-width="1.6"/>'
+  +'<rect x="38" y="98" width="9" height="13" rx="2" fill="#2c2d24" stroke="#0a0b08" stroke-width="1.6"/>'
+  +'<path d="M38 50 Q60 43 82 50 L84 98 Q60 105 36 98 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2.2"/>'
+  +'<path d="M43 52 L77 52 L79 97 Q60 101 41 97 Z" fill="url(#hsVest)" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M43 52 L52 49 L53 60 L44 61 Z" fill="#3d3e31" stroke="#0a0b08" stroke-width="1.6"/>'
+  +'<path d="M77 52 L68 49 L67 60 L76 61 Z" fill="#36372c" stroke="#0a0b08" stroke-width="1.6"/>'
+  +'<path d="M45 66 L75 66 M45 72 L75 72 M45 78 L75 78" stroke="#15160f" stroke-width="2.2" opacity=".75"/>'
+  +'<rect x="50" y="56" width="20" height="7" rx="1.6" fill="#24251d" stroke="#0a0b08" stroke-width="1.4"/>'
+  +'<path d="M53 59.5 L67 59.5" stroke="#8a8768" stroke-width="1.8"/>'
+  +'<g fill="#2e2f26" stroke="#0a0b08" stroke-width="1.7">'
+  +'<rect x="43" y="82" width="10" height="15" rx="2"/><rect x="55" y="83" width="10" height="15" rx="2"/><rect x="67" y="82" width="10" height="15" rx="2"/>'
+  +'</g>'
+  +'<path d="M43 87 L53 87 M55 88 L65 88 M67 87 L77 87" stroke="#15160f" stroke-width="2"/>'
+  +'<rect x="35" y="58" width="9" height="14" rx="2" fill="#191a15" stroke="#0a0b08" stroke-width="1.6"/>'
+  +'<path d="M38 58 L34 38" stroke="#101110" stroke-width="2.2" stroke-linecap="round"/>'
+  +'<circle cx="39.5" cy="62" r="1.8" fill="#7a2d22"/>'
+  +'<rect x="74" y="60" width="5" height="13" rx="2.4" fill="#5c1f16" stroke="#0a0b08" stroke-width="1.3"/>'
+  +'<path d="M45 53 L77 97" stroke="#171812" stroke-width="5" opacity=".55"/>'
+  +'<g class="aimGroup">'
+  +'<path d="M40 52 Q28 56 26 72 Q24 85 34 89 L44 84 Q37 72 42 60 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M25 74 Q30 70 36 73 L34 83 Q28 82 25 79 Z" fill="#1f231e" stroke="#0a0b08" stroke-width="1.5"/>'
+  +'<path d="M32 88 Q42 92 50 86 L52 78 Q42 76 34 80 Z" fill="#262b26" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M80 52 Q92 56 94 72 Q96 85 86 89 L76 85 Q83 72 78 60 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M95 74 Q90 70 84 73 L86 84 Q92 83 95 79 Z" fill="#1c201b" stroke="#0a0b08" stroke-width="1.5"/>'
+  +'<path d="M88 89 Q79 94 71 89 L70 81 Q80 78 87 82 Z" fill="#22261f" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M52 84 L63 84 L60 106 Q56 109 52 105 Z" fill="#17191c" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M54 90 L61 90 M53 97 L60 97" stroke="#33373d" stroke-width="1.8"/>'
+  +'<path d="M66 82 L76 86 L73 97 Q68 98 65 93 Z" fill="#141619" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M47 60 L73 60 L76 85 L44 85 Z" fill="url(#hsRifle)" stroke="#0a0b08" stroke-width="2"/>'
+  +'<path d="M50 56 L70 56 L73 72 L47 72 Z" fill="#22252a" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M50 62 L70 62 M49 67 L71 67" stroke="#0d0e10" stroke-width="2.2"/>'
+  +'<rect x="53" y="47" width="14" height="11" rx="2" fill="#191b1f" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M55 50 L65 50 M55 54 L65 54" stroke="#3d434c" stroke-width="1.8"/>'
+  +'<circle cx="60" cy="52.5" r="3.4" fill="#050607" stroke="#454c56" stroke-width="1.4"/>'
+  +'<circle cx="60" cy="52.5" r="1.15" fill="#000"/>'
+  +'<rect x="56" y="42" width="8" height="6" fill="#141619" stroke="#0a0b08" stroke-width="1.4"/>'
+  +'<rect x="52" y="30" width="16" height="13" rx="2.5" fill="#1b1e23" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<circle cx="60" cy="36.5" r="4.6" fill="#2a1214" stroke="#4a525e" stroke-width="1.4"/>'
+  +'<circle cx="60" cy="36.5" r="1.5" fill="#ff2a1e"/>'
+  +'<circle cx="49" cy="80" r="6.4" fill="#17181b" stroke="#050607" stroke-width="1.8"/>'
+  +'<path d="M44 77 Q49 74 54 77 M44 82 Q49 79 54 82" stroke="#3c4048" stroke-width="1.6" fill="none"/>'
+  +'<circle cx="71" cy="86" r="6.4" fill="#141519" stroke="#050607" stroke-width="1.8"/>'
+  +'<path d="M66 83 Q71 80 76 83 M66 88 Q71 85 76 88" stroke="#34383f" stroke-width="1.6" fill="none"/>'
+  +'</g>'
+  +'<g class="headGroup">'
+  +'<rect x="53" y="42" width="14" height="12" rx="4" fill="#6e4527" stroke="#3d2716" stroke-width="1.6"/>'
+  +'<path d="M46 20 Q60 12 74 20 Q76 36 70 46 Q65 52 60 52 Q55 52 50 46 Q44 36 46 20 Z" fill="url(#hsSkin)" stroke="#3d2716" stroke-width="1.9"/>'
+  +'<path d="M48 38 Q52 50 60 51 Q68 50 72 38 Q68 46 60 46 Q52 46 48 38 Z" fill="#241a12" opacity=".72"/>'
+  +'<path d="M55 45 Q60 47.5 65 45" stroke="#4a2c1c" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  +'<path d="M60 32 L58.6 39 Q60 40.4 61.8 39" stroke="#6e4527" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+  +'<path d="M45 26 L75 26 L73.5 34 Q66 36.5 60 34.6 Q54 36.5 46.5 34 Z" fill="#1c1710" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M48 28.5 L58 28.5 M63 28.5 L72 28.5" stroke="#8a6a3a" stroke-width="2" opacity=".75"/>'
+  +'<path d="M45 27 L41 25 M75 27 L79 25" stroke="#0a0b08" stroke-width="2.4"/>'
+  +'<path d="M41 26 Q40 8 60 6 Q80 8 79 26 L74 28 Q60 23 46 28 Z" fill="url(#hsHelm)" stroke="#0a0b08" stroke-width="2.2"/>'
+  +'<path d="M46 14 Q54 9 64 10 Q56 12 50 17 Z" fill="#6a6e5c" opacity=".65"/>'
+  +'<path d="M64 20 Q72 18 76 22 Q70 24 65 23 Z" fill="#2c3028" opacity=".8"/>'
+  +'<path d="M41 26 L79 26" stroke="#14150f" stroke-width="3"/>'
+  +'<rect x="55" y="12" width="10" height="9" rx="1.8" fill="#22241e" stroke="#0a0b08" stroke-width="1.6"/>'
+  +'<rect x="58" y="8" width="4" height="6" rx="1.2" fill="#2e3026" stroke="#0a0b08" stroke-width="1.3"/>'
+  +'<path d="M42 20 L47 19 M73 19 L78 20" stroke="#191b15" stroke-width="3.4" stroke-linecap="round"/>'
+  +'<rect x="38" y="24" width="8" height="15" rx="3.4" fill="#1d1f1a" stroke="#0a0b08" stroke-width="1.7"/>'
+  +'<rect x="74" y="24" width="8" height="15" rx="3.4" fill="#191b16" stroke="#0a0b08" stroke-width="1.7"/>'
+  +'<circle cx="42" cy="31.5" r="2.2" fill="#34372c"/><circle cx="78" cy="31.5" r="2.2" fill="#2e3128"/>'
+  +'<path d="M78 39 Q77 47 69 48" fill="none" stroke="#14150f" stroke-width="2.2"/>'
+  +'<circle cx="68" cy="48" r="2.3" fill="#22241e" stroke="#0a0b08" stroke-width="1.2"/>'
+  +'<path d="M47 40 Q54 50 60 50 Q66 50 73 40" fill="none" stroke="#23241c" stroke-width="2.6"/>'
+  +'</g>'
   +'</svg>';
 var ROBO_SVG='<svg class="drone" viewBox="0 0 100 120" aria-hidden="true">'
   +'<path d="M50 4 L50 16" stroke="#00e5ff" stroke-width="4"/><circle cx="50" cy="6" r="5" fill="#ff0033"/>'
@@ -4276,11 +4423,19 @@ function renderBots(){
         var figH=(feetPct-headPct)/100*viewH;
         var baseH=bot.model==="humanoide"?(landscapeNow?137:193):(landscapeNow?70:92);
         var gscale=Math.max(.3,Math.min(3.2,figH/baseH));currentScale=gscale;
-        cls="botTarget grounded"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
-        style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;z-index:"+zIndex+";transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%";
+        cls="botTarget grounded"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+((el&&el.dataset.kind==="target"&&el.classList.contains("emerging"))?" emerging":"");
+        style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;z-index:"+zIndex+";transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%;--emerge-x:"+(left<50?-54:54)+"px";
         if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
         el.className=cls;el.style.cssText=style;
         if(el.dataset.sig!==sig){el.innerHTML=labels+botSvg(bot.model)+'<div class="groundShadow"></div>';el.dataset.sig=sig}
+        /* v20dez-21 (só visual): ao nascer/renascer, entrar na vista ou
+           sair do esconderijo, o soldado SURGE pelo canto mais próximo */
+        if(bot.model==="humanoide"&&(!el.dataset.seenOnce||(el.dataset.wasHidden==="1"&&!bot.hidden))){
+          el.classList.add("emerging");
+          clearTimeout(el._emergeT);
+          el._emergeT=setTimeout(function(){el.classList.remove("emerging")},600);
+        }
+        el.dataset.seenOnce="1";el.dataset.wasHidden=bot.hidden?"1":"0";
         var gsh=el.querySelector(".groundShadow");
         if(gsh){
           var open=Math.max(0,Math.min(45,camPitch))/45;
