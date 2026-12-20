@@ -1,4 +1,4 @@
-/* Pulso Neon — service worker (v20dez-19)
+/* Pulso Neon — service worker (v20dez-21)
    PUBLICAÇÃO (GitHub Pages /pulso-neon/): este arquivo vai na RAIZ
    do site como "sw.js", ao lado do index.html, junto de
    manifest.webmanifest, icon-192.png, icon-512.png,
@@ -8,7 +8,7 @@
    Estratégia: rede primeiro (o jogo atualiza sempre no mesmo link,
    nada de versão velha presa no cache), cache só como reserva
    offline da tela inicial e dos ícones. */
-var CACHE = "pulso-neon-v20dez-19";
+var CACHE = "pulso-neon-v20dez-21";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png", "./assets/manifest.webmanifest",
