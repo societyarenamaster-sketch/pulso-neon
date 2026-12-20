@@ -1,4 +1,4 @@
-/* Pulso Neon — service worker (v20dez-10)
+/* Pulso Neon — service worker (v20dez-11)
    ATENÇÃO NA PUBLICAÇÃO: service worker só controla a página se estiver
    na MESMA pasta dela (ou acima). Este arquivo fica em assets/ no
    projeto, mas no link oficial ele precisa ser publicado TAMBÉM na
@@ -9,7 +9,7 @@
    Estratégia: rede primeiro (o jogo atualiza sempre no mesmo link,
    nada de versão velha presa no cache), cache só como reserva
    offline da tela inicial e dos ícones. */
-var CACHE = "pulso-neon-v20dez-10";
+var CACHE = "pulso-neon-v20dez-11";
 var CORE = ["./", "./index.html", "./assets/manifest.webmanifest",
   "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/icon-maskable-512.png", "./assets/apple-touch-icon.png"];
