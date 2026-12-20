@@ -8,6 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulso Neon">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23070b1a'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23ff2d95'/%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Pulso Neon Online","short_name":"Pulso Neon","display":"fullscreen","orientation":"portrait","background_color":"%23070b1a","theme_color":"%23070b1a","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23070b1a%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2734%27 fill=%27none%27 stroke=%27%2300e5ff%27 stroke-width=%278%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2710%27 fill=%27%23ff2d95%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23ff2d95'/%3E%3C/svg%3E">
 <title>Pulso Neon Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +21,7 @@
   body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   button,input{font-family:inherit}
   button{min-height:44px;cursor:pointer}
+  select{width:100%;padding:12px;font-size:17px;font-weight:700;border-radius:12px;border:2px solid #24356e;background:#080f26;color:#fff;min-height:50px}
   .screen{display:none;min-height:100dvh}
   .screen.on{display:block}
   /* ---------- HOME ---------- */
@@ -103,13 +107,48 @@
   #minimap{position:absolute;left:12px;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:14px;border:1px solid #00e5ff66;background:#050a1ed9;z-index:5;overflow:hidden}
   #fireBtn{position:absolute;right:18px;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;border:3px solid #ff7ab8;background:radial-gradient(circle at 50% 38%,#ff5cae,#c2185b 70%);color:#fff;font-family:Orbitron,sans-serif;font-weight:800;font-size:19px;letter-spacing:1px;box-shadow:0 0 28px #ff2d9588;z-index:6}
   #fireBtn:active{transform:scale(.94)}
-  #fireBtn:disabled{filter:grayscale(.8);opacity:.5}
+  #fireBtn.reloading{filter:saturate(.35) brightness(.85);font-size:15px}
+  #fireBtn.eliminated{filter:grayscale(.85);opacity:.75;font-size:16px}
+  /* robô de treino visível na câmera */
+  #bots{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+  .botTarget{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;transition:left .12s linear}
+  .botTarget .drone{width:92px;height:92px;margin:0 auto;filter:drop-shadow(0 0 14px #ff2d95aa);animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-9px)}}
+  .botTarget .bname{font-family:Orbitron,sans-serif;font-weight:800;color:#ff7ab8;text-shadow:0 2px 8px #000;font-size:16px;margin-top:2px}
+  .botTarget .bhp{color:#ff2d95;font-size:17px;letter-spacing:3px;text-shadow:0 2px 6px #000;line-height:1}
+  .botTarget .bhp .off{opacity:.25;filter:grayscale(1)}
+  .botTarget.aiming .drone{filter:drop-shadow(0 0 26px #ff0033);animation:bob .35s ease-in-out infinite}
+  .botTarget .charge{width:84px;height:8px;margin:5px auto 0;background:#0009;border:1px solid #ff2d95;border-radius:5px;overflow:hidden;display:none}
+  .botTarget.aiming .charge{display:block}
+  .botTarget .charge i{display:block;height:100%;background:#ff0033;width:0%}
+  .botEdge{position:absolute;top:42%;transform:translateY(-50%);background:#2a0214d9;border:2px solid #ff2d95;color:#ff7ab8;border-radius:14px;padding:10px 8px;font-family:Orbitron,sans-serif;font-weight:800;font-size:14px;text-align:center;pointer-events:none;max-width:96px}
+  .botEdge.left{left:8px}.botEdge.right{right:8px}
+  .botEdge .arr{font-size:30px;line-height:1;color:#ff2d95}
+  .botTarget.hiddenBot{opacity:.45}
+  .botTarget.hiddenBot .drone{clip-path:inset(0 55% 0 0)}
+  .botTarget .bdiff{font-size:12px;font-weight:800;color:#ffd166;text-shadow:0 2px 6px #000;letter-spacing:1px}
+  #aimWarn{position:absolute;left:50%;top:16%;transform:translateX(-50%);z-index:7;pointer-events:none;background:#3d0218e6;border:2px solid #ff0033;color:#fff;font-family:Orbitron,sans-serif;font-weight:800;font-size:17px;text-align:center;padding:12px 16px;border-radius:16px;width:min(92vw,420px);display:none;box-shadow:0 0 26px #ff003388}
+  #aimWarn.on{display:block;animation:warnPulse .4s ease-in-out infinite alternate}
+  @keyframes warnPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.04)}}
+  #aimWarn .bar{height:8px;background:#0008;border-radius:5px;margin-top:8px;overflow:hidden}
+  #aimWarn .bar i{display:block;height:100%;background:#ff0033;width:0%}
   #msg{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-family:Orbitron,sans-serif;font-weight:800;font-size:24px;text-align:center;color:#fff;text-shadow:0 0 16px #00e5ff,0 2px 6px #000;z-index:7;pointer-events:none;opacity:0;transition:opacity .2s;width:92vw}
   #dmg{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 40%,#ff003388 100%);opacity:0;pointer-events:none;z-index:8}
   #dmg.go{animation:dmg .55s ease-out}
   @keyframes dmg{15%{opacity:1}100%{opacity:0}}
   .gamebtns{position:absolute;left:12px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;z-index:6}
   .gamebtns button{background:#050a1ed9;color:#cfe6ff;border:1px solid #2a3c7d;border-radius:12px;padding:10px 13px;font-weight:800;font-size:15px}
+  /* abinha de pausa (único botão extra na partida) */
+  #btnPause{position:absolute;left:12px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;background:#050a1ed9;color:#cfe6ff;border:1px solid #2a3c7d;font-size:20px;z-index:6}
+  #pauseMenu{position:fixed;inset:0;background:#05070fd9;z-index:30;display:none;place-items:center;padding:20px}
+  #pauseMenu.on{display:grid}
+  #pauseMenu .box{width:min(94vw,400px);background:#0d1430;border:1px solid #24356e;border-radius:20px;padding:22px}
+  #camWarn{position:absolute;left:50%;top:calc(118px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:6;background:#2a1e02e6;border:1.5px solid #ffd166;color:#ffe9b0;font-weight:800;font-size:15px;text-align:center;padding:10px 14px;border-radius:14px;width:min(92vw,440px);display:none}
+  #camWarn.on{display:block}
+  #enterOverlay{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:#05070f99;padding:22px}
+  #enterOverlay.on{display:grid}
+  #enterOverlay .box{text-align:center;width:min(94vw,420px)}
+  #enterOverlay p{color:#cfe6ff;font-weight:700;font-size:17px;line-height:1.45}
   /* ---------- END / MODAL ---------- */
   #end{position:fixed;inset:0;background:#05070fd9;z-index:20;display:none;place-items:center;padding:20px}
   #end.on{display:grid}
@@ -167,8 +206,10 @@
       <li>Um cria a sala, espera aparecer <b>✅ Sala online</b> e manda o <b>link</b> (botão WhatsApp) para os amigos. Deixa o jogo aberto no lobby enquanto eles entram.</li>
       <li>Cada um abre o link no próprio celular, põe o nome e entra.</li>
       <li>No lobby, toque no <b>mapinha</b> para marcar onde você está na casa (ou use o GPS).</li>
-      <li>Na partida, a câmera traseira vira sua visão. <b>Vire o corpo</b> para mirar: quando a mira ficar rosa, você está apontando para um adversário.</li>
+      <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: quando a mira ficar rosa, você está apontando para um adversário.</li>
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
+      <li>O <b>robô de treino</b> aparece na tela como um drone neon, na direção dele — seta na borda mostra pra onde virar. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
+      <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — só posição aproximada, direção da mira, vida e pontos passam entre os celulares.</p>
     <button class="btn btn-ghost mt" id="btnDiag">TESTAR CONEXÃO (2 JOGADORES SIMULADOS)</button>
@@ -195,8 +236,27 @@
   <div class="card">
     <label>Jogadores (<span id="pcount">1</span>/12)</label>
     <ul class="plist" id="plist"></ul>
-    <div class="row mt" id="hostTools" style="display:none">
-      <button class="btn btn-ghost" id="btnBot">+ ROBÔ DE TREINO</button>
+    <div id="hostTools" style="display:none">
+      <div class="row mt">
+        <div>
+          <label for="botDiff">Dificuldade</label>
+          <select id="botDiff">
+            <option value="facil">Fácil</option>
+            <option value="medio" selected>Médio</option>
+            <option value="dificil">Difícil</option>
+          </select>
+        </div>
+        <div>
+          <label for="botModel">Modelo</label>
+          <select id="botModel">
+            <option value="humanoide" selected>Humanoide</option>
+            <option value="robo">Robô</option>
+            <option value="drone">Drone</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-ghost mt" id="btnBot">+ ADVERSÁRIO DE TREINO</button>
+      <p class="hint" style="margin-top:8px">O adversário é uma <b>simulação sobre a câmera</b>: ele anda, se aproxima e se esconde no mapa do jogo, mas <b>não conhece as paredes reais</b> da sua casa.</p>
     </div>
   </div>
 
@@ -233,6 +293,8 @@
   <div id="compass"><div id="compassStrip"></div></div>
   <div id="cross"><div class="r"></div><div class="d"></div></div>
   <div id="lockName"></div>
+  <div id="bots"></div>
+  <div id="aimWarn"></div>
   <div id="beam"></div>
   <svg id="gun" viewBox="0 0 300 190" aria-hidden="true">
     <path d="M118 190 L132 96 L128 60 L142 34 L158 34 L172 60 L168 96 L182 190 Z" fill="#101a3d" stroke="#00e5ff" stroke-width="3"/>
@@ -243,11 +305,16 @@
     <path d="M132 150 L168 150" stroke="#00e5ff" stroke-width="3"/>
   </svg>
   <div id="minimap"></div>
-  <div class="gamebtns">
-    <button id="btnCam">CÂMERA</button>
-    <button id="btnEndGame" style="display:none">ENCERRAR</button>
-  </div>
+  <div id="camWarn"></div>
+  <button id="btnPause" aria-label="Pausar e configurações">⏸</button>
   <button id="fireBtn">ATIRAR</button>
+  <div id="enterOverlay">
+    <div class="box">
+      <p>A partida vai começar!<br>Toca no botão pra entrar em <b>tela cheia</b> e ligar a <b>câmera</b>.</p>
+      <button class="btn btn-pink" id="btnEnterGame">ENTRAR NA PARTIDA</button>
+      <p class="hint" style="margin-top:12px">Sem tela cheia? Adiciona o jogo à tela inicial do celular (menu do navegador ⋮ → "Adicionar à tela inicial") e abre por lá.</p>
+    </div>
+  </div>
   <div id="msg"></div>
   <div id="dmg"></div>
 </section>
@@ -259,6 +326,19 @@
     <ul class="podium" id="podium"></ul>
     <button class="btn btn-pink" id="btnRematch" style="display:none">JOGAR DE NOVO</button>
     <button class="btn btn-ghost mt" id="btnBackLobby">VOLTAR AO LOBBY</button>
+  </div>
+</div>
+
+<!-- ============ PAUSA / CONFIGURAÇÕES ============ -->
+<div id="pauseMenu">
+  <div class="box">
+    <h2 style="text-align:center">PAUSA</h2>
+    <button class="btn btn-cyan" id="btnResume">CONTINUAR JOGANDO</button>
+    <button class="btn btn-ghost mt" id="btnCam">LIGAR / TROCAR CÂMERA</button>
+    <button class="btn btn-ghost mt" id="btnFullscreen">TELA CHEIA: ENTRAR / SAIR</button>
+    <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
+    <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
+    <p class="hint" style="margin-top:14px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
 
@@ -321,7 +401,7 @@ $("btnShare").addEventListener("click",function(){
 /* ---------- players / state ---------- */
 function spawnPos(i){var a=(i/MAXP)*Math.PI*2;return{x:.5+Math.cos(a)*.34,y:.5+Math.sin(a)*.34}}
 function playerList(){return Object.keys(players).map(function(k){return players[k]})}
-function snapshot(){return playerList().map(function(p){return{id:p.id,name:p.name,x:p.x,y:p.y,heading:p.heading,hp:p.hp,score:p.score,alive:p.alive,bot:!!p.bot,color:p.color}})}
+function snapshot(){return playerList().map(function(p){return{id:p.id,name:p.name,x:p.x,y:p.y,heading:p.heading,hp:p.hp,score:p.score,alive:p.alive,bot:!!p.bot,color:p.color,model:p.model||"drone",diff:p.diff||"medio",hidden:!!p.hidden}})}
 function clamp01(v){v=Number(v);return isFinite(v)?Math.min(1,Math.max(0,v)):.5}
 function sanitizePlayer(p){
   if(!p||typeof p.id!=="string")return null;
@@ -330,16 +410,23 @@ function sanitizePlayer(p){
     heading:isFinite(Number(p.heading))?normDeg(Number(p.heading)):0,
     hp:Math.min(HPMAX,Math.max(0,Math.round(Number(p.hp))||0)),
     score:Math.max(0,Math.min(99999,Math.round(Number(p.score))||0)),
-    alive:!!p.alive,bot:!!p.bot,
+    alive:!!p.alive,bot:!!p.bot,hidden:!!p.hidden,
+    model:["drone","humanoide","robo"].indexOf(p.model)>=0?p.model:"drone",
+    diff:["facil","medio","dificil"].indexOf(p.diff)>=0?p.diff:"medio",
     color:COLORS.indexOf(p.color)>=0?p.color:COLORS[0]};
 }
 function applySnapshot(list){
-  var keep={};
-  (Array.isArray(list)?list:[]).slice(0,MAXP).forEach(function(raw){var p=sanitizePlayer(raw);if(p)keep[p.id]=p});
+  var keep={},old=players;
+  (Array.isArray(list)?list:[]).slice(0,MAXP).forEach(function(raw){
+    var p=sanitizePlayer(raw);if(!p)return;
+    /* no dono, preserva o estado interno do robô (não vai no snapshot) */
+    if(me.isHost&&old[p.id]){p._aiming=old[p.id]._aiming;p._hiddenUntil=old[p.id]._hiddenUntil}
+    keep[p.id]=p;
+  });
   players=keep;
   var mine=players[me.id];
   if(mine){me.hp=mine.hp;me.score=mine.score;me.alive=mine.alive}
-  renderLobby();renderHud();renderMinimap();
+  renderLobby();renderHud();renderMinimap();renderBots();
 }
 function broadcast(msg){
   Object.keys(conns).forEach(function(id){try{conns[id].send(msg)}catch(e){}});
@@ -360,16 +447,19 @@ function hostHandle(fromId,msg){
   if(msg.t==="pos"&&p){p.x=clamp01(msg.x);p.y=clamp01(msg.y);p.heading=isFinite(Number(msg.heading))?normDeg(Number(msg.heading)):p.heading;if(phase==="lobby")hostBroadcastState()}
   else if(msg.t==="shoot"&&p&&phase==="game"&&isFinite(Number(msg.heading))){resolveShot(p,normDeg(Number(msg.heading)))}
 }
-function resolveShot(shooter,heading){
+function resolveShot(shooter,heading,opts){
   if(!shooter.alive)return;
+  opts=opts||{};
   var best=null,bestDiff=1e9;
   playerList().forEach(function(t){
-    if(t.id===shooter.id||!t.alive)return;
+    if(t.id===shooter.id||!t.alive||t.hidden)return;   // escondido não é acertado
     var dx=t.x-shooter.x,dy=t.y-shooter.y,dist=Math.sqrt(dx*dx+dy*dy);
     var diff=dist<0.04?0:angDiff(heading,angleTo(shooter,t));
     if(diff<bestDiff){bestDiff=diff;best=t}
   });
   var hit=(best&&bestDiff<=HIT_DEG)?best:null;
+  if(opts.forceMiss)hit=null;
+  if(opts.forceTarget){var ft=players[opts.forceTarget];hit=(ft&&ft.alive&&ft.id!==shooter.id)?ft:null}
   if(hit){
     hit.hp=Math.max(0,hit.hp-1);
     shooter.score+=100;
@@ -391,11 +481,43 @@ function checkEnd(){
 }
 function startGame(){
   phase="game";
-  playerList().forEach(function(p){p.hp=HPMAX;p.score=0;p.alive=true});
+  playerList().forEach(function(p){p.hp=HPMAX;p.score=0;p.alive=true;p.hidden=false;p._aiming=false});
   broadcast({t:"start",players:snapshot()});
   enterGame();
   hostBroadcastState();
   startBots();
+}
+/* Robô justo: ele AVISA antes de atirar (mira carregando por 1,4s).
+   Se o alvo virar o corpo (>35°) ou ficar de costas pra ele durante o
+   aviso, o tiro erra. Mesmo exposto, o robô ainda erra ~35% dos tiros. */
+var BOT_AIM_MS=1400, aimingBots={};   // botId -> {targetId, until, aimMs} (todos os celulares, p/ desenhar)
+/* dificuldade: tempo de mira (reação), chance de acertar exposto,
+   velocidade de andar, chance de atirar e de se esconder */
+var BOT_DIFF={
+  facil:  {aimMs:2100,hit:.38,speed:.035,shoot:.42,hide:.18,label:"FÁCIL"},
+  medio:  {aimMs:1400,hit:.62,speed:.065,shoot:.58,hide:.28,label:"MÉDIO"},
+  dificil:{aimMs:900, hit:.84,speed:.105,shoot:.74,hide:.38,label:"DIFÍCIL"}
+};
+function botAimEvent(botId,botName,targetId,aimMs){
+  aimMs=aimMs||BOT_AIM_MS;
+  aimingBots[botId]={targetId:targetId,until:Date.now()+aimMs,aimMs:aimMs};
+  if(targetId===me.id){
+    beep(980,.16,"square");setTimeout(function(){beep(980,.16,"square")},220);buzz(70);
+    var w=$("aimWarn");
+    w.innerHTML="⚠ "+esc(botName)+" MIRANDO EM VOCÊ!<br>VIRA O CORPO PRA DESVIAR!<div class='bar'><i id='aimBar'></i></div>";
+    w.classList.add("on");
+    var t0=Date.now();
+    clearInterval(w._t);
+    w._t=setInterval(function(){
+      var pct=Math.min(100,(Date.now()-t0)/aimMs*100);
+      var bar=$("aimBar");if(bar)bar.style.width=pct+"%";
+      if(pct>=100){clearInterval(w._t);w.classList.remove("on")}
+    },50);
+  }else{
+    var t=players[targetId];
+    if(t)bigMsg(botName+" mirando em "+t.name+"…",1100);
+  }
+  renderBots();
 }
 function startBots(){
   stopBots();
@@ -403,13 +525,57 @@ function startBots(){
   botTimer=setInterval(function(){
     if(phase!=="game")return;
     playerList().filter(function(p){return p.bot&&p.alive}).forEach(function(bot){
-      bot.x=Math.min(.95,Math.max(.05,bot.x+(Math.random()-.5)*.08));
-      bot.y=Math.min(.95,Math.max(.05,bot.y+(Math.random()-.5)*.08));
-      var targets=playerList().filter(function(p){return p.id!==bot.id&&p.alive});
-      if(targets.length&&Math.random()<.55){
+      if(bot._aiming)return;               // já está mirando: não anda nem mira outro
+      var cfg=BOT_DIFF[bot.diff]||BOT_DIFF.medio;
+      var targets=playerList().filter(function(p){return p.id!==bot.id&&p.alive&&!p.bot});
+      if(!targets.length)targets=playerList().filter(function(p){return p.id!==bot.id&&p.alive});
+      /* se esconder (simulação): some parcialmente por uns segundos,
+         não atira e não pode ser acertado enquanto escondido */
+      if(bot.hidden){
+        if(Date.now()>bot._hiddenUntil){bot.hidden=false}
+        else return;
+      }else if(Math.random()<cfg.hide){
+        bot.hidden=true;
+        bot._hiddenUntil=Date.now()+1800+Math.random()*2200;
+        return;
+      }
+      /* andar pela casa (simulação no mapa): lateral + aproxima/afasta
+         em relação ao alvo, como quem se move entre os cômodos */
+      if(targets.length){
+        var near=targets[0];
+        var ang=Math.atan2(bot.y-near.y,bot.x-near.x);
+        var strafe=(Math.random()-.5)*2*cfg.speed;
+        var approach=(Math.random()-.42)*cfg.speed;   // tende a aproximar
+        bot.x+=Math.cos(ang+Math.PI/2)*strafe-Math.cos(ang)*approach;
+        bot.y+=Math.sin(ang+Math.PI/2)*strafe-Math.sin(ang)*approach;
+        bot.x=Math.min(.92,Math.max(.08,bot.x));
+        bot.y=Math.min(.92,Math.max(.08,bot.y));
+        bot.heading=angleTo(bot,near);
+      }
+      if(targets.length&&Math.random()<cfg.shoot){
         var t=targets[Math.floor(Math.random()*targets.length)];
-        bot.heading=angleTo(bot,t)+(Math.random()-.5)*36;
-        resolveShot(bot,bot.heading);
+        bot.heading=angleTo(bot,t);
+        var headingAtStart=(t.id===me.id)?me.heading:t.heading;
+        bot._aiming=true;
+        broadcast({t:"botaim",botId:bot.id,botName:bot.name,targetId:t.id,aimMs:cfg.aimMs});
+        botAimEvent(bot.id,bot.name,t.id,cfg.aimMs);
+        setTimeout(function(){
+          bot._aiming=false;
+          delete aimingBots[bot.id];
+          if(phase!=="game"||!bot.alive||!players[t.id]||!t.alive){renderBots();return}
+          var nowHeading=(t.id===me.id)?me.heading:t.heading;
+          var turned=angDiff(nowHeading,headingAtStart)>35;
+          var facingBot=angDiff(nowHeading,angleTo(t,bot))<=80;
+          var exposed=!turned&&facingBot;
+          bot.heading=angleTo(bot,t);
+          if(exposed&&Math.random()<cfg.hit){
+            resolveShot(bot,bot.heading,{forceTarget:t.id});
+          }else{
+            resolveShot(bot,bot.heading+(Math.random()<.5?-1:1)*(30+Math.random()*25),{forceMiss:true});
+            if(t.id===me.id)bigMsg(turned||!facingBot?"VOCÊ DESVIOU! 🎉":(bot.name+" ERROU!"),1300);
+          }
+          hostBroadcastState();
+        },cfg.aimMs);
       }
     });
     hostBroadcastState();
@@ -428,7 +594,7 @@ function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated){
     var d=$("dmg");d.classList.remove("go");void d.offsetWidth;d.classList.add("go");
     beep(120,.3,"sawtooth");buzz([120,60,120]);
     bigMsg(eliminated?"VOCÊ FOI ELIMINADO!":("ATINGIDO POR "+shooterName+"!"),2000);
-    if(eliminated)$("fireBtn").disabled=true;
+    updateFireBtn();
   }else if(hitId){
     bigMsg(shooterName+" acertou "+hitName,1100);
   }
@@ -468,7 +634,7 @@ function dlog(stage,msg){
 function renderDiag(){
   var el=$("diagText");if(!el)return;
   el.textContent=
-    "Transporte: MQTT (3 servidores em paralelo) + WebRTC direto\n"+
+    "Transporte: PeerJS principal (WSS 443) + MQTT reserva, em paralelo + WebRTC direto\n"+
     "Papel: "+diag.role+" | Sala: "+(me.code||"-")+" | Etapa: "+diag.stage+"\n"+
     "Online: "+(navigator.onLine?"sim":"não")+" | Navegador: "+String(navigator.userAgent||"").slice(0,90)+"\n"+
     diag.log.join("\n");
@@ -552,8 +718,47 @@ function wrapChannel(peerId,channel){
   return conn;
 }
 
+/* ---------- sinalização PRINCIPAL: PeerJS cloud (WSS porta 443) ----------
+   Os brokers MQTT usam portas não-443 (8084/8884/8081), bloqueadas em
+   muitas redes — foi o que derrubou o teste real (0/3 responderam).
+   O PeerJS cloud fala WSS na 443, que nenhuma rede bloqueia. Cliente
+   mínimo embutido aqui (sem biblioteca externa): registra um ID no
+   servidor e troca OFFER/ANSWER/CANDIDATE. O dono usa ID determinístico
+   da sala; o convidado, ID aleatório. MQTT continua como reserva, e os
+   DOIS lados tentam os dois transportes em paralelo — vale o primeiro
+   que conectar, sem desencontro. */
+function hostPeerId(code){return "pulso-neon-host-"+String(code).toLowerCase()}
+function peerjsClient(id,onMsg,onOpen,onFail){
+  var ws=null,opened=false,closed=false,failed=false,hb=null;
+  var client={
+    open:false,
+    send:function(obj){if(ws&&ws.readyState===1)ws.send(JSON.stringify(obj))},
+    close:function(){closed=true;if(hb)clearInterval(hb);try{if(ws)ws.close()}catch(e){}}
+  };
+  function failOnce(why){if(!closed&&!failed){failed=true;client.open=false;onFail(why)}}
+  var token=Math.random().toString(36).slice(2,12);
+  var url="wss://0.peerjs.com/peerjs?key=peerjs&id="+encodeURIComponent(id)+"&token="+token+"&version=1.5.4";
+  try{ws=new WebSocket(url)}catch(e){setTimeout(function(){failOnce("erro ao abrir")},0);return client}
+  var openTimer=setTimeout(function(){if(!opened){try{ws.close()}catch(e){}failOnce("tempo esgotado")}},15000);
+  ws.onmessage=function(ev){
+    var m;try{m=JSON.parse(ev.data)}catch(e){return}
+    if(m.type==="OPEN"){
+      opened=true;client.open=true;clearTimeout(openTimer);
+      hb=setInterval(function(){client.send({type:"HEARTBEAT"})},5000);
+      onOpen();
+    }else if(m.type==="ID-TAKEN"){failOnce("id-taken");try{ws.close()}catch(e){}}
+    else if(m.type==="ERROR"){failOnce(m.payload&&m.payload.msg?m.payload.msg:"erro do servidor")}
+    else onMsg(m);
+  };
+  ws.onerror=function(){};
+  ws.onclose=function(){clearTimeout(openTimer);if(hb)clearInterval(hb);client.open=false;failOnce(opened?"conexão caiu":"não conectou")};
+  return client;
+}
+
 /* ---------- estado do transporte ---------- */
 var sigActive=false,sigClients=[],rtcPeers={},guestPc=null,guestIceQueue=[],guestRemoteSet=false,guestJoined=false;
+var sigPeer=null,peerOpen=false,guestPeerPc=null,guestPeerIceQueue=[],guestPeerRemoteSet=false;
+var joinSent=false,activeTransport="";
 var joinTimers=[],hostHeartbeat=null,joinDeadlineTimer=null,joinProgressTimer=null;
 function topic(suffix){return "pulso-neon/v2/"+me.code.toLowerCase()+"/"+suffix}
 function sigConnectedCount(){return sigClients.filter(function(c){return c.ready}).length}
@@ -563,8 +768,9 @@ function updateConnStatus(){
   var el=$("connStatus");if(!el)return;
   if(me.isHost){
     var n=sigConnectedCount();
-    el.textContent=n>0?("✅ Sala online ("+n+" de 3 servidores) — pode mandar o convite.")
-                      :"⏳ Conectando a sala aos servidores… espera o ✅ antes de mandar o convite.";
+    if(peerOpen)el.textContent="✅ Sala online (servidor principal) — pode mandar o convite.";
+    else if(n>0)el.textContent="✅ Sala online ("+n+" de 3 servidores reserva) — pode mandar o convite.";
+    else el.textContent="⏳ Conectando a sala aos servidores… espera o ✅ antes de mandar o convite.";
   }else if(guestJoined){el.textContent="✅ Conectado ao dono da sala."}
 }
 function connectSigBroker(url,onMsg,onReady){
@@ -602,8 +808,12 @@ function cleanupAll(){
   hostConn=null;
   Object.keys(rtcPeers).forEach(function(k){try{rtcPeers[k].pc.close()}catch(e){}});rtcPeers={};
   if(guestPc){try{guestPc.close()}catch(e){}guestPc=null}
+  if(guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
+  if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null}
+  peerOpen=false;
   sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
   guestJoined=false;guestRemoteSet=false;guestIceQueue=[];
+  guestPeerRemoteSet=false;guestPeerIceQueue=[];joinSent=false;activeTransport="";
 }
 function setBusy(b){$("btnCreate").disabled=b;$("btnJoin").disabled=b}
 function requireName(){
@@ -621,6 +831,7 @@ function createRoom(){
   showDiag(false);
   hostEnterLobby("host-"+me.code.toLowerCase());
   sigActive=true;
+  hostPeerListen();
   BROKERS.forEach(function(url){
     connectSigBroker(url,hostSigMsg,function(entry){
       entry.client.subscribe(topic("to-host"));
@@ -631,6 +842,67 @@ function createRoom(){
   dlog("abrindo sala","Sala "+me.code+" criada. Conectando aos servidores de salas…");
   updateConnStatus();
   toast("Sala criada! Espera o ✅ e manda o link pros amigos.");
+}
+/* Dono escuta nos DOIS transportes: PeerJS (principal, 443) + MQTT (reserva) */
+function hostPeerListen(){
+  if(!sigActive||!me.isHost)return;
+  sigPeer=peerjsClient(hostPeerId(me.code),hostPeerMsg,
+    function(){
+      peerOpen=true;
+      dlog(diag.stage,"Servidor principal conectado (PeerJS, porta 443). Sala "+me.code+" online.");
+      updateConnStatus();
+    },
+    function(why){
+      peerOpen=false;updateConnStatus();
+      if(!sigActive||!me.isHost)return;
+      dlog(diag.stage,"Servidor principal: "+why+". Tentando de novo em 4s (reserva MQTT continua).");
+      setTimeout(hostPeerListen,4000);
+    });
+}
+function hostPeerMsg(m){
+  if(!m||!m.src)return;
+  var key="pjs:"+m.src;
+  if(m.type==="OFFER"&&m.payload&&m.payload.sdp){
+    var existing=rtcPeers[key];
+    if(existing&&existing.answerSdp){
+      sigPeer.send({type:"ANSWER",dst:m.src,payload:{sdp:{type:"answer",sdp:existing.answerSdp},connectionId:m.payload.connectionId,browser:"pulso"}});
+      return;
+    }
+    if(existing)return;
+    dlog("convidado chamando","Convidado chamando pelo servidor principal. Respondendo…");
+    var pc=new RTCPeerConnection(rtcConfig());
+    var rec={pc:pc,iceQueue:[],remoteSet:false,answerSdp:null};
+    rtcPeers[key]=rec;
+    pc.onicecandidate=function(e){
+      if(e.candidate&&sigPeer)sigPeer.send({type:"CANDIDATE",dst:m.src,payload:{candidate:e.candidate,connectionId:m.payload.connectionId}});
+    };
+    pc.onconnectionstatechange=function(){
+      dlog(diag.stage,"Canal com convidado (principal): "+pc.connectionState);
+      if(pc.connectionState==="failed"||pc.connectionState==="closed")delete rtcPeers[key];
+    };
+    pc.ondatachannel=function(e){hostOnConnection(wrapChannel(key,e.channel))};
+    pc.setRemoteDescription({type:"offer",sdp:m.payload.sdp.sdp||m.payload.sdp}).then(function(){
+      rec.remoteSet=true;
+      rec.iceQueue.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
+      rec.iceQueue=[];
+      return pc.createAnswer();
+    }).then(function(ans){
+      return pc.setLocalDescription(ans).then(function(){
+        rec.answerSdp=ans.sdp;
+        if(sigPeer)sigPeer.send({type:"ANSWER",dst:m.src,payload:{sdp:{type:"answer",sdp:ans.sdp},connectionId:m.payload.connectionId,browser:"pulso"}});
+        dlog("convidado chamando","Resposta enviada pelo servidor principal. Abrindo canal direto…");
+      });
+    }).catch(function(err){
+      dlog("erro","Falha ao responder convidado (principal): "+err);
+      delete rtcPeers[key];
+    });
+  }else if(m.type==="CANDIDATE"&&m.payload&&m.payload.candidate){
+    var r=rtcPeers[key];
+    if(r){
+      if(r.remoteSet)r.pc.addIceCandidate(m.payload.candidate).catch(function(){});
+      else r.iceQueue.push(m.payload.candidate);
+    }
+  }
 }
 function publishPresence(){
   if(!me.isHost||!sigActive)return;
@@ -685,24 +957,38 @@ function hostAcceptOffer(m){
   });
 }
 function hostOnConnection(conn){
-  conn.on("open",function(){conns[conn.peer]=conn});
+  /* O convidado chama pelos dois transportes; o primeiro canal que abrir
+     manda o "join" com o guestId estável. Se o outro canal abrir depois,
+     ele não duplica o jogador. */
+  conn.playerId=null;
   conn.on("data",function(msg){
     if(msg&&msg.t==="join"){
-      if(players[conn.peer]){conn.send({t:"welcome",phase:phase,players:snapshot()});return}
+      var pid=String(msg.guestId||conn.peer).slice(0,80);
+      conn.playerId=pid;
+      if(players[pid]){
+        if(!conns[pid]||!conns[pid].open)conns[pid]=conn;
+        conn.send({t:"welcome",phase:phase,players:snapshot()});
+        return;
+      }
       if(playerList().length>=MAXP){conn.send({t:"full"});return}
       var idx=playerList().length,sp=spawnPos(idx);
-      players[conn.peer]={id:conn.peer,name:String(msg.name||"Jogador").slice(0,16),x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:false,color:COLORS[idx%COLORS.length]};
+      players[pid]={id:pid,name:String(msg.name||"Jogador").slice(0,16),x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:false,color:COLORS[idx%COLORS.length]};
+      conns[pid]=conn;
       conn.send({t:"welcome",phase:phase,players:snapshot()});
       hostBroadcastState();
-      toast(players[conn.peer].name+" entrou na sala!");
+      toast(players[pid].name+" entrou na sala!");
       beep(740,.12);
-      dlog("convidado entrou",players[conn.peer].name+" entrou na sala ("+playerList().length+"/"+MAXP+").");
+      dlog("convidado entrou",players[pid].name+" entrou na sala ("+playerList().length+"/"+MAXP+").");
       publishPresence();
-    }else hostHandle(conn.peer,msg);
+    }else if(conn.playerId)hostHandle(conn.playerId,msg);
   });
   conn.on("close",function(){
-    delete conns[conn.peer];delete rtcPeers[conn.peer];
-    if(players[conn.peer]){toast(players[conn.peer].name+" saiu.");delete players[conn.peer];hostBroadcastState();checkEnd();publishPresence()}
+    delete rtcPeers[conn.peer];
+    var pid=conn.playerId;
+    if(pid&&conns[pid]===conn){
+      delete conns[pid];
+      if(players[pid]){toast(players[pid].name+" saiu.");delete players[pid];hostBroadcastState();checkEnd();publishPresence()}
+    }
   });
 }
 function hostEnterLobby(id){
@@ -711,16 +997,18 @@ function hostEnterLobby(id){
   players[id]={id:id,name:me.name,x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:false,color:COLORS[0]};
   me.x=sp.x;me.y=sp.y;
   phase="lobby";refreshShare();show("lobby");
-  $("hostTools").style.display="flex";$("btnStart").style.display="block";$("waitHost").style.display="none";
+  $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
   $("statusHome").textContent="";$("statusLobby").textContent="";renderLobby();
 }
 
-/* ---------- convidado ---------- */
-function joinStageText(pres,ans){
-  if(sigConnectedCount()===0)return "Conectando ao servidor de salas…";
-  if(ans)return "Dono respondeu — abrindo canal direto…";
-  if(pres)return "Dono encontrado — chamando…";
-  return "Procurando o dono da sala "+me.code+"…";
+/* ---------- convidado: chama pelos DOIS transportes em paralelo ----------
+   Principal: PeerJS cloud (WSS 443). Reserva: MQTT. O dono escuta nos
+   dois; vale o primeiro canal que abrir. O outro é fechado ao entrar. */
+function joinStageText(st){
+  if(st.answered)return "Dono respondeu — abrindo canal direto…";
+  if(st.found)return "Dono encontrado — chamando…";
+  if(peerOpen||sigConnectedCount()>0)return "Procurando o dono da sala "+me.code+"…";
+  return "Conectando ao servidor de salas…";
 }
 function joinRoom(){
   var name=requireName();if(!name)return;
@@ -732,72 +1020,142 @@ function joinRoom(){
   diag={stage:"conectando ao servidor",log:[],t0:Date.now(),role:"convidado"};
   showDiag(true);
   setBusy(true);
-  guestJoined=false;guestRemoteSet=false;guestIceQueue=[];
-  var sawPresence=false,sawAnswer=false,offerPayload=null,attempts=0;
+  guestJoined=false;joinSent=false;activeTransport="";
+  var st={found:false,answered:false,expire:false,attempts:0};
   sigActive=true;
-  var pc=new RTCPeerConnection(rtcConfig());guestPc=pc;
-  var conn=wrapChannel(me.code,pc.createDataChannel("pulso"));hostConn=conn;
-  pc.onicecandidate=function(e){
-    if(e.candidate)sigPublish("to-host",JSON.stringify({kind:"ice",from:me.id,candidate:e.candidate}));
-  };
-  pc.onconnectionstatechange=function(){
-    dlog(sawAnswer?"abrindo canal direto":"chamando o dono","Canal direto: "+pc.connectionState);
-  };
-  conn.on("open",function(){
-    dlog("canal aberto","Canal direto aberto! Entrando na sala…");
-    conn.send({t:"join",name:me.name});
+
+  function onChannelOpen(conn,transport){
+    if(joinSent)return;               // outro transporte já venceu
+    joinSent=true;activeTransport=transport;hostConn=conn;
+    dlog("canal aberto","Canal direto aberto ("+transport+")! Entrando na sala…");
+    conn.send({t:"join",name:me.name,guestId:me.id});
     var resend=setInterval(function(){
       if(guestJoined){clearInterval(resend);return}
-      conn.send({t:"join",name:me.name});
+      conn.send({t:"join",name:me.name,guestId:me.id});
     },3000);
     joinTimers.push(resend);
-  });
-  conn.on("data",function(msg){
-    guestHandleMsg(msg,{
-      welcome:function(){
-        guestJoined=true;stopJoinTimers();setBusy(false);
-        dlog("entrou","Você entrou na sala "+me.code+"!");
-        updateConnStatus();
-      },
-      full:function(){guestJoined=true;stopJoinTimers();setBusy(false);cleanupAll()}
-    });
-  });
-  conn.on("close",function(){
-    if(guestJoined&&phase!=="home"){$("statusLobby").textContent="Conexão com o dono da sala caiu.";toast("O dono da sala desconectou.")}
-  });
-  function sendOffer(){
-    if(guestJoined||!offerPayload)return;
-    attempts++;
-    sigPublish("to-host",offerPayload);
-    dlog(sawAnswer?"abrindo canal direto":(sawPresence?"dono encontrado, chamando":"chamando o dono"),
-         "Chamando o dono da sala (tentativa "+attempts+", "+sigConnectedCount()+"/3 servidores)…");
   }
-  pc.createOffer().then(function(off){
-    return pc.setLocalDescription(off).then(function(){
+  function wireConn(conn,transport){
+    conn.on("open",function(){onChannelOpen(conn,transport)});
+    conn.on("data",function(msg){
+      guestHandleMsg(msg,{
+        welcome:function(){
+          if(guestJoined)return;
+          guestJoined=true;stopJoinTimers();setBusy(false);
+          dlog("entrou","Você entrou na sala "+me.code+" pelo transporte "+transport+"!");
+          updateConnStatus();
+          /* fecha o transporte perdedor e a sinalização: o jogo já vai
+             direto entre os celulares pelo canal vencedor */
+          if(transport!=="principal"&&guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
+          if(transport!=="reserva"&&guestPc){try{guestPc.close()}catch(e){}guestPc=null}
+          if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null;peerOpen=false}
+          sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
+          sigActive=false;
+        },
+        full:function(){guestJoined=true;stopJoinTimers();setBusy(false);cleanupAll()}
+      });
+    });
+    conn.on("close",function(){
+      if(guestJoined&&hostConn===conn&&phase!=="home"){$("statusLobby").textContent="Conexão com o dono da sala caiu.";toast("O dono da sala desconectou.")}
+    });
+  }
+
+  /* --- transporte principal: PeerJS (443) --- */
+  var peerOffer=null,peerConnId="dc_"+Math.random().toString(36).slice(2,10);
+  (function startPeer(){
+    if(!sigActive||guestJoined)return;
+    var pc=new RTCPeerConnection(rtcConfig());guestPeerPc=pc;
+    guestPeerRemoteSet=false;guestPeerIceQueue=[];peerOffer=null;
+    var conn=wrapChannel("principal",pc.createDataChannel("pulso"));
+    wireConn(conn,"principal");
+    pc.onicecandidate=function(e){
+      if(e.candidate&&sigPeer&&sigPeer.open)sigPeer.send({type:"CANDIDATE",dst:hostPeerId(me.code),payload:{candidate:e.candidate,connectionId:peerConnId}});
+    };
+    pc.onconnectionstatechange=function(){
+      dlog(st.answered?"abrindo canal direto":"chamando o dono","Canal direto (principal): "+pc.connectionState);
+    };
+    pc.createOffer().then(function(off){
+      return pc.setLocalDescription(off).then(function(){peerOffer=off.sdp;sendPeerOffer()});
+    }).catch(function(){});
+    sigPeer=peerjsClient("pulso-neon-guest-"+Math.random().toString(36).slice(2,10),
+      function(m){
+        if(m.type==="ANSWER"&&m.payload&&m.payload.sdp&&!guestPeerRemoteSet){
+          st.answered=true;st.found=true;
+          dlog("dono respondeu","Dono respondeu pelo servidor principal! Abrindo canal direto…");
+          pc.setRemoteDescription({type:"answer",sdp:m.payload.sdp.sdp||m.payload.sdp}).then(function(){
+            guestPeerRemoteSet=true;
+            guestPeerIceQueue.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
+            guestPeerIceQueue=[];
+          }).catch(function(){});
+        }else if(m.type==="CANDIDATE"&&m.payload&&m.payload.candidate){
+          if(guestPeerRemoteSet)pc.addIceCandidate(m.payload.candidate).catch(function(){});
+          else guestPeerIceQueue.push(m.payload.candidate);
+        }else if(m.type==="EXPIRE"){
+          if(!st.expire){st.expire=true;dlog("procurando o dono","Servidor principal: dono ainda não apareceu (sala "+me.code+"). Continuando a chamar…")}
+        }
+      },
+      function(){
+        peerOpen=true;
+        dlog(diag.stage,"Servidor principal conectado (PeerJS, porta 443). Chamando o dono…");
+        sendPeerOffer();
+      },
+      function(why){
+        peerOpen=false;
+        if(!sigActive||guestJoined)return;
+        dlog(diag.stage,"Servidor principal: "+why+". Reconectando em 3s (reserva continua).");
+        setTimeout(startPeer,3000);
+      });
+    function sendPeerOffer(){
+      if(guestJoined||joinSent||!peerOffer||!sigPeer||!sigPeer.open)return;
+      st.attempts++;
+      sigPeer.send({type:"OFFER",dst:hostPeerId(me.code),payload:{sdp:{type:"offer",sdp:peerOffer},type:"data",connectionId:peerConnId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
+      dlog(st.answered?"abrindo canal direto":"chamando o dono","Chamando o dono pelo servidor principal (tentativa "+st.attempts+")…");
+    }
+    var t=setInterval(sendPeerOffer,5000);joinTimers.push(t);
+  })();
+
+  /* --- transporte reserva: MQTT --- */
+  var offerPayload=null;
+  var pc2=new RTCPeerConnection(rtcConfig());guestPc=pc2;
+  guestRemoteSet=false;guestIceQueue=[];
+  var conn2=wrapChannel("reserva",pc2.createDataChannel("pulso"));
+  wireConn(conn2,"reserva");
+  pc2.onicecandidate=function(e){
+    if(e.candidate)sigPublish("to-host",JSON.stringify({kind:"ice",from:me.id,candidate:e.candidate}));
+  };
+  pc2.onconnectionstatechange=function(){
+    dlog(st.answered?"abrindo canal direto":"chamando o dono","Canal direto (reserva): "+pc2.connectionState);
+  };
+  function sendOffer(){
+    if(guestJoined||joinSent||!offerPayload||sigConnectedCount()===0)return;
+    sigPublish("to-host",offerPayload);
+    dlog(st.answered?"abrindo canal direto":(st.found?"dono encontrado, chamando":"chamando o dono"),
+         "Chamando o dono pelo reserva ("+sigConnectedCount()+"/3 servidores)…");
+  }
+  pc2.createOffer().then(function(off){
+    return pc2.setLocalDescription(off).then(function(){
       offerPayload=JSON.stringify({kind:"offer",from:me.id,sdp:off.sdp});
       sendOffer();
     });
-  }).catch(function(err){
-    joinFail("Este navegador não conseguiu iniciar a conexão do jogo ("+err+"). Abre o link no Chrome atualizado.");
-  });
+  }).catch(function(){});
   BROKERS.forEach(function(url){
     connectSigBroker(url,function(entry,t,payload){
       var m;try{m=JSON.parse(payload)}catch(e){return}
       if(!m)return;
-      if(m.kind==="presence"&&!sawPresence&&!guestJoined){
-        sawPresence=true;
-        dlog("dono encontrado","Dono da sala encontrado online ("+m.players+" jogador(es) na sala). Chamando…");
+      if(m.kind==="presence"&&!st.found&&!guestJoined){
+        st.found=true;
+        dlog("dono encontrado","Dono da sala encontrado online no reserva ("+m.players+" jogador(es)). Chamando…");
         sendOffer();
       }else if(m.kind==="answer"&&!guestRemoteSet){
-        sawAnswer=true;
-        dlog("dono respondeu","Dono respondeu! Abrindo canal direto entre os celulares…");
-        pc.setRemoteDescription({type:"answer",sdp:m.sdp}).then(function(){
+        st.answered=true;st.found=true;
+        dlog("dono respondeu","Dono respondeu pelo reserva! Abrindo canal direto…");
+        pc2.setRemoteDescription({type:"answer",sdp:m.sdp}).then(function(){
           guestRemoteSet=true;
-          guestIceQueue.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
+          guestIceQueue.forEach(function(c){pc2.addIceCandidate(c).catch(function(){})});
           guestIceQueue=[];
         }).catch(function(){});
       }else if(m.kind==="ice"){
-        if(guestRemoteSet)pc.addIceCandidate(m.candidate).catch(function(){});
+        if(guestRemoteSet)pc2.addIceCandidate(m.candidate).catch(function(){});
         else guestIceQueue.push(m.candidate);
       }
     },function(entry){
@@ -807,21 +1165,22 @@ function joinRoom(){
     });
   });
   var offerTimer=setInterval(sendOffer,4000);joinTimers.push(offerTimer);
-  $("statusHome").textContent=joinStageText(false,false);
+
+  $("statusHome").textContent=joinStageText(st);
   joinProgressTimer=setInterval(function(){
     if(guestJoined)return;
     var left=Math.max(0,Math.ceil((JOIN_DEADLINE_MS-(Date.now()-diag.t0))/1000));
-    $("statusHome").textContent=joinStageText(sawPresence,sawAnswer)+" Tentando por mais "+left+"s…";
+    $("statusHome").textContent=joinStageText(st)+" Tentando por mais "+left+"s…";
   },500);
   joinDeadlineTimer=setTimeout(function(){
     if(guestJoined)return;
     joinFail(joinFailText());
   },JOIN_DEADLINE_MS);
   function joinFailText(){
-    if(sigConnectedCount()===0)return navigator.onLine
-      ? "Não consegui falar com nenhum servidor de salas. Sua rede pode estar bloqueando — tenta nos dados móveis ou em outro Wi-Fi."
+    if(!peerOpen&&sigConnectedCount()===0)return navigator.onLine
+      ? "Não consegui falar com nenhum servidor de salas (nem o principal, porta 443). Sua rede pode estar bloqueando — tenta nos dados móveis ou em outro Wi-Fi."
       : "Você está sem internet. Liga o Wi-Fi ou os dados móveis e tenta de novo.";
-    if(!sawPresence&&!sawAnswer)return "Não achei o dono da sala "+me.code+". Ele precisa estar com o jogo aberto na tela do lobby, com a sala online ✅. Confere o código e tenta de novo.";
+    if(!st.found&&!st.answered)return "Não achei o dono da sala "+me.code+". Ele precisa estar com o jogo aberto na tela do lobby, com a sala online ✅, na versão nova do jogo. Confere o código e tenta de novo.";
     return "Achei o dono da sala, mas o canal direto entre os celulares não abriu. Tentem os dois no mesmo Wi-Fi (ou um deles nos dados móveis) e tenta de novo.";
   }
   function joinFail(msg){
@@ -850,6 +1209,7 @@ function guestHandleMsg(msg,hooks){
   else if(msg.t==="state"){applySnapshot(msg.players);if(msg.phase==="game"&&phase!=="game"){phase="game";enterGame(true)}}
   else if(msg.t==="start"){phase="game";applySnapshot(msg.players);enterGame()}
   else if(msg.t==="shot"){onShotEvent(msg.shooter,msg.shooterName,msg.hit,msg.hitName,msg.eliminated)}
+  else if(msg.t==="botaim"){botAimEvent(msg.botId,msg.botName,msg.targetId,msg.aimMs)}
   else if(msg.t==="end"){phase="end";applySnapshot(msg.players);showEnd()}
   else if(msg.t==="tolobby"){phase="lobby";$("end").classList.remove("on");show("lobby");applySnapshot(msg.players)}
 }
@@ -861,13 +1221,18 @@ $("btnStart").addEventListener("click",function(){
   if(playerList().length<2){$("statusLobby").textContent="Precisa de pelo menos 2 jogadores (ou adiciona um robô de treino).";return}
   startGame();
 });
+var BOT_MODELS={humanoide:"Humanoide",robo:"Robô",drone:"Drone"};
 $("btnBot").addEventListener("click",function(){
   if(!me.isHost||playerList().length>=MAXP)return;
   var idx=playerList().length,sp=spawnPos(idx),id="bot-"+Date.now()+"-"+idx;
-  players[id]={id:id,name:"Robô "+idx,x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:true,color:COLORS[idx%COLORS.length]};
+  var model=$("botModel").value,diff=$("botDiff").value;
+  var n=playerList().filter(function(p){return p.bot}).length+1;
+  players[id]={id:id,name:BOT_MODELS[model]+" "+n,x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:true,model:model,diff:diff,hidden:false,color:COLORS[idx%COLORS.length]};
   hostBroadcastState();
+  toast(BOT_MODELS[model]+" ("+diff+") entrou no treino!");
 });
 $("btnEndGame").addEventListener("click",function(){
+  $("pauseMenu").classList.remove("on");
   if(!me.isHost)return;
   phase="end";stopBots();broadcast({t:"end",players:snapshot()});showEnd();
 });
@@ -953,28 +1318,116 @@ $("game").addEventListener("pointermove",function(e){
 window.addEventListener("pointerup",function(){dragX=null});
 
 /* ---------- game ---------- */
-var camStream=null;
-function startCamera(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast("Câmera não disponível aqui — arena virtual ativada.");return}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false}).then(function(s){
-    camStream=s;var v=$("cam");v.srcObject=s;v.style.display="block";$("arena").style.display="none";
-    toast("Câmera ligada. Nada é gravado nem enviado.");
-  }).catch(function(){toast("Sem câmera — arena virtual ativada. Dá pra jogar igual!")});
+/* Câmera: só esconde a arena virtual quando o vídeo tem imagem de
+   verdade (videoWidth>0). Se falhar, arena clara + aviso — nunca tela
+   preta silenciosa. Fallbacks de facingMode em cadeia. */
+var camStream=null,camOn=false;
+function camFail(msg){
+  camOn=false;
+  var v=$("cam");v.style.display="none";$("arena").style.display="block";
+  var w=$("camWarn");
+  w.textContent=msg+" Arena virtual ativada — dá pra jogar igual. Toca em ⏸ → CÂMERA pra tentar de novo.";
+  w.classList.add("on");
 }
-$("btnCam").addEventListener("click",startCamera);
+function startCamera(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    camFail("Câmera não disponível neste navegador.");
+    return;
+  }
+  if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+  var tries=[
+    {video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false},
+    {video:{facingMode:"environment"},audio:false},
+    {video:true,audio:false}
+  ];
+  (function attempt(i){
+    if(i>=tries.length){camFail("Não consegui ligar a câmera (permissão negada ou câmera ocupada).");return}
+    navigator.mediaDevices.getUserMedia(tries[i]).then(function(s){
+      camStream=s;
+      var v=$("cam");
+      v.muted=true;v.playsInline=true;v.autoplay=true;
+      v.srcObject=s;
+      var track=s.getVideoTracks()[0];
+      if(track)track.onended=function(){camFail("A câmera desligou.")};
+      var shown=false;
+      function showVideo(){
+        if(shown)return;
+        if(v.videoWidth>0){
+          shown=true;camOn=true;
+          v.style.display="block";$("arena").style.display="none";
+          $("camWarn").classList.remove("on");
+          toast("Câmera ligada. Nada é gravado nem enviado.");
+        }
+      }
+      v.onloadedmetadata=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});showVideo()};
+      v.ontimeupdate=showVideo;
+      var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});
+      setTimeout(function(){
+        if(!shown&&v.videoWidth===0){
+          if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+          camFail("A câmera abriu mas não mostrou imagem.");
+        }
+      },3500);
+    }).catch(function(){attempt(i+1)});
+  })(0);
+}
+$("btnCam").addEventListener("click",function(){$("pauseMenu").classList.remove("on");startCamera()});
+
+/* ---------- tela cheia imersiva + pausa ---------- */
+function goFullscreen(){
+  try{
+    var el=document.documentElement;
+    var p=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null);
+    if(p&&p.catch)p.catch(function(){
+      toast("Tela cheia recusada. Adiciona o jogo à tela inicial do celular pra jogar sem a barra do navegador.");
+    });
+    if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){});
+  }catch(e){}
+}
+function exitFullscreen(){
+  try{if(document.exitFullscreen)document.exitFullscreen()}catch(e){}
+}
+$("btnPause").addEventListener("click",function(){
+  $("btnEndGame").style.display=me.isHost?"block":"none";
+  $("pauseMenu").classList.add("on");
+});
+$("btnResume").addEventListener("click",function(){$("pauseMenu").classList.remove("on")});
+$("btnFullscreen").addEventListener("click",function(){
+  $("pauseMenu").classList.remove("on");
+  if(document.fullscreenElement)exitFullscreen();else goFullscreen();
+});
+$("btnQuitGame").addEventListener("click",function(){
+  $("pauseMenu").classList.remove("on");
+  exitFullscreen();
+  cleanupAll();phase="home";players={};showDiag(false);show("home");
+});
+$("btnEnterGame").addEventListener("click",function(){
+  $("enterOverlay").classList.remove("on");
+  goFullscreen();
+  startCamera();
+  enableCompass();
+});
 function enterGame(skipCam){
   show("game");$("end").classList.remove("on");
-  $("fireBtn").disabled=false;
+  lastShot=0;updateFireBtn();renderBots();
   $("btnEndGame").style.display=me.isHost?"block":"none";
-  renderHud();renderMinimap();buildCompass();updateCompass();
-  if(!skipCam)startCamera();
+  renderHud();renderMinimap();buildCompass();updateCompass();renderBots();
+  if(me.isHost){
+    /* dono apertou INICIAR: gesto do usuário, pode tela cheia + câmera */
+    $("enterOverlay").classList.remove("on");
+    goFullscreen();startCamera();
+  }else if(!camOn||!document.fullscreenElement){
+    /* convidado: a partida começa por mensagem da rede, sem gesto.
+       O toque em ENTRAR NA PARTIDA libera tela cheia, câmera e bússola. */
+    $("enterOverlay").classList.add("on");
+  }
   bigMsg("Mire virando o corpo e ATIRE!",2200);
   if(stateTimer)clearInterval(stateTimer);
   stateTimer=setInterval(function(){
     if(phase!=="game")return;
     if(me.isHost){if(players[me.id]){players[me.id].x=me.x;players[me.id].y=me.y;players[me.id].heading=me.heading}hostBroadcastState()}
     else sendToHost({t:"pos",x:me.x,y:me.y,heading:me.heading});
-    updateCompass();
+    updateCompass();renderBots();
   },600);
 }
 function renderHud(){
@@ -984,7 +1437,7 @@ function renderHud(){
   $("hudHearts").innerHTML=hearts;
   $("hudScore").textContent=me.score+" PTS";
   $("hudAlive").textContent=aliveCount()+" em jogo";
-  if(!me.alive&&phase==="game")$("fireBtn").disabled=true;
+  updateFireBtn();
 }
 function renderMinimap(){drawMap($("minimap"),false)}
 function buildCompass(){
@@ -996,7 +1449,7 @@ function lockTarget(){
   var mine=players[me.id]||{x:me.x,y:me.y,id:me.id};
   var best=null,bestDiff=1e9;
   playerList().forEach(function(t){
-    if(t.id===me.id||!t.alive)return;
+    if(t.id===me.id||!t.alive||t.hidden)return;
     var dx=t.x-mine.x,dy=t.y-mine.y,dist=Math.sqrt(dx*dx+dy*dy);
     var diff=dist<0.04?0:angDiff(me.heading,angleTo(mine,t));
     if(diff<bestDiff){bestDiff=diff;best=t}
@@ -1009,11 +1462,86 @@ function updateCompass(){
   var t=(phase==="game")?lockTarget():null;
   $("cross").classList.toggle("lock",!!t);
   $("lockName").textContent=t?("ALVO: "+t.name):"";
+  renderBots();
+}
+/* Robô visível: aparece na direção real dele (bússola/arrastar).
+   Fora da vista, uma seta na borda mostra pra que lado virar. */
+function signedDiff(a,b){var d=normDeg(a)-normDeg(b);if(d>180)d-=360;if(d<-180)d+=360;return d}
+var DRONE_SVG='<svg class="drone" viewBox="0 0 100 100" aria-hidden="true">'
+  +'<circle cx="50" cy="50" r="26" fill="#1a0530" stroke="#ff2d95" stroke-width="4"/>'
+  +'<circle cx="50" cy="50" r="11" fill="#ff0033"/><circle cx="50" cy="50" r="4" fill="#fff"/>'
+  +'<path d="M24 34 L8 18 M76 34 L92 18 M24 66 L8 82 M76 66 L92 82" stroke="#00e5ff" stroke-width="5" stroke-linecap="round"/>'
+  +'<circle cx="8" cy="16" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/>'
+  +'<circle cx="92" cy="16" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/>'
+  +'<circle cx="8" cy="84" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/>'
+  +'<circle cx="92" cy="84" r="7" fill="none" stroke="#00e5ff" stroke-width="4"/></svg>';
+var HUMANOIDE_SVG='<svg class="drone" viewBox="0 0 100 130" aria-hidden="true">'
+  +'<circle cx="50" cy="18" r="13" fill="#1a0530" stroke="#ff2d95" stroke-width="4"/>'
+  +'<circle cx="45" cy="17" r="2.6" fill="#ff0033"/><circle cx="55" cy="17" r="2.6" fill="#ff0033"/>'
+  +'<path d="M50 31 L50 72 M50 42 L26 60 M50 42 L74 56 M50 72 L34 112 M50 72 L66 112" stroke="#00e5ff" stroke-width="7" stroke-linecap="round" fill="none"/>'
+  +'<path d="M34 112 L30 124 M66 112 L70 124" stroke="#ff2d95" stroke-width="7" stroke-linecap="round"/>'
+  +'<rect x="68" y="48" width="24" height="9" rx="4" fill="#101a3d" stroke="#ff2d95" stroke-width="3"/>'
+  +'<circle cx="50" cy="54" r="7" fill="none" stroke="#ff2d95" stroke-width="3.5"/><circle cx="50" cy="54" r="2.6" fill="#ff2d95"/></svg>';
+var ROBO_SVG='<svg class="drone" viewBox="0 0 100 120" aria-hidden="true">'
+  +'<path d="M50 4 L50 16" stroke="#00e5ff" stroke-width="4"/><circle cx="50" cy="6" r="5" fill="#ff0033"/>'
+  +'<rect x="28" y="16" width="44" height="34" rx="9" fill="#101a3d" stroke="#ff2d95" stroke-width="4"/>'
+  +'<circle cx="41" cy="32" r="4.5" fill="#ff0033"/><circle cx="59" cy="32" r="4.5" fill="#ff0033"/>'
+  +'<path d="M40 43 L60 43" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>'
+  +'<rect x="32" y="54" width="36" height="34" rx="8" fill="#1a0530" stroke="#00e5ff" stroke-width="4"/>'
+  +'<circle cx="50" cy="71" r="8" fill="none" stroke="#ff2d95" stroke-width="3.5"/><circle cx="50" cy="71" r="3" fill="#ff2d95"/>'
+  +'<path d="M32 60 L16 84 M68 60 L84 78 M42 88 L40 110 M58 88 L60 110" stroke="#00e5ff" stroke-width="7" stroke-linecap="round" fill="none"/>'
+  +'<rect x="78" y="70" width="20" height="8" rx="4" fill="#101a3d" stroke="#ff2d95" stroke-width="3"/></svg>';
+function botSvg(model){return model==="humanoide"?HUMANOIDE_SVG:(model==="robo"?ROBO_SVG:DRONE_SVG)}
+function renderBots(){
+  var box=$("bots");if(!box)return;
+  if(phase!=="game"){box.innerHTML="";return}
+  var mine=players[me.id]||{x:me.x,y:me.y};
+  var html="";
+  playerList().filter(function(p){return p.bot&&p.alive}).forEach(function(bot){
+    var bearing=angleTo(mine,bot);
+    var diff=signedDiff(bearing,me.heading);
+    var aim=aimingBots[bot.id];
+    var aiming=aim&&aim.until>Date.now();
+    if(Math.abs(diff)<=55){
+      var left=50+(diff/55)*46;
+      var dist=Math.sqrt(Math.pow(bot.x-mine.x,2)+Math.pow(bot.y-mine.y,2));
+      var scale=Math.max(.65,Math.min(1.35,1.25-dist));
+      var hearts="";for(var i=0;i<HPMAX;i++)hearts+='<span class="'+(i<bot.hp?"":"off")+'">♥</span>';
+      var pct=aiming?Math.min(100,100-(aim.until-Date.now())/(aim.aimMs||BOT_AIM_MS)*100):0;
+      html+='<div class="botTarget'+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+'" style="left:'+left+'%;top:44%;transform:translate(-50%,-50%) scale('+scale.toFixed(2)+')">'
+        +botSvg(bot.model)
+        +'<div class="bname">'+esc(bot.name)+(aiming?" — MIRANDO!":(bot.hidden?" — escondido":""))+'</div>'
+        +'<div class="bdiff">'+(BOT_DIFF[bot.diff]||BOT_DIFF.medio).label+(bot.hidden?" · atrás da parede (simulação)":"")+'</div>'
+        +'<div class="bhp">'+hearts+'</div>'
+        +'<div class="charge"><i style="width:'+pct+'%"></i></div></div>';
+    }else{
+      var side=diff>0?"right":"left";
+      html+='<div class="botEdge '+side+'"><div class="arr">'+(diff>0?"▶":"◀")+'</div>'
+        +esc(bot.name)+'<br>'+(aiming?"MIRANDO!":(bot.hidden?"escondido":"vira pra cá"))+'</div>';
+    }
+  });
+  box.innerHTML=html;
+}
+/* Botão ATIRAR: sempre visível e tocável na partida. Nunca fica
+   "disabled" (era isso que travava: ao ser eliminado ele apagava e
+   parecia quebrado). Só mostra recarga curta de 0,6s entre tiros. */
+var RELOAD_MS=600;
+function updateFireBtn(){
+  var b=$("fireBtn");if(!b)return;
+  b.disabled=false;
+  var left=RELOAD_MS-(Date.now()-lastShot);
+  if(phase==="game"&&!me.alive){b.className="eliminated";b.textContent="ELIMINADO"}
+  else if(left>0&&lastShot>0){b.className="reloading";b.textContent="RECARREGANDO…"}
+  else{b.className="";b.textContent="ATIRAR"}
 }
 $("fireBtn").addEventListener("click",function(){
   var now=Date.now();
-  if(now-lastShot<350||phase!=="game"||!me.alive)return;
+  if(phase!=="game")return;
+  if(!me.alive){buzz(60);bigMsg("Você foi eliminado. Aguarda o fim da partida!",1500);return}
+  if(now-lastShot<RELOAD_MS){buzz(30);return}
   lastShot=now;
+  updateFireBtn();
+  setTimeout(updateFireBtn,RELOAD_MS+20);
   var gun=$("gun");gun.classList.remove("kick");void gun.offsetWidth;gun.classList.add("kick");
   var beam=$("beam");beam.classList.remove("go");void beam.offsetWidth;beam.classList.add("go");
   beep(1250,.1,"square");buzz(25);
@@ -1033,100 +1561,135 @@ function showEnd(){
   beep(880,.25);buzz([80,50,80]);
 }
 
-/* ---------- diagnóstico: 2 jogadores simulados, mesmo caminho do jogo ---------- */
+/* ---------- diagnóstico: 2 jogadores simulados, mesmo caminho do jogo ----------
+   Dono e convidado simulados tentam PeerJS (principal, 443) e MQTT
+   (reserva) em paralelo, igual ao jogo de verdade. Vale o primeiro. */
 $("btnDiag").addEventListener("click",function(){
   var out=$("diagOut");
-  out.textContent="Testando: jogador 1 (dono) e jogador 2 (convidado) pelo mesmo caminho do jogo (servidores de salas + canal direto)…";
-  var code=genCode(),base="pulso-neon/v2/"+code.toLowerCase(),t0=Date.now(),done=false;
-  var stage="conectando aos servidores de salas",clients=[],fails=0;
-  var guestId="sim"+Math.random().toString(36).slice(2,10);
-  var hostPc=new RTCPeerConnection(rtcConfig()),guestPc2=new RTCPeerConnection(rtcConfig());
-  var hostQueue=[],guestQueue=[],hostRemote=false,guestRemote=false,answerSdp=null,offerPayload=null,offerTimer=null;
-  function pub(suffix,payload){clients.forEach(function(c){if(c.ready)c.client.publish(base+"/"+suffix,payload)})}
+  out.textContent="Testando: jogador 1 (dono) e jogador 2 (convidado) pelo mesmo caminho do jogo (servidor principal 443 + reserva, em paralelo)…";
+  var code=genCode(),t0=Date.now(),done=false,stage="conectando aos servidores",closers=[];
   function finish(ok,msg){
     if(done)return;done=true;
-    if(offerTimer)clearInterval(offerTimer);
     out.textContent=(ok?"✅ ":"❌ ")+msg;
-    clients.forEach(function(c){c.client.close()});
-    try{hostPc.close()}catch(e){}
-    try{guestPc2.close()}catch(e){}
+    closers.forEach(function(f){try{f()}catch(e){}});
   }
-  setTimeout(function(){finish(false,"Tempo esgotado (25s): os jogadores simulados não conectaram. Travou em: "+stage+".")},25000);
-  hostPc.onicecandidate=function(e){
-    if(e.candidate)pub("to-guest/"+guestId,JSON.stringify({kind:"ice",from:"sim-host",candidate:e.candidate}));
-  };
-  hostPc.ondatachannel=function(e){
-    stage="canal aberto, aguardando entrada";
-    e.channel.onmessage=function(ev){
-      var m;try{m=JSON.parse(ev.data)}catch(err){return}
-      if(m.t==="join")e.channel.send(JSON.stringify({t:"welcome",players:2}));
+  setTimeout(function(){finish(false,"Tempo esgotado (30s): os jogadores simulados não conectaram. Travou em: "+stage+".")},30000);
+
+  /* um par dono/convidado sobre um transporte qualquer.
+     bus: {hostSend(msg), guestSend(msg), onHostMsg, onGuestMsg} com
+     msg unificada {kind:'offer'|'answer'|'ice', sdp, candidate} */
+  function simPair(transport,bus){
+    var hostPc=new RTCPeerConnection(rtcConfig()),guestPc2=new RTCPeerConnection(rtcConfig());
+    var hostQ=[],guestQ=[],hostRemote=false,guestRemote=false,answerSdp=null,offerSdp=null,offerTimer=null;
+    closers.push(function(){try{hostPc.close()}catch(e){}try{guestPc2.close()}catch(e){}if(offerTimer)clearInterval(offerTimer)});
+    hostPc.onicecandidate=function(e){if(e.candidate)bus.hostSend({kind:"ice",candidate:e.candidate})};
+    hostPc.ondatachannel=function(e){
+      e.channel.onmessage=function(ev){
+        var m;try{m=JSON.parse(ev.data)}catch(err){return}
+        if(m.t==="join")e.channel.send(JSON.stringify({t:"welcome",players:2}));
+      };
     };
-  };
-  guestPc2.onicecandidate=function(e){
-    if(e.candidate)pub("to-host",JSON.stringify({kind:"ice",from:guestId,candidate:e.candidate}));
-  };
-  var ch=guestPc2.createDataChannel("pulso");
-  ch.onopen=function(){stage="canal aberto, entrando";ch.send(JSON.stringify({t:"join",name:"Simulado 2"}))};
-  ch.onmessage=function(ev){
-    var m;try{m=JSON.parse(ev.data)}catch(err){return}
-    if(m.t==="welcome")finish(true,"Conexão OK! O jogador 2 entrou na sala "+code+" do jogador 1 em "+((Date.now()-t0)/1000).toFixed(1)+"s, pelo mesmo caminho que um convidado usa. Se mesmo assim alguém não entrar, pede o diagnóstico da tela dele.");
-  };
-  function sendOffer(){if(!done&&offerPayload){stage="chamando o dono simulado";pub("to-host",offerPayload)}}
-  guestPc2.createOffer().then(function(off){
-    return guestPc2.setLocalDescription(off).then(function(){
-      offerPayload=JSON.stringify({kind:"offer",from:guestId,sdp:off.sdp});
-      sendOffer();
-      offerTimer=setInterval(sendOffer,4000);
-    });
-  }).catch(function(err){finish(false,"Este navegador não conseguiu iniciar a conexão: "+err)});
-  BROKERS.forEach(function(url){
-    var entry={client:null,ready:false};
-    clients.push(entry);
-    (function connectDiag(){
-    entry.client=mqttClient(url,function(t,payload){
-      var m;try{m=JSON.parse(payload)}catch(e){return}
-      if(!m)return;
-      if(t===base+"/to-host"&&m.kind==="offer"){
-        if(answerSdp){pub("to-guest/"+guestId,JSON.stringify({kind:"answer",from:"sim-host",sdp:answerSdp}));return}
+    guestPc2.onicecandidate=function(e){if(e.candidate)bus.guestSend({kind:"ice",candidate:e.candidate})};
+    var ch=guestPc2.createDataChannel("pulso");
+    ch.onopen=function(){stage="canal aberto ("+transport+"), entrando";ch.send(JSON.stringify({t:"join",name:"Simulado 2",guestId:"sim2"}))};
+    ch.onmessage=function(ev){
+      var m;try{m=JSON.parse(ev.data)}catch(err){return}
+      if(m.t==="welcome")finish(true,"Conexão OK pelo transporte "+transport+"! O jogador 2 entrou na sala "+code+" do jogador 1 em "+((Date.now()-t0)/1000).toFixed(1)+"s, pelo mesmo caminho que um convidado usa.");
+    };
+    bus.onHostMsg=function(m){
+      if(m.kind==="offer"){
+        if(answerSdp){bus.hostSend({kind:"answer",sdp:answerSdp});return}
         if(hostRemote)return;
-        hostRemote=true;stage="dono simulado respondendo";
+        hostRemote=true;stage="dono simulado respondendo ("+transport+")";
         hostPc.setRemoteDescription({type:"offer",sdp:m.sdp}).then(function(){
-          hostQueue.forEach(function(c){hostPc.addIceCandidate(c).catch(function(){})});hostQueue=[];
+          hostQ.forEach(function(c){hostPc.addIceCandidate(c).catch(function(){})});hostQ=[];
           return hostPc.createAnswer();
         }).then(function(ans){
           return hostPc.setLocalDescription(ans).then(function(){
-            answerSdp=ans.sdp;
-            pub("to-guest/"+guestId,JSON.stringify({kind:"answer",from:"sim-host",sdp:ans.sdp}));
+            answerSdp=ans.sdp;bus.hostSend({kind:"answer",sdp:ans.sdp});
           });
-        }).catch(function(err){finish(false,"Erro no dono simulado: "+err)});
-      }
-      else if(t===base+"/to-host"&&m.kind==="ice"){
-        if(hostRemote)hostPc.addIceCandidate(m.candidate).catch(function(){});
-        else hostQueue.push(m.candidate);
-      }
-      else if(t===base+"/to-guest/"+guestId&&m.kind==="answer"&&!guestRemote){
-        guestRemote=true;stage="abrindo canal direto";
-        guestPc2.setRemoteDescription({type:"answer",sdp:m.sdp}).then(function(){
-          guestQueue.forEach(function(c){guestPc2.addIceCandidate(c).catch(function(){})});guestQueue=[];
         }).catch(function(){});
+      }else if(m.kind==="ice"){
+        if(hostRemote)hostPc.addIceCandidate(m.candidate).catch(function(){});
+        else hostQ.push(m.candidate);
       }
-      else if(t===base+"/to-guest/"+guestId&&m.kind==="ice"){
+    };
+    bus.onGuestMsg=function(m){
+      if(m.kind==="answer"&&!guestRemote){
+        guestRemote=true;stage="abrindo canal direto ("+transport+")";
+        guestPc2.setRemoteDescription({type:"answer",sdp:m.sdp}).then(function(){
+          guestQ.forEach(function(c){guestPc2.addIceCandidate(c).catch(function(){})});guestQ=[];
+        }).catch(function(){});
+      }else if(m.kind==="ice"){
         if(guestRemote)guestPc2.addIceCandidate(m.candidate).catch(function(){});
-        else guestQueue.push(m.candidate);
+        else guestQ.push(m.candidate);
       }
-    },function(){
-      entry.ready=true;
-      entry.client.subscribe(base+"/to-host");
-      entry.client.subscribe(base+"/to-guest/"+guestId);
-      sendOffer();
-    },function(){
-      entry.ready=false;fails++;
-      if(!done)setTimeout(connectDiag,3000);
-    });
-    })();
-  });
-});
+    };
+    function sendOffer(){if(!done&&offerSdp){stage="chamando o dono simulado ("+transport+")";bus.guestSend({kind:"offer",sdp:offerSdp})}}
+    bus.sendOffer=sendOffer;
+    guestPc2.createOffer().then(function(off){
+      return guestPc2.setLocalDescription(off).then(function(){
+        offerSdp=off.sdp;sendOffer();
+        offerTimer=setInterval(sendOffer,5000);
+      });
+    }).catch(function(){});
+    return bus;
+  }
 
+  /* principal: PeerJS */
+  (function(){
+    var hostId=hostPeerId(code),guestId="pulso-neon-guest-sim"+Math.random().toString(36).slice(2,8);
+    var connId="dc_sim"+Math.random().toString(36).slice(2,8);
+    var bus={onHostMsg:null,onGuestMsg:null,sendOffer:null,
+      hostSend:function(m){
+        if(!hostClient.open)return;
+        if(m.kind==="answer")hostClient.send({type:"ANSWER",dst:guestId,payload:{sdp:{type:"answer",sdp:m.sdp},connectionId:connId,browser:"pulso"}});
+        else if(m.kind==="ice")hostClient.send({type:"CANDIDATE",dst:guestId,payload:{candidate:m.candidate,connectionId:connId}});
+      },
+      guestSend:function(m){
+        if(!guestClient.open)return;
+        if(m.kind==="offer")guestClient.send({type:"OFFER",dst:hostId,payload:{sdp:{type:"offer",sdp:m.sdp},type:"data",connectionId:connId,label:"pulso",reliable:true,serialization:"json",browser:"pulso"}});
+        else if(m.kind==="ice")guestClient.send({type:"CANDIDATE",dst:hostId,payload:{candidate:m.candidate,connectionId:connId}});
+      }};
+    simPair("principal (PeerJS 443)",bus);
+    var hostClient=peerjsClient(hostId,function(m){
+      if(m.type==="OFFER"&&bus.onHostMsg)bus.onHostMsg({kind:"offer",sdp:m.payload.sdp.sdp||m.payload.sdp});
+      else if(m.type==="CANDIDATE"&&bus.onHostMsg)bus.onHostMsg({kind:"ice",candidate:m.payload.candidate});
+    },function(){stage="dono simulado online no servidor principal";if(bus.sendOffer)bus.sendOffer()},function(){});
+    var guestClient=peerjsClient(guestId,function(m){
+      if(m.type==="ANSWER"&&bus.onGuestMsg)bus.onGuestMsg({kind:"answer",sdp:m.payload.sdp.sdp||m.payload.sdp});
+      else if(m.type==="CANDIDATE"&&bus.onGuestMsg)bus.onGuestMsg({kind:"ice",candidate:m.payload.candidate});
+    },function(){if(bus.sendOffer)bus.sendOffer()},function(){});
+    closers.push(function(){hostClient.close();guestClient.close()});
+  })();
+
+  /* reserva: MQTT */
+  (function(){
+    var base="pulso-neon/v2/"+code.toLowerCase(),clients=[];
+    function pub(suffix,payload){clients.forEach(function(c){if(c.ready)c.client.publish(base+"/"+suffix,payload)})}
+    var bus={onHostMsg:null,onGuestMsg:null,sendOffer:null,
+      hostSend:function(m){pub("to-guest/sim2",JSON.stringify(m))},
+      guestSend:function(m){pub("to-host",JSON.stringify(m))}};
+    simPair("reserva (MQTT)",bus);
+    BROKERS.forEach(function(url){
+      var entry={client:null,ready:false};clients.push(entry);
+      (function connectDiag(){
+        if(done)return;
+        entry.client=mqttClient(url,function(t,payload){
+          var m;try{m=JSON.parse(payload)}catch(e){return}
+          if(t===base+"/to-host"&&bus.onHostMsg)bus.onHostMsg(m);
+          else if(t===base+"/to-guest/sim2"&&bus.onGuestMsg)bus.onGuestMsg(m);
+        },function(){
+          entry.ready=true;
+          entry.client.subscribe(base+"/to-host");
+          entry.client.subscribe(base+"/to-guest/sim2");
+          if(bus.sendOffer)bus.sendOffer();
+        },function(){entry.ready=false;if(!done)setTimeout(connectDiag,3000)});
+      })();
+    });
+    closers.push(function(){clients.forEach(function(c){c.client.close()})});
+  })();
+});
 /* ---------- convite pela URL ---------- */
 (function(){
   var m=location.search.match(/[?&]sala=([A-Za-z0-9]{6})/);
