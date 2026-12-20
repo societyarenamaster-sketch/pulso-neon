@@ -69,6 +69,8 @@
   .plist .rm{margin-left:auto;border:1.5px solid #ff2d95;background:#2a0214;color:#ff7ab8;border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;letter-spacing:.5px;min-height:40px}
   .plist .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-size:15px;color:#04121a;flex:none}
   .plist .tag{margin-left:6px;font-size:13px;color:#ffd166;font-weight:800;letter-spacing:1px}
+  #calibCard{border:2px solid #ff2d95;background:#1a0530;box-shadow:0 0 22px #ff2d9544}
+  #calibCard label{color:#ff7ab8;font-size:17px}
   .mapwrap{position:relative;border:1px solid #24356e;border-radius:16px;overflow:hidden;background:
     linear-gradient(#16224d 1px,transparent 1px),linear-gradient(90deg,#16224d 1px,transparent 1px),#0a1130;
     background-size:12.5% 12.5%;aspect-ratio:1/1;touch-action:none}
@@ -257,7 +259,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-6</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-7</span></p>
   </div>
 
   <div class="card">
@@ -302,7 +304,7 @@
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
       <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b>: gira o celular que o jogo gira junto (precisa da <b>rotação automática ligada</b> no celular). Se a tela não girar, toca no botão <b>⟳ DEITADO</b> na partida que o jogo gira na marra. Quando o adversário de treino morre, ele <b>renasce em outro lugar</b> (frente, lado ou atrás) e o jogo <b>avisa onde</b>. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
       <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
-      <li>Quem <b>sair do jogo</b> some da sala em <b>~20 segundos</b> (sem sinal = fora do lobby e do mapinha). O dono também pode apertar <b>REMOVER</b> do lado do nome pra tirar um jogador fantasma na hora. A <b>calibração só funciona com o adversário presente e online</b>.</li>
+      <li>Quem <b>sair do jogo</b> some da sala em <b>~20 segundos</b> (sem sinal = fora do lobby e do mapinha). O dono também pode apertar <b>REMOVER</b> do lado do nome pra tirar um jogador fantasma na hora. O botão <b>CALIBRAR</b> fica visível pro <b>dono e pro participante</b> no lobby e na partida; se o adversário estiver sem sinal por instantes, dá pra calibrar em direção a ele mesmo assim.</li>
       <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente e a partida continua no <b>mesmo código e mesmo link</b>. Se o dono só trocar de aplicativo por um tempo, ao voltar ele <b>reconecta e sincroniza sozinho</b>.</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — só posição aproximada, direção da mira, vida e pontos passam entre os celulares.</p>
@@ -313,7 +315,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-6</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-7</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -357,6 +359,13 @@
     </div>
   </div>
 
+  <div class="card" id="calibCard">
+    <label>🎯 Calibrar a mira — dono E participante</label>
+    <p class="hint" style="margin:0 0 10px">Fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares — <b>quem criou a sala e quem entrou pelo link</b>, os dois têm este botão aqui no lobby e na partida. Sem isso, a bússola de cada aparelho aponta pra um lado e o adversário na sua frente <b>não vira alvo</b> — você atira e o jogo diz que errou.</p>
+    <button class="btn btn-pink" id="btnCalibrateLobby">🎯 CALIBRAR — ESTOU APONTANDO PRO ADVERSÁRIO</button>
+    <p class="hint" id="calibStatus" style="margin-top:10px;text-align:center"></p>
+  </div>
+
   <div class="card">
     <label>Sua posição no mapinha — toque onde você está</label>
     <div class="mapwrap" id="lobbyMap"></div>
@@ -364,14 +373,9 @@
       <button class="btn btn-ghost" id="btnGps">USAR GPS</button>
       <button class="btn btn-ghost" id="btnCompass">ATIVAR BÚSSOLA</button>
     </div>
+    <button class="btn btn-pink mt" id="btnCalibrateMap">🎯 CALIBRAR MIRA — FRENTE A FRENTE</button>
+    <p class="hint" style="margin-top:8px;text-align:center">Participante também calibra: frente a frente com o adversário, aperta <b>CALIBRAR</b> aqui (ou no card rosa acima) nos <b>dois</b> celulares.</p>
     <p class="hint" id="lobbyHint" style="margin-top:10px">O acerto é calculado pela direção que você aponta em relação à posição dos outros no mapa. Marcar a posição direito deixa o jogo justo.</p>
-  </div>
-
-  <div class="card" id="calibCard">
-    <label>🎯 Calibrar a mira (2 celulares)</label>
-    <p class="hint" style="margin:0 0 10px">Fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares. Sem isso, a bússola de cada aparelho aponta pra um lado e o adversário na sua frente <b>não vira alvo</b> — você atira e o jogo diz que errou.</p>
-    <button class="btn btn-pink" id="btnCalibrateLobby">🎯 CALIBRAR — ESTOU APONTANDO PRO ADVERSÁRIO</button>
-    <p class="hint" id="calibStatus" style="margin-top:10px;text-align:center"></p>
   </div>
 
   <button class="btn btn-pink" id="btnStart" style="display:none">INICIAR PARTIDA</button>
@@ -477,6 +481,7 @@
     <div class="box">
       <p>A partida vai começar!<br>Toca no botão pra entrar em <b>tela cheia</b> e ligar a <b>câmera</b>.<br><br>🎯 Depois, <b>frente a frente</b> com o adversário, apontem um celular pro outro e apertem <b>CALIBRAR</b> nos dois — é isso que faz ele virar <b>ALVO</b>.</p>
       <button class="btn btn-pink" id="btnEnterGame">ENTRAR NA PARTIDA</button>
+      <button class="btn btn-pink mt" id="btnCalibrateEnter" style="background:linear-gradient(90deg,#7b1fa2,#ff2d95)">🎯 CALIBRAR AGORA — ESTOU APONTANDO PRO ADVERSÁRIO</button>
       <p class="hint" style="margin-top:12px">Sem tela cheia? Adiciona o jogo à tela inicial do celular (menu do navegador ⋮ → "Adicionar à tela inicial") e abre por lá.</p>
     </div>
   </div>
@@ -506,7 +511,7 @@
     <button class="btn btn-pink mt" id="btnCalibratePause">🎯 CALIBRAR MIRA (FRENTE A FRENTE)</button>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-6</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-7</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
@@ -525,7 +530,7 @@ var phase="home";         // home | lobby | game | end
 var botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
 var headingSource="arrastar a tela";
 var roomName="",hostId=null,checkingIncumbent=false,migrating=false;
-/* Transporte v20dez-6: MQTT sobre WSS (porta 443 primeiro) é o canal
+/* Transporte v20dez-7: MQTT sobre WSS (porta 443 primeiro) é o canal
    PRINCIPAL do jogo — presença retida, estado retido da sala, lobby,
    tiros/vida/pontos por tópicos da sala. Nada de WebRTC nem de dono
    precisando estar online pra o convidado entrar: ele entra no lobby
@@ -556,14 +561,14 @@ function deleteFixedRoom(){
   toast("Sala fixa excluída. Próxima sala terá código novo.");
 }
 var rawHeading=null,compassOffset=null,compassListening=false,compassMoved=false,manualDragged=false,compassHintTimer=null;
-/* Calibração frente a frente (v20dez-6): a direção do jogo de cada
+/* Calibração frente a frente (v20dez-7): a direção do jogo de cada
    celular nasce zerada pra onde ele estava apontando, e a bússola de
    cada aparelho tem erro próprio — por isso o adversário REAL na mira
    não virava alvo e o tiro dizia "errou". Ao apertar CALIBRAR apontando
    pro adversário, a direção atual vira a direção dele no mapa; girar o
    corpo gira a partir daí. Os dois calibrando, as direções sincronizam. */
 var calibrated=false,calibUiSig="";
-/* v20dez-6: presença expira sem heartbeat, popup de vitória uma vez
+/* v20dez-7: presença expira sem heartbeat, popup de vitória uma vez
    por partida, dono remove fantasma, calibração só com quem está online */
 var PRESENCE_TTL_MS=20000;
 var matchId=null,endShownFor=null,removedIds={},eliminatedInMatch={};
@@ -579,14 +584,17 @@ function angDiff(a,b){var d=Math.abs(normDeg(a)-normDeg(b));return d>180?360-d:d
 function angleTo(from,to){return normDeg(Math.atan2(to.x-from.x,-(to.y-from.y))*180/Math.PI)}
 function genCode(){var c="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
 function inviteLink(){
-  return location.href.split("#")[0].split("?")[0]+"?sala="+me.code;
+  /* convite sempre no link oficial fixo do jogo (regra do Brian:
+     toda correção no MESMO link) — nunca o endereço interno de
+     onde a página foi aberta */
+  return "https://societyarenamaster-sketch.github.io/pulso-neon/?sala="+me.code;
 }
 function beep(f,d,type){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"square";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.15));o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.15))}catch(e){}}
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-6</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-7</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -1004,7 +1012,7 @@ function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated){
 }
 
 /* ---------- transporte: MQTT sobre WSS (443 primeiro) ----------
-   Arquitetura v20dez-6 (o WebRTC/PeerJS foi abandonado: ao sair pro
+   Arquitetura v20dez-7 (o WebRTC/PeerJS foi abandonado: ao sair pro
    WhatsApp pra mandar o convite, o celular suspende o dono e o
    convidado chamava um endereço morto por 45s).
    Agora o estado do jogo anda por tópicos MQTT da sala:
@@ -1985,21 +1993,34 @@ $("btnGps").addEventListener("click",function(){
 
 /* ---------- calibração frente a frente ---------- */
 function humanOpponents(){
-  /* só quem está presente/online agora: fantasma sem sinal não
-     conta pra calibração nem trava o "todos calibrados" */
+  /* quem está presente/online agora — INCLUI o participante ainda
+     "provisório" (entrou pelo link e o dono ainda não adotou no
+     estado): ele é gente de verdade na sala e tem que conseguir
+     calibrar igual ao dono. Fantasma sem sinal não conta nem
+     trava o "todos calibrados". */
   return playerList().filter(function(p){
-    return p.id!==me.id&&!p.bot&&!p.provisional&&isOnlinePlayer(p);
+    return p.id!==me.id&&!p.bot&&isOnlinePlayer(p);
   });
+}
+function anyHumanOpponents(){
+  /* qualquer humano na lista da sala, mesmo sem sinal no momento:
+     serve pra barra CALIBRAR da partida nunca sumir da tela do
+     participante (v20dez-7: "não tem esse botão pra calibrar") */
+  return playerList().filter(function(p){return p.id!==me.id&&!p.bot});
 }
 function calibrateAim(){
   enableCompass(true);   /* gesto do usuário: libera a bússola no iPhone */
   var mine=players[me.id]||{x:me.x,y:me.y};
   var opps=humanOpponents().filter(function(p){return p.alive});
   if(!opps.length){
-    var ghost=playerList().some(function(pl){return pl.id!==me.id&&!pl.bot&&!isOnlinePlayer(pl)});
-    toast(ghost
-      ?"O adversário está sem sinal (saiu do jogo) e some da sala em instantes. Calibração só com outra pessoa presente e online: frente a frente, apertem CALIBRAR nos dois celulares."
-      :"Calibração é com outra pessoa na sala: fiquem frente a frente, apontem um pro outro e apertem CALIBRAR nos dois celulares.");
+    /* ninguém online neste instante (ex.: o outro celular trocou de
+       app e a presença venceu): se há humano vivo na lista da sala,
+       calibra em direção a ele mesmo assim — o botão do participante
+       nunca pode só recusar. Eliminado/fantasma fora da lista, não. */
+    opps=anyHumanOpponents().filter(function(p){return p.alive});
+  }
+  if(!opps.length){
+    toast("Calibração é com outra pessoa na sala: fiquem frente a frente, apontem um pro outro e apertem CALIBRAR nos dois celulares. Assim que o adversário entrar na sala, este botão calibra.");
     sweepPresence();renderLobby();
     return;
   }
@@ -2015,30 +2036,43 @@ function calibrateAim(){
   sendToHost(myPosMsg());
   if(me.isHost)hostBroadcastState();
   beep(880,.15,"square");buzz(50);
-  if(phase==="game")bigMsg("✅ MIRA CALIBRADA EM "+opp.name.toUpperCase()+"! Mira rosa = ALVO 🎯",2400);
+  var overlayOn=$("enterOverlay")&&$("enterOverlay").classList.contains("on");
+  if(phase==="game"&&!overlayOn)bigMsg("✅ MIRA CALIBRADA EM "+opp.name.toUpperCase()+"! Mira rosa = ALVO 🎯",2400);
   else toast("✅ Mira calibrada em "+opp.name+"! Agora ele aperta CALIBRAR apontando pra você.");
   calibUiSig="";updateCalibUi();renderLobby();updateCompass();
 }
 function updateCalibUi(){
   var opps=humanOpponents();
+  var humans=anyHumanOpponents();
   var waiting=opps.filter(function(p){return !p.cal});
-  var sig=phase+"|"+(calibrated?1:0)+"|"+opps.map(function(p){return p.id+(p.cal?"c":"")}).join(",");
+  var sig=phase+"|"+(calibrated?1:0)+"|"+opps.map(function(p){return p.id+(p.cal?"c":"")}).join(",")+"|"+humans.map(function(p){return p.id}).join(",");
   if(sig===calibUiSig)return;
   calibUiSig=sig;
   var st=$("calibStatus");
   if(st){
-    if(!opps.length)st.innerHTML="Esperando outra pessoa <b>online</b> na sala pra calibrar junto. Quem sai do jogo some da sala em ~20s.";
+    if(!opps.length&&humans.length)st.innerHTML="O adversário está sem sinal neste instante, mas dá pra calibrar: frente a frente com <b>"+esc(humans[0].name)+"</b>, aperta <b>CALIBRAR</b> aqui nos dois celulares.";
+    else if(!opps.length)st.innerHTML="Esperando outra pessoa entrar na sala pra calibrar junto. Assim que ela entrar, aperta <b>CALIBRAR</b> aqui nos dois celulares, frente a frente.";
     else if(calibrated&&!waiting.length)st.innerHTML="✅ <b>Todos calibrados!</b> Frente a frente, a mira fica rosa e o tiro acerta.";
     else if(calibrated)st.innerHTML="✅ Você calibrou. Falta <b>"+esc(waiting.map(function(p){return p.name}).join(", "))+"</b> apertar CALIBRAR apontando pra você.";
     else st.innerHTML="Ainda não calibrado: frente a frente com <b>"+esc(opps[0].name)+"</b>, aperta CALIBRAR nos dois celulares.";
   }
   var bar=$("calibBar"),txt=$("calibBarText"),btn=$("btnCalibrateGame");
   if(!bar)return;
-  var show=phase==="game"&&opps.length>0&&!(calibrated&&!waiting.length);
+  /* v20dez-7: na partida a barra CALIBRAR fica SEMPRE visível pro
+     dono E pro participante enquanto houver humano na sala — mesmo
+     depois de calibrar (vira RECALIBRAR), mesmo se o adversário
+     estiver sem sinal no momento. Sumir era o bug relatado. */
+  var show=phase==="game"&&humans.length>0;
   bar.classList.toggle("on",!!show);
   if(show){
-    if(calibrated){
-      txt.innerHTML="✅ Você calibrou. Falta <b>"+esc(waiting[0].name)+"</b> apertar CALIBRAR apontando pra você.";
+    if(calibrated&&opps.length&&!waiting.length){
+      txt.innerHTML="✅ <b>Todos calibrados!</b> Mudou de cômodo ou a mira estranhou? Recalibra frente a frente.";
+      btn.textContent="🎯 RECALIBRAR";
+    }else if(calibrated&&waiting.length){
+      txt.innerHTML="✅ Você calibrou. Falta <b>"+esc(waiting[0].name)+"</b> apertar CALIBRAR no celular dele, apontando pra você.";
+      btn.textContent="🎯 RECALIBRAR";
+    }else if(calibrated){
+      txt.innerHTML="✅ Você calibrou. Falta o adversário apertar CALIBRAR no celular dele, apontando pra você.";
       btn.textContent="🎯 RECALIBRAR";
     }else{
       txt.innerHTML="🎯 <b>Frente a frente?</b> Apontem um celular pro outro e apertem <b>CALIBRAR</b> nos dois — senão o tiro diz que errou.";
@@ -2047,6 +2081,8 @@ function updateCalibUi(){
   }
 }
 $("btnCalibrateLobby").addEventListener("click",calibrateAim);
+$("btnCalibrateMap").addEventListener("click",calibrateAim);
+$("btnCalibrateEnter").addEventListener("click",calibrateAim);
 $("btnCalibrateGame").addEventListener("click",calibrateAim);
 $("btnCalibratePause").addEventListener("click",function(){$("pauseMenu").classList.remove("on");calibrateAim()});
 
@@ -2514,7 +2550,7 @@ function showEnd(){
 }
 
 /* ---------- diagnóstico: 2 jogadores simulados no transporte MQTT ----------
-   Mesmo caminho de verdade na v20dez-6: o convidado simulado entra
+   Mesmo caminho de verdade na v20dez-7: o convidado simulado entra
    PRIMEIRO (lobby + presença retida + join), o dono simulado chega
    depois, adota o convidado e publica o estado retido da sala; o
    convidado sincroniza. Brokers em paralelo (443 primeiro), igual ao jogo. */
