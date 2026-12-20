@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pulso Neon">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23070b1a'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23ff2d95'/%3E%3C/svg%3E">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Pulso Neon Online","short_name":"Pulso Neon","display":"fullscreen","orientation":"portrait","background_color":"%23070b1a","theme_color":"%23070b1a","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23070b1a%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2734%27 fill=%27none%27 stroke=%27%2300e5ff%27 stroke-width=%278%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2710%27 fill=%27%23ff2d95%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Pulso Neon Online","short_name":"Pulso Neon","display":"fullscreen","orientation":"any","background_color":"%23070b1a","theme_color":"%23070b1a","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23070b1a%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2734%27 fill=%27none%27 stroke=%27%2300e5ff%27 stroke-width=%278%27/%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2710%27 fill=%27%23ff2d95%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%2300e5ff' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23ff2d95'/%3E%3C/svg%3E">
 <title>Pulso Neon Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,9 +73,10 @@
     background-size:12.5% 12.5%;aspect-ratio:1/1;touch-action:none}
   .mapdot{position:absolute;width:26px;height:26px;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:12px;font-weight:800;color:#04121a;border:2px solid #fff3;pointer-events:none}
   .mapdot.me{box-shadow:0 0 0 3px #fff,0 0 16px #00e5ff}
+  .mapdir{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid #fff;transform-origin:50% 100%;pointer-events:none;filter:drop-shadow(0 0 4px #00e5ff)}
   .maplbl{position:absolute;transform:translate(-50%,0);font-size:11px;font-weight:800;color:#cfe6ff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
   /* ---------- GAME ---------- */
-  #game{position:fixed;inset:0;background:#05070f;overflow:hidden}
+  #game{position:fixed;inset:0;background:#05070f;overflow:hidden;touch-action:none}
   #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   #arena{position:absolute;inset:0;background:
     radial-gradient(ellipse at 50% 110%,#123a5e 0%,transparent 60%),
@@ -92,15 +93,19 @@
   #compass{position:absolute;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(78vw,340px);height:30px;overflow:hidden;background:#050a1eb8;border:1px solid #00e5ff44;border-radius:10px;z-index:5}
   #compassStrip{position:absolute;top:0;left:50%;height:100%;white-space:nowrap;font-family:Orbitron,sans-serif;font-size:14px;line-height:30px;color:#9fefff;will-change:transform}
   #compass::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ff2d95;transform:translateX(-50%)}
+  #compassMarks{position:absolute;inset:0;z-index:2;pointer-events:none}
   .enemyMark{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;background:#ff2d95;box-shadow:0 0 8px #ff2d95;transform:translateX(-50%)}
   #cross{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:74px;height:74px;z-index:4;pointer-events:none}
   #cross .r{position:absolute;inset:0;border:3px solid #00e5ff;border-radius:50%;box-shadow:0 0 14px #00e5ff88,inset 0 0 12px #00e5ff44}
   #cross .d{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#ff2d95;box-shadow:0 0 10px #ff2d95}
   #cross.lock .r{border-color:#ff2d95;box-shadow:0 0 20px #ff2d95}
   #lockName{position:absolute;left:50%;top:calc(46% + 52px);transform:translateX(-50%);font-family:Orbitron,sans-serif;font-weight:800;color:#ff7ab8;text-shadow:0 2px 8px #000;font-size:17px;z-index:4;pointer-events:none;white-space:nowrap}
-  #gun{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:min(62vw,300px);z-index:3;pointer-events:none;filter:drop-shadow(0 0 14px #00e5ff66)}
-  #gun.kick{animation:kick .16s ease-out}
-  @keyframes kick{40%{transform:translateX(-50%) translateY(14px) rotate(-1.5deg)}}
+  #gun{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:min(80vw,340px);z-index:3;pointer-events:none;filter:drop-shadow(0 0 14px #00e5ff66)}
+  #gun.kick{animation:kick .24s ease-out}
+  #flash{position:absolute;left:50%;bottom:calc(min(80vw,340px)*.722 - 74px);transform:translateX(-50%) scale(.4);width:120px;z-index:4;pointer-events:none;opacity:0;filter:drop-shadow(0 0 22px #ffb300)}
+  #flash.go{animation:flashA .18s ease-out}
+  @keyframes flashA{0%{opacity:1;transform:translateX(-50%) scale(1.15) rotate(8deg)}100%{opacity:0;transform:translateX(-50%) scale(.55) rotate(-6deg)}}
+  @keyframes kick{35%{transform:translateX(-50%) translateY(24px) rotate(-2.6deg) scale(.965)}70%{transform:translateX(-50%) translateY(6px) rotate(-.6deg)}}
   #beam{position:absolute;left:50%;top:46%;width:5px;height:34vh;margin-left:-2.5px;background:linear-gradient(#fff,#00e5ff,transparent);border-radius:4px;box-shadow:0 0 16px #00e5ff;opacity:0;z-index:3;pointer-events:none;transform-origin:bottom}
   #beam.go{animation:beam .22s ease-out}
   @keyframes beam{0%{opacity:1;transform:scaleY(.2)}30%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
@@ -132,7 +137,7 @@
   @keyframes warnPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.04)}}
   #aimWarn .bar{height:8px;background:#0008;border-radius:5px;margin-top:8px;overflow:hidden}
   #aimWarn .bar i{display:block;height:100%;background:#ff0033;width:0%}
-  #msg{position:absolute;left:50%;top:24%;transform:translateX(-50%);font-family:Orbitron,sans-serif;font-weight:800;font-size:24px;text-align:center;color:#fff;text-shadow:0 0 16px #00e5ff,0 2px 6px #000;z-index:7;pointer-events:none;opacity:0;transition:opacity .2s;width:92vw}
+  #msg{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-family:Orbitron,sans-serif;font-weight:800;font-size:24px;text-align:center;color:#fff;text-shadow:0 0 16px #00e5ff,0 2px 6px #000;z-index:7;pointer-events:none;opacity:0;transition:opacity .2s;width:92vw}
   #dmg{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 40%,#ff003388 100%);opacity:0;pointer-events:none;z-index:8}
   #dmg.go{animation:dmg .55s ease-out}
   @keyframes dmg{15%{opacity:1}100%{opacity:0}}
@@ -159,6 +164,34 @@
   .toast.on{transform:translateX(-50%) translateY(0)}
   #diagText{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.5;color:#c7dcf5;background:#080f26;border:1px solid #24356e;border-radius:12px;padding:12px;max-height:240px;overflow:auto;margin:0 0 12px;font-family:ui-monospace,Menlo,Consolas,monospace}
   #connStatus{text-align:center;font-weight:700;color:#ffd166;min-height:24px;margin:-4px 0 14px;font-size:16px}
+  #aimHint{position:absolute;left:50%;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);z-index:7;background:#050a1ee6;border:1.5px solid #ffd166;color:#ffe9b0;font-weight:800;font-size:15px;text-align:center;padding:9px 14px;border-radius:14px;width:min(88vw,380px);display:none;pointer-events:none}
+  #aimHint.on{display:block}
+  /* ---------- DEITADO (landscape): partida e lobby utilizáveis ---------- */
+  @media (orientation:landscape) and (max-height:560px){
+    #home,#lobby{max-width:860px;padding-top:12px}
+    .logo .ring{width:54px;height:54px}.logo .ring::before{box-shadow:0 60px 0 #00e5ff}.logo .ring::after{box-shadow:60px 0 0 #00e5ff}
+    h1{font-size:26px}.sub{margin-bottom:12px}
+    .codebox .code{font-size:34px}
+    .hud{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+    .hearts{font-size:17px}.hudbox{padding:5px 10px}
+    #compass{top:calc(58px + env(safe-area-inset-top,0px));width:min(52vw,340px);height:26px}
+    #compassStrip{line-height:26px;font-size:13px}
+    #cross{top:50%;width:62px;height:62px}
+    #lockName{top:calc(50% + 44px)}
+    #gun{width:min(34vw,250px)}
+    #flash{bottom:calc(min(34vw,250px)*.722 - 60px);width:92px}
+    #beam{top:50%}
+    #fireBtn{width:96px;height:96px;font-size:16px;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #minimap{width:92px;height:92px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #btnPause{width:46px;height:46px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .botTarget .drone{width:70px;height:70px}
+    .botEdge{top:50%;max-width:88px;padding:7px 6px;font-size:12px}
+    #aimWarn{top:12%;font-size:15px;padding:9px 12px}
+    #msg{top:31%;font-size:20px}
+    #camWarn{top:calc(92px + env(safe-area-inset-top,0px))}
+    #aimHint{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #pauseMenu .box,#end .box{max-height:94dvh;overflow:auto}
+  }
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -175,8 +208,11 @@
   <div class="card">
     <label for="nome">Seu nome de jogador</label>
     <input type="text" id="nome" maxlength="16" placeholder="Ex.: Brian" autocomplete="off">
-    <button class="btn btn-cyan mt" id="btnCreate">CRIAR SALA</button>
-    <p class="hint" style="margin:10px 2px 0">Você recebe um <b>código</b> e um <b>link de convite</b> para mandar no WhatsApp. Até <b>12 jogadores</b>.</p>
+    <label for="roomName" style="margin-top:14px">Nome da sua sala fixa (opcional)</label>
+    <input type="text" id="roomName" maxlength="24" placeholder="Ex.: Sala do Brian" autocomplete="off" style="text-transform:none">
+    <button class="btn btn-cyan mt" id="btnCreate">CRIAR / ABRIR MINHA SALA</button>
+    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código e o link nunca mudam</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. Ela só fica <b>online enquanto você estiver com o jogo aberto</b> aqui. Até <b>12 jogadores</b>.</p>
+    <button class="btn btn-ghost mt" id="btnDeleteRoomHome" style="display:none">EXCLUIR SALA FIXA (GERA CÓDIGO NOVO)</button>
   </div>
 
   <div class="card">
@@ -208,8 +244,9 @@
       <li>No lobby, toque no <b>mapinha</b> para marcar onde você está na casa (ou use o GPS).</li>
       <li>Na partida, a câmera traseira vira sua visão, em <b>tela cheia</b>. <b>Vire o corpo</b> para mirar: quando a mira ficar rosa, você está apontando para um adversário.</li>
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
-      <li>O <b>robô de treino</b> aparece na tela como um drone neon, na direção dele — seta na borda mostra pra onde virar. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
+      <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b> (gira o celular que o jogo gira junto). Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
       <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
+      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente e todo mundo continua jogando no mesmo código/link.</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — só posição aproximada, direção da mira, vida e pontos passam entre os celulares.</p>
     <button class="btn btn-ghost mt" id="btnDiag">TESTAR CONEXÃO (2 JOGADORES SIMULADOS)</button>
@@ -219,7 +256,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2>LOBBY DA PARTIDA</h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA</h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -232,6 +269,7 @@
     <button class="btn btn-ghost mt" id="btnShare">COMPARTILHAR CONVITE</button>
   </div>
   <div id="connStatus" role="status"></div>
+  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam ao atualizar a página. Ela só fica online enquanto você estiver com o jogo aberto neste aparelho.</p>
 
   <div class="card">
     <label>Jogadores (<span id="pcount">1</span>/12)</label>
@@ -273,6 +311,7 @@
   <button class="btn btn-pink" id="btnStart" style="display:none">INICIAR PARTIDA</button>
   <p class="hint" id="waitHost" style="text-align:center;display:none">Aguardando o dono da sala iniciar…</p>
   <button class="btn btn-ghost mt" id="btnLeave">SAIR DA SALA</button>
+  <button class="btn btn-ghost mt" id="btnDeleteRoom" style="display:none">EXCLUIR MINHA SALA FIXA</button>
   <div id="statusLobby" role="status" style="text-align:center;font-weight:700;color:#ffd166;min-height:24px;margin-top:10px"></div>
 </section>
 
@@ -290,19 +329,77 @@
       <div style="font-weight:700;font-size:13px;color:#9db8d6" id="hudAlive">— em jogo</div>
     </div>
   </div>
-  <div id="compass"><div id="compassStrip"></div></div>
+  <div id="compass"><div id="compassStrip"></div><div id="compassMarks"></div></div>
   <div id="cross"><div class="r"></div><div class="d"></div></div>
   <div id="lockName"></div>
   <div id="bots"></div>
   <div id="aimWarn"></div>
   <div id="beam"></div>
-  <svg id="gun" viewBox="0 0 300 190" aria-hidden="true">
-    <path d="M118 190 L132 96 L128 60 L142 34 L158 34 L172 60 L168 96 L182 190 Z" fill="#101a3d" stroke="#00e5ff" stroke-width="3"/>
-    <rect x="140" y="6" width="20" height="34" rx="5" fill="#101a3d" stroke="#ff2d95" stroke-width="3"/>
-    <circle cx="150" cy="78" r="15" fill="none" stroke="#ff2d95" stroke-width="4"/>
-    <circle cx="150" cy="78" r="5" fill="#ff2d95"/>
-    <path d="M104 190 L118 118 L132 118 L126 190 Z M196 190 L182 118 L168 118 L174 190 Z" fill="#0a1130" stroke="#00e5ff" stroke-width="2.5"/>
-    <path d="M132 150 L168 150" stroke="#00e5ff" stroke-width="3"/>
+  <svg id="gun" viewBox="0 0 360 260" aria-hidden="true">
+    <defs>
+      <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2b3242"/><stop offset=".38" stop-color="#5a657c"/>
+        <stop offset=".55" stop-color="#39435a"/><stop offset="1" stop-color="#171c29"/>
+      </linearGradient>
+      <linearGradient id="gGrip" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#232936"/><stop offset=".5" stop-color="#454f66"/><stop offset="1" stop-color="#141926"/>
+      </linearGradient>
+      <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d99a6c"/><stop offset="1" stop-color="#a96a42"/>
+      </linearGradient>
+      <linearGradient id="gSkin2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e2a878"/><stop offset="1" stop-color="#9c5f38"/>
+      </linearGradient>
+      <linearGradient id="gSleeve" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#10182e"/><stop offset=".5" stop-color="#24335c"/><stop offset="1" stop-color="#0a1020"/>
+      </linearGradient>
+    </defs>
+    <!-- braços / mangas -->
+    <path d="M8 260 L58 176 Q70 156 96 158 L128 166 L112 260 Z" fill="url(#gSleeve)" stroke="#00e5ff" stroke-width="2"/>
+    <path d="M352 260 L302 176 Q290 156 264 158 L232 166 L248 260 Z" fill="url(#gSleeve)" stroke="#00e5ff" stroke-width="2"/>
+    <!-- cano / slide em perspectiva, centro alinhado com a mira -->
+    <path d="M158 128 L166 34 Q167 24 176 24 L184 24 Q193 24 194 34 L202 128 Z" fill="url(#gMetal)" stroke="#0b0f1a" stroke-width="2.5"/>
+    <rect x="172" y="10" width="16" height="26" rx="3" fill="#202839" stroke="#0b0f1a" stroke-width="2"/>
+    <rect x="177" y="14" width="6" height="10" fill="#ff2d95"/>
+    <path d="M164 52 L196 52 M162 74 L198 74 M160 96 L200 96" stroke="#141a29" stroke-width="4"/>
+    <path d="M176 34 L176 124" stroke="#8fa3c4" stroke-width="3" opacity=".55"/>
+    <!-- armação -->
+    <path d="M146 128 L214 128 L224 176 Q225 190 210 192 L150 192 Q135 190 136 176 Z" fill="url(#gMetal)" stroke="#0b0f1a" stroke-width="2.5"/>
+    <circle cx="180" cy="152" r="13" fill="#141a29" stroke="#00e5ff" stroke-width="3"/>
+    <circle cx="180" cy="152" r="5" fill="#ff2d95"/>
+    <rect x="152" y="170" width="56" height="8" rx="4" fill="#141a29"/>
+    <!-- empunhadura -->
+    <path d="M150 190 L210 190 L220 260 L140 260 Z" fill="url(#gGrip)" stroke="#0b0f1a" stroke-width="2.5"/>
+    <path d="M148 210 L214 210 M146 230 L216 230 M144 248 L218 248" stroke="#10151f" stroke-width="5"/>
+    <!-- mão direita segurando (dedos enrolados na empunhadura) -->
+    <path d="M214 196 Q244 190 250 214 Q254 236 236 250 L218 260 L206 260 Q214 226 214 196 Z" fill="url(#gSkin)" stroke="#7c4a28" stroke-width="2"/>
+    <g fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2">
+      <rect x="196" y="196" width="46" height="17" rx="8.5" transform="rotate(4 219 204)"/>
+      <rect x="194" y="215" width="48" height="17" rx="8.5" transform="rotate(3 218 223)"/>
+      <rect x="194" y="234" width="46" height="16" rx="8" transform="rotate(2 217 242)"/>
+    </g>
+    <g fill="#f3c9a5" opacity=".9">
+      <ellipse cx="238" cy="205" rx="6" ry="4.5"/><ellipse cx="238" cy="224" rx="6" ry="4.5"/><ellipse cx="236" cy="242" rx="5.5" ry="4"/>
+    </g>
+    <!-- mão esquerda apoiando por baixo / lateral -->
+    <path d="M146 196 Q116 190 110 214 Q106 236 124 250 L142 260 L154 260 Q146 226 146 196 Z" fill="url(#gSkin)" stroke="#7c4a28" stroke-width="2"/>
+    <g fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2">
+      <rect x="118" y="196" width="46" height="17" rx="8.5" transform="rotate(-4 141 204)"/>
+      <rect x="118" y="215" width="48" height="17" rx="8.5" transform="rotate(-3 142 223)"/>
+      <rect x="120" y="234" width="46" height="16" rx="8" transform="rotate(-2 143 242)"/>
+    </g>
+    <g fill="#f3c9a5" opacity=".9">
+      <ellipse cx="122" cy="205" rx="6" ry="4.5"/><ellipse cx="122" cy="224" rx="6" ry="4.5"/><ellipse cx="124" cy="242" rx="5.5" ry="4"/>
+    </g>
+    <!-- polegares sobre a armação -->
+    <path d="M150 188 Q138 168 152 158 Q164 150 170 162 Q172 176 162 190 Z" fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2"/>
+    <path d="M210 188 Q222 168 208 158 Q196 150 190 162 Q188 176 198 190 Z" fill="url(#gSkin2)" stroke="#7c4a28" stroke-width="2"/>
+    <!-- detalhes neon -->
+    <path d="M146 128 L136 176 M214 128 L224 176" stroke="#00e5ff" stroke-width="2.5" opacity=".8"/>
+  </svg>
+  <svg id="flash" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M60 2 L70 38 L104 20 L82 50 L118 60 L82 70 L104 100 L70 82 L60 118 L50 82 L16 100 L38 70 L2 60 L38 50 L16 20 L50 38 Z" fill="#ffd54a" stroke="#ff8f00" stroke-width="3"/>
+    <circle cx="60" cy="60" r="17" fill="#fff7d6"/>
   </svg>
   <div id="minimap"></div>
   <div id="camWarn"></div>
@@ -315,6 +412,7 @@
       <p class="hint" style="margin-top:12px">Sem tela cheia? Adiciona o jogo à tela inicial do celular (menu do navegador ⋮ → "Adicionar à tela inicial") e abre por lá.</p>
     </div>
   </div>
+  <div id="aimHint"></div>
   <div id="msg"></div>
   <div id="dmg"></div>
 </section>
@@ -355,6 +453,32 @@ var players={};           // id -> {id,name,x,y,heading,hp,score,alive,bot,color
 var phase="home";         // home | lobby | game | end
 var peer=null, conns={}, hostConn=null, botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
 var headingSource="arrastar a tela";
+var roomName="",hostId=null,checkingIncumbent=false,migrating=false;
+/* Sala fixa salva NESTE aparelho (pedido do Brian): código/link nunca
+   mudam ao atualizar ou sair; ao reabrir volta como dono da mesma sala.
+   A sala só fica online com o dono com o jogo aberto (P2P, sem servidor). */
+function storeGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function storeSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function fixedRoom(){var f=storeGet("pulsoFixedRoom");return(f&&f.code&&f.code.length===6)?f:null}
+function saveFixedRoom(paused){
+  if(!me.isHost||!me.code)return;
+  storeSet("pulsoFixedRoom",{code:me.code,name:me.name,roomName:roomName,paused:!!paused});
+}
+function refreshDeleteButtons(){
+  var has=!!fixedRoom();
+  $("btnDeleteRoomHome").style.display=has?"block":"none";
+  var f=fixedRoom();
+  $("btnDeleteRoom").style.display=(f&&me.isHost&&f.code===me.code)?"block":"none";
+  $("fixedRoomHint").style.display=me.isHost?"block":"none";
+}
+function deleteFixedRoom(){
+  storeSet("pulsoFixedRoom",null);
+  cleanupAll();phase="home";players={};me.code="";roomName="";
+  showDiag(false);show("home");refreshDeleteButtons();
+  $("statusHome").textContent="Sala fixa excluída. Ao criar de novo, você recebe um código novo.";
+  toast("Sala fixa excluída. Próxima sala terá código novo.");
+}
+var rawHeading=null,compassOffset=null,compassListening=false,compassMoved=false,manualDragged=false,compassHintTimer=null;
 
 /* ---------- util ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -371,6 +495,7 @@ function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
+  $("lobbyTitle").textContent=roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA";
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -432,7 +557,7 @@ function broadcast(msg){
   Object.keys(conns).forEach(function(id){try{conns[id].send(msg)}catch(e){}});
 }
 function hostBroadcastState(){
-  var msg={t:"state",phase:phase,players:snapshot()};
+  var msg={t:"state",phase:phase,players:snapshot(),hostId:hostId,roomName:roomName};
   broadcast(msg);applySnapshot(msg.players);
 }
 function sendToHost(msg){
@@ -479,8 +604,23 @@ function checkEnd(){
     showEnd();
   }
 }
+function placeBotsInFront(){
+  /* Robô nasce NA FRENTE do dono (direção atual da mira), pra ele já
+     aparecer na tela — antes nascia num ponto fixo do mapa e, com a
+     bússola desligada, o jogador girava e nunca achava o robô. */
+  var host=players[me.id]||me;
+  var bots=playerList().filter(function(p){return p.bot});
+  bots.forEach(function(bot,i){
+    var spread=(i-(bots.length-1)/2)*28;
+    var a=(me.heading+spread)*Math.PI/180,dist=.30;
+    bot.x=Math.min(.92,Math.max(.08,host.x+Math.sin(a)*dist));
+    bot.y=Math.min(.92,Math.max(.08,host.y-Math.cos(a)*dist));
+    bot.heading=angleTo(bot,host);
+  });
+}
 function startGame(){
   phase="game";
+  placeBotsInFront();
   playerList().forEach(function(p){p.hp=HPMAX;p.score=0;p.alive=true;p.hidden=false;p._aiming=false});
   broadcast({t:"start",players:snapshot()});
   enterGame();
@@ -653,7 +793,7 @@ $("btnCopyDiag").addEventListener("click",function(){
     document.body.removeChild(ta);
   }
 });
-$("btnRetryJoin").addEventListener("click",function(){joinRoom()});
+$("btnRetryJoin").addEventListener("click",function(){joinRoom(false)});
 
 /* ---------- cliente MQTT mínimo (sinalização) ---------- */
 function mqttBytes(str){return Array.prototype.slice.call(new TextEncoder().encode(str))}
@@ -767,6 +907,7 @@ function brokerName(url){return url.replace("wss://","").split(":")[0]}
 function updateConnStatus(){
   var el=$("connStatus");if(!el)return;
   if(me.isHost){
+    if(checkingIncumbent){el.textContent="⏳ Verificando se sua sala já está aberta com outro dono…";return}
     var n=sigConnectedCount();
     if(peerOpen)el.textContent="✅ Sala online (servidor principal) — pode mandar o convite.";
     else if(n>0)el.textContent="✅ Sala online ("+n+" de 3 servidores reserva) — pode mandar o convite.";
@@ -826,22 +967,32 @@ function requireName(){
 function createRoom(){
   var name=requireName();if(!name)return;
   cleanupAll();
-  me.name=name;me.isHost=true;me.code=genCode();
+  var fixed=fixedRoom();
+  me.name=name;me.isHost=true;me.code=fixed?fixed.code:genCode();
+  roomName=($("roomName").value.trim()||(fixed?fixed.roomName:"")||"").slice(0,24);
+  storeSet("pulsoGuestRoom",null);
+  saveFixedRoom(false);
+  migrating=false;
+  checkingIncumbent=!!fixed;
+  if(checkingIncumbent)setTimeout(function(){checkingIncumbent=false;updateConnStatus()},6500);
   diag={stage:"abrindo sala",log:[],t0:Date.now(),role:"dono da sala"};
   showDiag(false);
   hostEnterLobby("host-"+me.code.toLowerCase());
+  hostId=me.id;
   sigActive=true;
   hostPeerListen();
   BROKERS.forEach(function(url){
     connectSigBroker(url,hostSigMsg,function(entry){
       entry.client.subscribe(topic("to-host"));
+      entry.client.subscribe(topic("host"));
       publishPresence();
     });
   });
   hostHeartbeat=setInterval(publishPresence,5000);
   dlog("abrindo sala","Sala "+me.code+" criada. Conectando aos servidores de salas…");
   updateConnStatus();
-  toast("Sala criada! Espera o ✅ e manda o link pros amigos.");
+  refreshDeleteButtons();
+  toast(fixed?"Sua sala fixa reabriu (mesmo código)! Espera o ✅ e manda o link.":"Sala fixa criada! Espera o ✅ e manda o link pros amigos.");
 }
 /* Dono escuta nos DOIS transportes: PeerJS (principal, 443) + MQTT (reserva) */
 function hostPeerListen(){
@@ -863,6 +1014,7 @@ function hostPeerMsg(m){
   if(!m||!m.src)return;
   var key="pjs:"+m.src;
   if(m.type==="OFFER"&&m.payload&&m.payload.sdp){
+    if(checkingIncumbent)return;
     var existing=rtcPeers[key];
     if(existing&&existing.answerSdp){
       sigPeer.send({type:"ANSWER",dst:m.src,payload:{sdp:{type:"answer",sdp:existing.answerSdp},connectionId:m.payload.connectionId,browser:"pulso"}});
@@ -906,11 +1058,24 @@ function hostPeerMsg(m){
 }
 function publishPresence(){
   if(!me.isHost||!sigActive)return;
-  sigPublish("host",JSON.stringify({kind:"presence",from:me.id,phase:phase,players:playerList().length}));
+  sigPublish("host",JSON.stringify({kind:"presence",from:me.id,phase:phase,players:playerList().length,roomName:roomName}));
 }
 function hostSigMsg(entry,t,payload){
   var m;try{m=JSON.parse(payload)}catch(e){return}
   if(!m||!m.from||m.from===me.id)return;
+  if(m.kind==="presence"){
+    if(checkingIncumbent&&me.isHost){
+      /* sala fixa já está aberta com o dono migrado: entro como jogador */
+      checkingIncumbent=false;
+      saveFixedRoom(true);
+      var nm=me.name,cd=me.code;
+      cleanupAll();
+      $("nome").value=nm;$("codeIn").value=cd;
+      toast("Sua sala já está aberta — entrando como jogador.");
+      joinRoom(true);
+    }
+    return;
+  }
   if(m.kind==="offer")hostAcceptOffer(m);
   else if(m.kind==="ice"){
     var r=rtcPeers[m.from];
@@ -921,6 +1086,7 @@ function hostSigMsg(entry,t,payload){
   }
 }
 function hostAcceptOffer(m){
+  if(checkingIncumbent)return;
   var existing=rtcPeers[m.from];
   if(existing&&existing.answerSdp){
     /* convidado retransmitiu a oferta: reenvia a resposta (mensagem pode ter se perdido) */
@@ -967,14 +1133,14 @@ function hostOnConnection(conn){
       conn.playerId=pid;
       if(players[pid]){
         if(!conns[pid]||!conns[pid].open)conns[pid]=conn;
-        conn.send({t:"welcome",phase:phase,players:snapshot()});
+        conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId});
         return;
       }
       if(playerList().length>=MAXP){conn.send({t:"full"});return}
       var idx=playerList().length,sp=spawnPos(idx);
       players[pid]={id:pid,name:String(msg.name||"Jogador").slice(0,16),x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:false,color:COLORS[idx%COLORS.length]};
       conns[pid]=conn;
-      conn.send({t:"welcome",phase:phase,players:snapshot()});
+      conn.send({t:"welcome",phase:phase,players:snapshot(),roomName:roomName,hostId:hostId});
       hostBroadcastState();
       toast(players[pid].name+" entrou na sala!");
       beep(740,.12);
@@ -1001,6 +1167,76 @@ function hostEnterLobby(id){
   $("statusHome").textContent="";$("statusLobby").textContent="";renderLobby();
 }
 
+/* ---------- migração de dono ----------
+   Se o dono sair ou desconectar, a sala NÃO encerra: o jogador humano
+   mais antigo presente assume como novo dono (mesmo código/link) e os
+   outros reconectam nele automaticamente. A partida continua. */
+function successorId(){
+  var humans=playerList().filter(function(p){return !p.bot&&p.id!==hostId});
+  return humans.length?humans[0].id:null;
+}
+function becomeHost(oldHostId){
+  me.isHost=true;hostId=me.id;migrating=false;checkingIncumbent=false;
+  if(oldHostId&&oldHostId!==me.id)delete players[oldHostId];
+  Object.keys(conns).forEach(function(id){try{conns[id].close()}catch(e){}});conns={};
+  hostConn=null;guestJoined=false;joinSent=false;
+  Object.keys(rtcPeers).forEach(function(k){try{rtcPeers[k].pc.close()}catch(e){}});rtcPeers={};
+  if(guestPc){try{guestPc.close()}catch(e){}guestPc=null}
+  if(guestPeerPc){try{guestPeerPc.close()}catch(e){}guestPeerPc=null}
+  if(sigPeer){try{sigPeer.close()}catch(e){}sigPeer=null}
+  peerOpen=false;
+  sigClients.forEach(function(c){try{c.client.close()}catch(e){}});sigClients=[];
+  stopJoinTimers();
+  sigActive=true;
+  hostPeerListen();
+  BROKERS.forEach(function(url){
+    connectSigBroker(url,hostSigMsg,function(entry){
+      entry.client.subscribe(topic("to-host"));
+      entry.client.subscribe(topic("host"));
+      publishPresence();
+    });
+  });
+  if(hostHeartbeat)clearInterval(hostHeartbeat);
+  hostHeartbeat=setInterval(publishPresence,5000);
+  $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
+  $("btnEndGame").style.display="block";
+  refreshShare();refreshDeleteButtons();updateConnStatus();
+  toast("👑 Você é o novo dono da sala! A partida continua.");
+  bigMsg("VOCÊ É O NOVO DONO DA SALA 👑",2600);
+  dlog("novo dono","Você assumiu como dono da sala "+me.code+".");
+  if(phase==="game")startBots();
+  hostBroadcastState();
+}
+function reconnectToNewHost(){
+  migrating=false;
+  var nm=me.name,cd=me.code;
+  $("nome").value=nm;$("codeIn").value=cd;
+  toast("Novo dono assumindo a sala — reconectando…");
+  setTimeout(function(){joinRoom(true)},1200);
+}
+function hostGone(oldHostId,announcedSuccessor){
+  if(migrating||me.isHost||phase==="home")return;
+  migrating=true;
+  var succ=announcedSuccessor||successorId();
+  if(succ===me.id){
+    toast("O dono saiu. Você é o jogador mais antigo e assume a sala…");
+    setTimeout(function(){becomeHost(oldHostId)},700);
+  }else if(succ){
+    reconnectToNewHost();
+  }else{
+    migrating=false;
+    toast("O dono da sala desconectou.");
+  }
+}
+function leaveAsHostThen(done){
+  /* avisa os convidados quem assume, espera a mensagem sair e sai */
+  var succ=successorId();
+  if(succ&&playerList().filter(function(p){return !p.bot}).length>1){
+    broadcast({t:"hostleaving",successorId:succ,oldHostId:me.id,players:snapshot(),phase:phase,roomName:roomName});
+    setTimeout(done,600);
+  }else done();
+}
+
 /* ---------- convidado: chama pelos DOIS transportes em paralelo ----------
    Principal: PeerJS cloud (WSS 443). Reserva: MQTT. O dono escuta nos
    dois; vale o primeiro canal que abrir. O outro é fechado ao entrar. */
@@ -1010,13 +1246,15 @@ function joinStageText(st){
   if(peerOpen||sigConnectedCount()>0)return "Procurando o dono da sala "+me.code+"…";
   return "Conectando ao servidor de salas…";
 }
-function joinRoom(){
+function joinRoom(keepId){
   var name=requireName();if(!name)return;
   var code=$("codeIn").value.trim().toUpperCase();
   if(code.length!==6){$("statusHome").textContent="O código tem 6 caracteres. Confere aí.";return}
   cleanupAll();
   me.name=name;me.isHost=false;me.code=code;
-  me.id="g"+Math.random().toString(36).slice(2,10);
+  storeSet("pulsoGuestRoom",{code:code,name:name});
+  if(!(keepId&&me.id))me.id="g"+Math.random().toString(36).slice(2,10);
+  migrating=false;
   diag={stage:"conectando ao servidor",log:[],t0:Date.now(),role:"convidado"};
   showDiag(true);
   setBusy(true);
@@ -1056,7 +1294,10 @@ function joinRoom(){
       });
     });
     conn.on("close",function(){
-      if(guestJoined&&hostConn===conn&&phase!=="home"){$("statusLobby").textContent="Conexão com o dono da sala caiu.";toast("O dono da sala desconectou.")}
+      if(guestJoined&&hostConn===conn&&phase!=="home"){
+        $("statusLobby").textContent="Dono da sala saiu — o jogador mais antigo assume e a sala continua…";
+        hostGone(hostId,null);
+      }
     });
   }
 
@@ -1195,6 +1436,8 @@ function guestHandleMsg(msg,hooks){
   if(!msg||!msg.t)return;
   if(msg.t==="welcome"){
     hooks.welcome();
+    roomName=String(msg.roomName||"").slice(0,24);
+    if(msg.hostId)hostId=String(msg.hostId).slice(0,80);
     phase=msg.phase==="game"?"game":"lobby";
     refreshShare();show(phase==="game"?"game":"lobby");
     $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
@@ -1206,17 +1449,31 @@ function guestHandleMsg(msg,hooks){
     toast("Você entrou na sala "+me.code+"!");
   }
   else if(msg.t==="full"){hooks.full();$("statusHome").textContent="Sala cheia (12 jogadores).";show("home")}
-  else if(msg.t==="state"){applySnapshot(msg.players);if(msg.phase==="game"&&phase!=="game"){phase="game";enterGame(true)}}
+  else if(msg.t==="state"){if(msg.hostId)hostId=String(msg.hostId).slice(0,80);applySnapshot(msg.players);if(msg.phase==="game"&&phase!=="game"){phase="game";enterGame(true)}}
   else if(msg.t==="start"){phase="game";applySnapshot(msg.players);enterGame()}
   else if(msg.t==="shot"){onShotEvent(msg.shooter,msg.shooterName,msg.hit,msg.hitName,msg.eliminated)}
   else if(msg.t==="botaim"){botAimEvent(msg.botId,msg.botName,msg.targetId,msg.aimMs)}
   else if(msg.t==="end"){phase="end";applySnapshot(msg.players);showEnd()}
+  else if(msg.t==="hostleaving"){
+    if(msg.players)applySnapshot(msg.players);
+    hostGone(msg.oldHostId,msg.successorId);
+  }
   else if(msg.t==="tolobby"){phase="lobby";$("end").classList.remove("on");show("lobby");applySnapshot(msg.players)}
 }
 
 $("btnCreate").addEventListener("click",createRoom);
-$("btnJoin").addEventListener("click",joinRoom);
-$("btnLeave").addEventListener("click",function(){cleanupAll();phase="home";players={};showDiag(false);show("home")});
+$("btnJoin").addEventListener("click",function(){joinRoom(false)});
+$("btnLeave").addEventListener("click",function(){
+  if(me.isHost){
+    saveFixedRoom(true);
+    leaveAsHostThen(function(){cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons()});
+  }else{
+    storeSet("pulsoGuestRoom",null);
+    cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
+  }
+});
+$("btnDeleteRoom").addEventListener("click",deleteFixedRoom);
+$("btnDeleteRoomHome").addEventListener("click",deleteFixedRoom);
 $("btnStart").addEventListener("click",function(){
   if(playerList().length<2){$("statusLobby").textContent="Precisa de pelo menos 2 jogadores (ou adiciona um robô de treino).";return}
   startGame();
@@ -1228,6 +1485,7 @@ $("btnBot").addEventListener("click",function(){
   var model=$("botModel").value,diff=$("botDiff").value;
   var n=playerList().filter(function(p){return p.bot}).length+1;
   players[id]={id:id,name:BOT_MODELS[model]+" "+n,x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:true,model:model,diff:diff,hidden:false,color:COLORS[idx%COLORS.length]};
+  placeBotsInFront();
   hostBroadcastState();
   toast(BOT_MODELS[model]+" ("+diff+") entrou no treino!");
 });
@@ -1260,6 +1518,7 @@ function drawMap(el,labels){
   var html="";
   playerList().forEach(function(p){
     html+='<div class="mapdot'+(p.id===me.id?" me":"")+'" style="left:'+(p.x*100)+'%;top:'+(p.y*100)+'%;background:'+safeColor(p.color)+';opacity:'+(p.alive?1:.3)+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>';
+    if(p.id===me.id)html+='<div class="mapdir" style="left:calc('+(p.x*100)+'% - 7px);top:calc('+(p.y*100)+'% - 30px);transform:rotate('+me.heading+'deg)"></div>';
     if(labels)html+='<div class="maplbl" style="left:'+(p.x*100)+'%;top:calc('+(p.y*100)+'% + 15px)">'+esc(p.name)+'</div>';
   });
   el.innerHTML=html;
@@ -1294,28 +1553,88 @@ function onOrient(e){
   var h=null;
   if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
   else if(typeof e.alpha==="number"&&e.alpha!==null)h=360-e.alpha;
-  if(h!==null&&isFinite(h)){me.heading=normDeg(h);headingSource="bússola";updateCompass()}
+  if(h===null||!isFinite(h))return;
+  /* compensa a tela deitada: sem isso a mira fica ~90° deslocada
+     da direção real da câmera em landscape */
+  var sa=0;
+  try{sa=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(window.orientation||0)}catch(err){}
+  h=normDeg(h+sa);
+  if(rawHeading!==null&&angDiff(h,rawHeading)>3){
+    compassMoved=true;
+    var hint=$("aimHint");if(hint)hint.classList.remove("on");
+  }
+  rawHeading=h;
+  /* Calibração: a bússola entra SEM pular a mira — a direção física
+     atual vira a direção atual do jogo. Girar o corpo gira a mira a
+     partir daí (o robô que nasceu na frente continua na frente). */
+  if(compassOffset===null)compassOffset=me.heading-h;
+  me.heading=normDeg(h+compassOffset);
+  headingSource="bússola";
+  updateCompass();
 }
-function enableCompass(){
+function enableCompass(quiet){
+  if(compassListening)return;
+  function listen(){
+    compassListening=true;
+    /* UM sensor só: absoluto e comum têm referências diferentes e
+       juntos fazem a mira saltar entre duas direções */
+    if("ondeviceorientationabsolute" in window)window.addEventListener("deviceorientationabsolute",onOrient);
+    else window.addEventListener("deviceorientation",onOrient);
+    /* girou o celular (em pé <-> deitado): recalibra sem pular a mira */
+    window.addEventListener("orientationchange",function(){compassOffset=null});
+    if(!quiet)toast("Bússola ativada! Vire o corpo para mirar (ou arraste a tela).");
+  }
   if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
     DeviceOrientationEvent.requestPermission().then(function(r){
-      if(r==="granted"){window.addEventListener("deviceorientation",onOrient);toast("Bússola ativada! Vire o corpo para mirar.")}
-      else toast("Permissão da bússola negada. Você pode mirar arrastando a tela.");
-    }).catch(function(){toast("Não deu para ativar a bússola. Mire arrastando a tela.")});
-  }else{
-    window.addEventListener("deviceorientation",onOrient);
-    toast("Bússola ativada (se o aparelho tiver sensor). Senão, arraste a tela para mirar.");
+      if(r==="granted")listen();
+      else if(!quiet)toast("Permissão da bússola negada. Você pode mirar arrastando a tela.");
+    }).catch(function(){if(!quiet)toast("Não deu para ativar a bússola. Mire arrastando a tela.")});
+  }else if(typeof DeviceOrientationEvent!=="undefined"){
+    listen();
   }
 }
-$("btnCompass").addEventListener("click",enableCompass);
+function compassFallbackCheck(){
+  clearTimeout(compassHintTimer);
+  compassHintTimer=setTimeout(function(){
+    if(phase!=="game"||compassMoved||manualDragged)return;
+    var hint=$("aimHint");
+    hint.textContent="👆 Bússola não respondeu neste aparelho — ARRASTA A TELA pra girar a mira e achar o adversário.";
+    hint.classList.add("on");
+  },3500);
+}
+$("btnCompass").addEventListener("click",function(){enableCompass(false)});
 // Arrastar na tela do jogo gira a mira (alternativa sem bússola)
 var dragX=null;
-$("game").addEventListener("pointerdown",function(e){if(e.target.id==="fireBtn"||e.target.tagName==="BUTTON")return;dragX=e.clientX});
+$("game").addEventListener("pointerdown",function(e){
+  if(e.target.id==="fireBtn"||e.target.tagName==="BUTTON"||e.target.closest("#pauseMenu,#end,#enterOverlay"))return;
+  dragX=e.clientX;
+  try{$("game").setPointerCapture(e.pointerId)}catch(err){}
+});
 $("game").addEventListener("pointermove",function(e){
   if(dragX===null)return;
-  me.heading=normDeg(me.heading+(e.clientX-dragX)*.35);dragX=e.clientX;updateCompass();
+  var dx=e.clientX-dragX;dragX=e.clientX;
+  if(dx===0)return;
+  manualDragged=true;
+  var hint=$("aimHint");if(hint)hint.classList.remove("on");
+  me.heading=normDeg(me.heading+dx*.45);
+  /* arrastar recalibra a bússola: os dois passam a andar juntos */
+  if(rawHeading!==null)compassOffset=me.heading-rawHeading;
+  headingSource="arrastar a tela";
+  updateCompass();
 });
 window.addEventListener("pointerup",function(){dragX=null});
+window.addEventListener("pointercancel",function(){dragX=null});
+/* setas do teclado giram a mira (desktop) */
+window.addEventListener("keydown",function(e){
+  if(phase!=="game")return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    manualDragged=true;
+    var hint=$("aimHint");if(hint)hint.classList.remove("on");
+    me.heading=normDeg(me.heading+(e.key==="ArrowRight"?12:-12));
+    if(rawHeading!==null)compassOffset=me.heading-rawHeading;
+    updateCompass();e.preventDefault();
+  }
+});
 
 /* ---------- game ---------- */
 /* Câmera: só esconde a arena virtual quando o vídeo tem imagem de
@@ -1381,7 +1700,8 @@ function goFullscreen(){
     if(p&&p.catch)p.catch(function(){
       toast("Tela cheia recusada. Adiciona o jogo à tela inicial do celular pra jogar sem a barra do navegador.");
     });
-    if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(function(){});
+    /* orientação livre: em pé ou deitado, o jogo acompanha */
+    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
   }catch(e){}
 }
 function exitFullscreen(){
@@ -1399,7 +1719,13 @@ $("btnFullscreen").addEventListener("click",function(){
 $("btnQuitGame").addEventListener("click",function(){
   $("pauseMenu").classList.remove("on");
   exitFullscreen();
-  cleanupAll();phase="home";players={};showDiag(false);show("home");
+  if(me.isHost){
+    saveFixedRoom(true);
+    leaveAsHostThen(function(){cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons()});
+  }else{
+    storeSet("pulsoGuestRoom",null);
+    cleanupAll();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
+  }
 });
 $("btnEnterGame").addEventListener("click",function(){
   $("enterOverlay").classList.remove("on");
@@ -1415,13 +1741,14 @@ function enterGame(skipCam){
   if(me.isHost){
     /* dono apertou INICIAR: gesto do usuário, pode tela cheia + câmera */
     $("enterOverlay").classList.remove("on");
-    goFullscreen();startCamera();
+    goFullscreen();startCamera();enableCompass(true);
   }else if(!camOn||!document.fullscreenElement){
     /* convidado: a partida começa por mensagem da rede, sem gesto.
        O toque em ENTRAR NA PARTIDA libera tela cheia, câmera e bússola. */
     $("enterOverlay").classList.add("on");
   }
-  bigMsg("Mire virando o corpo e ATIRE!",2200);
+  bigMsg("Adversário na sua frente — ATIRE! (arraste a tela pra mirar)",2400);
+  compassFallbackCheck();
   if(stateTimer)clearInterval(stateTimer);
   stateTimer=setInterval(function(){
     if(phase!=="game")return;
@@ -1458,7 +1785,19 @@ function lockTarget(){
 }
 function updateCompass(){
   var strip=$("compassStrip");
-  if(strip)strip.style.transform="translateX("+(-(me.heading/360)*480-240)+"px)";
+  if(strip)strip.style.transform="translateX("+(-(me.heading/360)*480-510)+"px)";
+  var marks=$("compassMarks");
+  if(marks&&phase==="game"){
+    var mine=players[me.id]||{x:me.x,y:me.y},mh="";
+    playerList().forEach(function(t){
+      if(t.id===me.id||!t.alive)return;
+      var d=signedDiff(angleTo(mine,t),me.heading);
+      var x=Math.min(97,Math.max(3,50+d/90*50));
+      mh+='<div class="enemyMark" style="left:'+x+'%;opacity:'+(Math.abs(d)<=70?1:.45)+'"></div>';
+    });
+    marks.innerHTML=mh;
+  }else if(marks)marks.innerHTML="";
+  updateFireBtn();
   var t=(phase==="game")?lockTarget():null;
   $("cross").classList.toggle("lock",!!t);
   $("lockName").textContent=t?("ALVO: "+t.name):"";
@@ -1502,8 +1841,8 @@ function renderBots(){
     var diff=signedDiff(bearing,me.heading);
     var aim=aimingBots[bot.id];
     var aiming=aim&&aim.until>Date.now();
-    if(Math.abs(diff)<=55){
-      var left=50+(diff/55)*46;
+    if(Math.abs(diff)<=70){
+      var left=50+(diff/70)*46;
       var dist=Math.sqrt(Math.pow(bot.x-mine.x,2)+Math.pow(bot.y-mine.y,2));
       var scale=Math.max(.65,Math.min(1.35,1.25-dist));
       var hearts="";for(var i=0;i<HPMAX;i++)hearts+='<span class="'+(i<bot.hp?"":"off")+'">♥</span>';
@@ -1544,6 +1883,7 @@ $("fireBtn").addEventListener("click",function(){
   setTimeout(updateFireBtn,RELOAD_MS+20);
   var gun=$("gun");gun.classList.remove("kick");void gun.offsetWidth;gun.classList.add("kick");
   var beam=$("beam");beam.classList.remove("go");void beam.offsetWidth;beam.classList.add("go");
+  var fl=$("flash");if(fl){fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go")}
   beep(1250,.1,"square");buzz(25);
   if(players[me.id]){players[me.id].x=me.x;players[me.id].y=me.y}
   sendToHost({t:"shoot",heading:me.heading});
@@ -1690,13 +2030,37 @@ $("btnDiag").addEventListener("click",function(){
     closers.push(function(){clients.forEach(function(c){c.client.close()})});
   })();
 });
-/* ---------- convite pela URL ---------- */
+/* ---------- convite pela URL / sala fixa / reentrada automática ---------- */
 (function(){
+  refreshDeleteButtons();
   var m=location.search.match(/[?&]sala=([A-Za-z0-9]{6})/);
-  if(m){
+  var fixed=fixedRoom();
+  if(m&&(!fixed||m[1].toUpperCase()!==fixed.code)){
+    /* convite de outra sala tem prioridade sobre reabrir a minha */
     $("codeIn").value=m[1].toUpperCase();
-    $("statusHome").textContent="Convite recebido para a sala "+m[1].toUpperCase()+"! Põe seu nome e aperta ENTRAR.";
-    $("nome").focus();
+    var g0=storeGet("pulsoGuestRoom");
+    if(g0&&g0.code===m[1].toUpperCase()&&g0.name){
+      $("nome").value=g0.name;
+      $("statusHome").textContent="Reentrando automaticamente na sala "+g0.code+"…";
+      joinRoom(false);
+    }else{
+      $("statusHome").textContent="Convite recebido para a sala "+m[1].toUpperCase()+"! Põe seu nome e aperta ENTRAR.";
+      $("nome").focus();
+    }
+    return;
+  }
+  if(fixed&&!fixed.paused){
+    /* atualizou a página / saiu e voltou: reabre a MESMA sala como dono */
+    $("nome").value=fixed.name||"";
+    $("roomName").value=fixed.roomName||"";
+    if(fixed.name){createRoom();return}
+  }
+  if(fixed){$("nome").value=fixed.name||"";$("roomName").value=fixed.roomName||""}
+  var g=storeGet("pulsoGuestRoom");
+  if(g&&g.code&&g.name&&!fixed){
+    $("nome").value=g.name;$("codeIn").value=g.code;
+    $("statusHome").textContent="Reentrando automaticamente na sala "+g.code+"…";
+    joinRoom(false);
   }
 })();
 })();
