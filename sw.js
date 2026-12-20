@@ -1,23 +1,29 @@
-/* Pulso Neon — service worker (v20dez-11)
-   ATENÇÃO NA PUBLICAÇÃO: service worker só controla a página se estiver
-   na MESMA pasta dela (ou acima). Este arquivo fica em assets/ no
-   projeto, mas no link oficial ele precisa ser publicado TAMBÉM na
-   raiz do site como "sw.js" (ao lado do index.html), junto da pasta
-   assets/ inteira (manifest + ícones). O index.html registra "sw.js"
-   (raiz); se ele não estiver lá, o registro falha em silêncio e o
-   botão INSTALAR APP cai nas instruções manuais.
+/* Pulso Neon — service worker (v20dez-13)
+   PUBLICAÇÃO (GitHub Pages /pulso-neon/): este arquivo vai na RAIZ
+   do site como "sw.js", ao lado do index.html, junto de
+   manifest.webmanifest, icon-192.png, icon-512.png,
+   icon-maskable-512.png e apple-touch-icon.png (todos na raiz).
+   É isso que faz o Chrome aceitar INSTALAR o app de verdade —
+   manifesto embutido como data: no HTML não instala.
    Estratégia: rede primeiro (o jogo atualiza sempre no mesmo link,
    nada de versão velha presa no cache), cache só como reserva
    offline da tela inicial e dos ícones. */
-var CACHE = "pulso-neon-v20dez-11";
-var CORE = ["./", "./index.html", "./assets/manifest.webmanifest",
+var CACHE = "pulso-neon-v20dez-13";
+var CORE = ["./", "./index.html", "./manifest.webmanifest",
+  "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
+  "./apple-touch-icon.png", "./assets/manifest.webmanifest",
   "./assets/icon-192.png", "./assets/icon-512.png",
   "./assets/icon-maskable-512.png", "./assets/apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE)
-      .then(function (c) { return c.addAll(CORE).catch(function () {}); })
+      .then(function (c) {
+        /* um por um: se um arquivo faltar, os outros ainda entram */
+        return Promise.all(CORE.map(function (u) {
+          return c.add(u).catch(function () {});
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
