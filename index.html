@@ -267,7 +267,7 @@
   <div class="logo">
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
-    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-8</span></p>
+    <p class="sub">Laser tag com a câmera do celular.<br>Você e seus amigos, na mesma casa.<br><span class="versionStamp">VERSÃO v20dez-9</span></p>
   </div>
 
   <div class="card">
@@ -276,7 +276,7 @@
     <label for="roomName" style="margin-top:14px">Nome da sua sala fixa (opcional)</label>
     <input type="text" id="roomName" maxlength="24" placeholder="Ex.: Sala do Brian" autocomplete="off" style="text-transform:none">
     <button class="btn btn-cyan mt" id="btnCreate">CRIAR / ABRIR MINHA SALA</button>
-    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código e o link nunca mudam</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. Pode mandar o convite e sair pro WhatsApp: <b>quem abrir o link já entra no lobby</b>, mesmo se você estiver fora do jogo na hora, e <b>sincroniza sozinho quando você voltar</b>. Até <b>12 jogadores</b>.</p>
+    <p class="hint" style="margin:10px 2px 0">Sua sala é <b>fixa neste aparelho</b>: o <b>código e o link nunca mudam</b>, mesmo atualizando a página ou saindo do jogo — ao reabrir, ela volta sozinha. Pode mandar o convite e sair pro WhatsApp: <b>quem abrir o link já entra no lobby</b>, mesmo se você estiver fora do jogo na hora, e <b>sincroniza sozinho quando você voltar</b>. Se você sair e outro assumir a sala, <b>ao voltar você reassume como dono automaticamente</b> — a sala é sua. Até <b>12 jogadores</b>.</p>
     <button class="btn btn-ghost mt" id="btnDeleteRoomHome" style="display:none">EXCLUIR SALA FIXA (GERA CÓDIGO NOVO)</button>
   </div>
 
@@ -311,9 +311,9 @@
       <li><b>Jogando com outra pessoa de verdade?</b> Antes de atirar, fiquem <b>frente a frente</b>, apontem um celular para o outro e apertem <b>CALIBRAR</b> nos <b>dois</b> celulares (no lobby, no ícone 🎯 pequeno no canto da partida ou no menu de pausa ⏸). A bússola de cada celular aponta pra um lado diferente — é a calibração que faz o adversário na sua frente virar <b>ALVO</b> de verdade. Mudou de cômodo ou a mira ficou estranha? Calibra de novo, frente a frente.</li>
       <li>Aperte <b>ATIRAR</b>. Quem é atingido vê o flash, o celular vibra e perde vida. <b>3 acertos eliminam.</b></li>
       <li>O <b>robô de treino</b> nasce <b>na sua frente</b>, na tela da câmera. Se ele sair da vista, a seta na borda mostra pra onde virar — e você também pode <b>arrastar a tela</b> pra girar a mira. Funciona em pé ou <b>deitado</b>: gira o celular que o jogo gira junto (precisa da <b>rotação automática ligada</b> no celular). Se a tela não girar, toca no botão <b>⟳ DEITADO</b> na partida que o jogo gira na marra. Quando o adversário de treino morre, ele <b>renasce em outro lugar</b> (frente, lado ou atrás) e o jogo <b>avisa onde</b>. Antes de atirar ele <b>avisa e carrega a mira</b>: vira o corpo pra desviar! Ele também erra parte dos tiros.</li>
-      <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar).</li>
+      <li>Botão <b>⏸</b> no canto abre pausa e configurações (câmera, tela cheia, encerrar). O <b>botão voltar do celular</b> não fecha o jogo: na <b>partida</b> ele volta pro <b>lobby</b> (a partida continua pros outros e dá pra voltar pelo botão <b>VOLTAR PRA PARTIDA</b>); no <b>lobby</b>, ele volta pra <b>tela inicial</b> do jogo.</li>
       <li>Quem <b>sair do jogo</b> some da sala em <b>~20 segundos</b> (sem sinal = fora do lobby e do mapinha). O <b>dono da sala</b> pode apertar <b>REMOVER</b> do lado do nome — no <b>lobby</b> e, durante a partida, no <b>menu de pausa ⏸</b> — pra tirar um participante ou jogador fantasma na hora, com confirmação. Quem é removido sai da sala e <b>não reentra sozinho</b>. O <b>CALIBRAR</b> fica disponível pro <b>dono e pro participante</b> no lobby, no ícone 🎯 pequeno no canto da partida e no menu de pausa; se o adversário estiver sem sinal por instantes, dá pra calibrar em direção a ele mesmo assim.</li>
-      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira o <b>novo dono</b> automaticamente e a partida continua no <b>mesmo código e mesmo link</b>. Se o dono só trocar de aplicativo por um tempo, ao voltar ele <b>reconecta e sincroniza sozinho</b>.</li>
+      <li>Se o <b>dono da sala sair</b>, a sala <b>não encerra</b>: o jogador mais antigo presente vira <b>dono temporário</b> e a partida continua no <b>mesmo código e mesmo link</b>. Quando o <b>criador da sala voltar</b> (pelo botão da sala fixa ou pelo próprio link, no aparelho onde ele criou), ele <b>reassume como dono automaticamente</b>, quem estava como dono temporário <b>volta a ser participante</b> e aparece um <b>aviso na tela</b> dos dois. A identidade do criador fica <b>salva no aparelho dele</b>.</li>
     </ol>
     <p class="hint">Segurança: jogue parado, em espaço conhecido, sem correr. A câmera <b>não grava nem envia vídeo</b> — só posição aproximada, direção da mira, vida e pontos passam entre os celulares.</p>
     <button class="btn btn-ghost mt" id="btnDiag">TESTAR CONEXÃO (2 JOGADORES SIMULADOS)</button>
@@ -323,7 +323,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-8</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-9</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -338,7 +338,7 @@
   <div id="connStatus" role="status"></div>
   <p id="hostStatusLine" role="status"></p>
   <p id="hostAddrLine" role="status"></p>
-  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam. Pode sair pra mandar o convite no WhatsApp — quem abrir o link entra no lobby e sincroniza quando você voltar.</p>
+  <p class="hint" id="fixedRoomHint" style="text-align:center;margin:-6px 0 14px;display:none">📌 Sala fixa: código e link não mudam. Pode sair pra mandar o convite no WhatsApp — quem abrir o link entra no lobby, e quando você voltar reassume como dono automaticamente.</p>
 
   <div class="card">
     <label>Jogadores (<span id="pcount">1</span>/12)</label>
@@ -386,6 +386,7 @@
     <p class="hint" id="lobbyHint" style="margin-top:10px">O acerto é calculado pela direção que você aponta em relação à posição dos outros no mapa. Marcar a posição direito deixa o jogo justo.</p>
   </div>
 
+  <button class="btn btn-cyan" id="btnReturnGame" style="display:none">↩ VOLTAR PRA PARTIDA</button>
   <button class="btn btn-pink" id="btnStart" style="display:none">INICIAR PARTIDA</button>
   <p class="hint" id="waitHost" style="text-align:center;display:none">Aguardando o dono da sala iniciar…</p>
   <button class="btn btn-ghost mt" id="btnLeave">SAIR DA SALA</button>
@@ -523,7 +524,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-8</span></p>
+    <p class="hint" style="margin-top:14px">A tela não gira ao deitar o celular? Liga a <b>rotação automática</b> nas configurações rápidas do aparelho — ou usa o botão <b>⟳ JOGAR DEITADO</b> aqui em cima, que gira o jogo mesmo sem ela. <span class="versionStamp">VERSÃO v20dez-9</span></p>
     <p class="hint" style="margin-top:10px">Pra jogar sem a barra do navegador: tela cheia aqui, ou adiciona o jogo à <b>tela inicial</b> do celular (menu ⋮ do navegador → "Adicionar à tela inicial") e abre pelo ícone.</p>
   </div>
 </div>
@@ -544,7 +545,7 @@
 var $=function(id){return document.getElementById(id)};
 var COLORS=["#00e5ff","#ff2d95","#ffd166","#7CFC00","#b388ff","#ff8a5c","#4dd0e1","#f48fb1","#aed581","#90caf9","#fff176","#ce93d8"];
 var MAXP=12, HPMAX=3, HIT_DEG=45;   /* tolerância larga: bússola de celular erra fácil */
-var me={id:null,name:"",isHost:false,code:"",x:.5,y:.85,heading:0,hp:HPMAX,score:0,alive:true};
+var me={id:null,name:"",isHost:false,isCreator:false,code:"",x:.5,y:.85,heading:0,hp:HPMAX,score:0,alive:true};
 var players={};           // id -> {id,name,x,y,heading,hp,score,alive,bot,color}
 var phase="home";         // home | lobby | game | end
 var botTimer=null, stateTimer=null, lastShot=0, audioCtx=null;
@@ -558,23 +559,156 @@ var roomName="",hostId=null,checkingIncumbent=false,migrating=false;
    O convite é só ?sala=CODIGO, fixo pra sempre. */
 /* Sala fixa salva NESTE aparelho (pedido do Brian): código/link nunca
    mudam ao atualizar ou sair; ao reabrir volta como dono da mesma sala.
-   A sala só fica online com o dono com o jogo aberto (P2P, sem servidor). */
+   v20dez-9: a identidade do CRIADOR fica salva neste aparelho como
+   um par de chaves ECDSA: a chave PRIVADA nunca sai daqui, a pública
+   vai no estado da sala e a retomada é assinada — saber o código da
+   sala não basta pra se passar pelo criador. Se ele sair e o jogador
+   mais antigo
+   assumir como dono temporário, ao voltar o criador REASSUME a sala
+   automaticamente e o temporário volta a ser participante, com aviso
+   na tela dos dois. Quem só assumiu na ausência nunca vira dono da
+   sala fixa nem sobrescreve a sala fixa do próprio aparelho. */
 function storeGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
 function storeSet(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function fixedRoom(){var f=storeGet("pulsoFixedRoom");return(f&&f.code&&f.code.length===6)?f:null}
+function creatorIdFor(code){return "host-"+String(code||"").toLowerCase()}
+/* Sou o criador DESTA sala? Só se a identidade salva neste aparelho
+   aponta pra este código (salas fixas antigas, sem ownerId, valem:
+   eram salvas só por quem criou). */
+function amRoomCreator(){
+  var f=fixedRoom();
+  return !!(f&&me.code&&f.code===me.code&&(!f.ownerId||f.ownerId===creatorIdFor(me.code)));
+}
+/* chaves do criador: privada só neste aparelho, pública é o verificador
+   que os outros guardam pra conferir a assinatura da retomada */
+var creatorPrivKey=null,creatorPrivJwk=null,creatorPubJwk=null;
+var roomCreatorPub=null,roomCreatorPubHint=null;   /* verificador conhecido desta sala */
+function validPubJwk(j){return !!(j&&j.kty==="EC"&&j.crv==="P-256"&&typeof j.x==="string"&&typeof j.y==="string")}
+function samePub(a,b){return validPubJwk(a)&&validPubJwk(b)&&a.x===b.x&&a.y===b.y}
+function loadPinnedCreatorPub(code){
+  roomCreatorPub=null;roomCreatorPubHint=null;
+  var pinned=storeGet("pulsoCreatorPub:"+String(code||"").toUpperCase());
+  if(validPubJwk(pinned))roomCreatorPub=pinned;
+}
+function pinCreatorPub(pub){
+  if(!validPubJwk(pub)||!me.code)return;
+  roomCreatorPub=pub;
+  storeSet("pulsoCreatorPub:"+me.code,pub);
+}
+function b64url(buf){
+  var bytes=new Uint8Array(buf),bin="";
+  bytes.forEach(function(b){bin+=String.fromCharCode(b)});
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlDecode(str){
+  str=String(str||"").replace(/-/g,"+").replace(/_/g,"/");
+  while(str.length%4)str+="=";
+  var bin=atob(str),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes.buffer;
+}
+function ownerPlayersSig(list){
+  return (Array.isArray(list)?list:[]).map(function(pl){
+    return [pl&&pl.id,pl&&pl.hp,pl&&pl.score,pl&&pl.alive?1:0].join(":");
+  }).join(",");
+}
+function ownerPayload(code,epoch,phase,signedTs,list){
+  return ["pulso-owner-v1",String(code||"").toUpperCase(),epoch||0,phase||"",signedTs||0,
+    ownerPlayersSig(list)].join("|");
+}
+function ensureCreatorKeys(){
+  if(creatorPrivKey&&validPubJwk(creatorPubJwk))return Promise.resolve(true);
+  if(!(window.crypto&&crypto.subtle))return Promise.resolve(false);
+  var f=fixedRoom();
+  if(f&&f.ownerPrivJwk&&validPubJwk(f.ownerPubJwk)){
+    creatorPrivJwk=f.ownerPrivJwk;creatorPubJwk=f.ownerPubJwk;
+    return crypto.subtle.importKey("jwk",creatorPrivJwk,{name:"ECDSA",namedCurve:"P-256"},true,["sign"])
+      .then(function(k){creatorPrivKey=k;if(me.isCreator)pinCreatorPub(creatorPubJwk);return true})
+      .catch(function(){creatorPrivKey=null;return false});
+  }
+  return crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"])
+    .then(function(pair){
+      creatorPrivKey=pair.privateKey;
+      return Promise.all([
+        crypto.subtle.exportKey("jwk",pair.privateKey),
+        crypto.subtle.exportKey("jwk",pair.publicKey)
+      ]);
+    }).then(function(jwks){
+      creatorPrivJwk=jwks[0];creatorPubJwk=jwks[1];
+      if(me.isCreator&&me.code&&phase!=="home"){pinCreatorPub(creatorPubJwk);saveFixedRoom(false)}
+      return true;
+    }).catch(function(){return false});
+}
+function signOwnerPayload(payload){
+  if(!creatorPrivKey)return Promise.resolve(null);
+  return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},creatorPrivKey,
+      new TextEncoder().encode(payload))
+    .then(function(sig){return b64url(sig)})
+    .catch(function(){return null});
+}
+/* Confere a prova do criador contra o verificador fixado neste
+   aparelho. O verificador propagado no estado NÃO é confiável por si
+   só. Sem verificador fixado (sala antiga, primeira volta na v9), a
+   primeira prova válida fixa a chave. Retomada exige assinatura
+   fresca e época maior que a conhecida: prova capturada não repete. */
+function verifyOwnerProof(m){
+  if(!(window.crypto&&crypto.subtle)||!m||!m.ownerSig||!m.signedTs)return Promise.resolve(false);
+  if(m.t==="ownerreturn"){
+    if(Math.abs(Date.now()-m.signedTs)>120000)return Promise.resolve(false);
+    if(!(Number(m.epoch)>lastEpoch))return Promise.resolve(false);
+  }
+  var expected=roomCreatorPub||(validPubJwk(m.ownerPub)?m.ownerPub:null);
+  if(!validPubJwk(expected))return Promise.resolve(false);
+  if(validPubJwk(m.ownerPub)&&!samePub(m.ownerPub,expected))return Promise.resolve(false);
+  var payload=ownerPayload(me.code,m.epoch,m.phase,m.signedTs,m.players);
+  return crypto.subtle.importKey("jwk",expected,{name:"ECDSA",namedCurve:"P-256"},true,["verify"])
+    .then(function(k){
+      return crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,
+        b64urlDecode(m.ownerSig),new TextEncoder().encode(payload));
+    }).then(function(ok){
+      if(ok)pinCreatorPub(expected);
+      return !!ok;
+    }).catch(function(){return false});
+}
+function broadcastOwnerReturn(oldHostId){
+  var obj={t:"ownerreturn",hostName:me.name,oldHostId:oldHostId,epoch:hostEpoch,
+    phase:phase,players:snapshot(),roomName:roomName,matchId:matchId,
+    signedTs:Date.now(),ownerPub:creatorPubJwk};
+  var payload=ownerPayload(me.code,obj.epoch,obj.phase,obj.signedTs,obj.players);
+  signOwnerPayload(payload).then(function(sig){
+    obj.ownerSig=sig;
+    broadcast(obj);
+  });
+}
 function saveFixedRoom(paused){
-  if(!me.isHost||!me.code)return;
-  storeSet("pulsoFixedRoom",{code:me.code,name:me.name,roomName:roomName,paused:!!paused});
+  if(!me.code||!me.isCreator)return;   /* dono temporário não toma a sala */
+  var f=fixedRoom();
+  if(f&&f.code!==me.code)return;       /* nem sobrescreve a sala fixa própria */
+  storeSet("pulsoFixedRoom",{code:me.code,name:me.name,roomName:roomName,paused:!!paused,
+    ownerId:creatorIdFor(me.code),creator:true,
+    ownerPrivJwk:creatorPrivJwk||(f&&f.ownerPrivJwk)||null,
+    ownerPubJwk:creatorPubJwk||(f&&f.ownerPubJwk)||null});
+}
+/* sair da sala: criador mantém a identidade salva (volta e reassume);
+   participante/dono temporário só limpa a sala de convidado */
+function persistOnLeave(){
+  if(me.isCreator)saveFixedRoom(true);
+  else storeSet("pulsoGuestRoom",null);
 }
 function refreshDeleteButtons(){
   var has=!!fixedRoom();
   $("btnDeleteRoomHome").style.display=has?"block":"none";
   var f=fixedRoom();
-  $("btnDeleteRoom").style.display=(f&&me.isHost&&f.code===me.code)?"block":"none";
-  $("fixedRoomHint").style.display=me.isHost?"block":"none";
+  $("btnDeleteRoom").style.display=(f&&amRoomCreator())?"block":"none";
+  $("fixedRoomHint").style.display=(me.isHost||amRoomCreator())?"block":"none";
 }
 function deleteFixedRoom(){
+  var f=fixedRoom();
   storeSet("pulsoFixedRoom",null);
+  if(f)storeSet("pulsoCreatorPub:"+f.code,null);
+  creatorPrivKey=null;creatorPrivJwk=null;creatorPubJwk=null;
+  roomCreatorPub=null;roomCreatorPubHint=null;
+  me.isCreator=false;
   leaveRoomCleanup();phase="home";players={};me.code="";roomName="";
   showDiag(false);show("home");refreshDeleteButtons();
   $("statusHome").textContent="Sala fixa excluída. Ao criar de novo, você recebe um código novo.";
@@ -593,6 +727,9 @@ var calibrated=false,calibUiSig="";
 var PRESENCE_TTL_MS=20000;
 var matchId=null,endShownFor=null,removedIds={},eliminatedInMatch={};
 var lastHostSignAt=0,myPresenceSince=0,presenceSweepTimer=null;
+/* botão voltar do celular (v20dez-9): partida -> lobby (sem encerrar
+   pros outros), lobby -> tela inicial do jogo, sem fechar o navegador */
+var backInLobbyDuringGame=false;
 
 /* ---------- util ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -681,7 +818,7 @@ function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-8</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v20dez-9</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -759,8 +896,22 @@ function hostBroadcastState(){
 function publishRoomState(){
   lastStatePublishAt=Date.now();
   hostSeq++;
-  mqttPublish("state",{kind:"state",phase:phase,players:snapshot(),hostId:me.id,hostName:me.name,
-    roomName:roomName,seq:hostSeq,epoch:hostEpoch,matchId:matchId},{retain:true,qos:1});
+  var obj={kind:"state",phase:phase,players:snapshot(),hostId:me.id,hostName:me.name,
+    roomName:roomName,seq:hostSeq,epoch:hostEpoch,matchId:matchId,
+    creatorId:creatorIdFor(me.code),creatorHost:!!me.isCreator,
+    creatorPub:me.isCreator?creatorPubJwk:(roomCreatorPub||roomCreatorPubHint),
+    ownerPub:me.isCreator?creatorPubJwk:null,signedTs:Date.now()};
+  if(me.isCreator&&creatorPrivKey){
+    /* estado do criador vai assinado: é a prova que faz o dono
+       temporário devolver a sala (código da sala não basta) */
+    var payload=ownerPayload(me.code,obj.epoch,obj.phase,obj.signedTs,obj.players);
+    signOwnerPayload(payload).then(function(sig){
+      obj.ownerSig=sig;
+      mqttPublish("state",obj,{retain:true,qos:1});
+    });
+  }else{
+    mqttPublish("state",obj,{retain:true,qos:1});
+  }
 }
 function myPosMsg(){return{t:"pos",x:me.x,y:me.y,heading:me.heading,raw:rawHeading,cal:calibrated}}
 function sendToHost(msg){
@@ -1128,6 +1279,7 @@ var guestSyncTimer=null,heartbeatTimer=null,hostWatchTimer=null;
 var hostSeq=0,hostEpoch=1,lastEpoch=0,seenEpochMax=0,lastSeq=0,lastHostId=null,lastStateAt=0,remotePhase="lobby";
 var seenMids={},seenMidOrder=[],outbox=[];
 var checkingIncumbent=false,incumbentTimer=null,hiddenAt=0;
+var incumbentState=null,incumbentHostId=null,returnCheckFromGuest=false;
 function topic(suffix){return "pulso-neon/v4/"+me.code.toLowerCase()+"/"+suffix}
 function sigConnectedCount(){return sigClients.filter(function(c){return c.ready}).length}
 function brokerShort(url){return url.replace("wss://","").replace("/mqtt","")}
@@ -1286,8 +1438,8 @@ function flushOutbox(){
 /* ---------- presença retida ---------- */
 function publishPresence(){
   if(!sigActive||checkingIncumbent)return;
-  mqttPublish("presence/"+me.id,{kind:"presence",name:me.name,role:me.isHost?"host":"guest",online:true},
-    {retain:true,qos:1});
+  mqttPublish("presence/"+me.id,{kind:"presence",name:me.name,role:me.isHost?"host":"guest",
+    creator:!!me.isCreator,ownerPub:me.isCreator?creatorPubJwk:null,online:true},{retain:true,qos:1});
 }
 function clearPresence(){
   mqttPublishRaw("presence/"+me.id,"",{retain:true,qos:1});
@@ -1301,11 +1453,11 @@ function isOnlinePlayer(p){
   return presenceFresh(presenceMap[p.id]);
 }
 function recentlyRemoved(id){return !!(removedIds[id]&&Date.now()-removedIds[id]<600000)}
-function touchPresence(id,name,role,seenAt){
+function touchPresence(id,name,role,seenAt,creator){
   if(!id||id===me.id)return;
   var old=presenceMap[id];
   presenceMap[id]={id:id,name:String(name||(old&&old.name)||"Jogador").slice(0,16),
-    role:role||(old&&old.role)||"guest",ts:seenAt||Date.now(),
+    role:role||(old&&old.role)||"guest",creator:!!(creator||(old&&old.creator)),ts:seenAt||Date.now(),
     seenAt:seenAt||Date.now(),firstSeenAt:(old&&old.firstSeenAt)||seenAt||Date.now()};
   var pl=players[id];
   if(pl){delete pl._offlineSince;pl.offline=false}
@@ -1360,10 +1512,68 @@ function sweepPresence(){
   if(me.isHost){hostBroadcastState();if(phase==="game")checkEnd()}
   else{renderLobby();renderMinimap();updateCalibUi();updateConnStatus()}
 }
+/* ---------- botão voltar do celular ----------
+   Uma entrada "armadilha" no histórico ao entrar no lobby e na
+   partida: apertar voltar cai aqui em vez de fechar o navegador.
+   Na partida, voltar mostra o lobby SEM encerrar o jogo pros outros
+   (dá pra voltar pra partida pelo botão); no lobby, voltar vai pra
+   tela inicial do jogo. Na tela inicial, voltar sai normalmente. */
+try{history.replaceState({pulso:"home"},"")}catch(e){}
+function pushBackTrap(){
+  try{history.pushState({pulso:"trap",phase:phase},"")}catch(e){}
+}
+function applyLobbyActionUi(){
+  var inMatchLobby=backInLobbyDuringGame&&phase==="game";
+  var rb=$("btnReturnGame");if(rb)rb.style.display=inMatchLobby?"block":"none";
+  $("hostTools").style.display=(me.isHost&&!inMatchLobby)?"block":"none";
+  $("btnStart").style.display=(me.isHost&&!inMatchLobby)?"block":"none";
+  $("waitHost").style.display=(!me.isHost&&!inMatchLobby&&phase==="lobby")?"block":"none";
+  if(inMatchLobby)$("statusLobby").textContent="Partida em andamento — você voltou pro lobby sem sair do jogo. Aperta VOLTAR PRA PARTIDA pra continuar, ou o botão voltar de novo pra ir pra tela inicial.";
+  else if($("statusLobby").textContent.indexOf("Partida em andamento")===0)$("statusLobby").textContent="";
+}
+function backFromGameToLobby(){
+  backInLobbyDuringGame=true;
+  $("pauseMenu").classList.remove("on");
+  exitFullscreen();
+  show("lobby");renderLobby();applyLobbyActionUi();updateConnStatus();
+  toast("Você voltou pro lobby — a partida continua. Aperta VOLTAR PRA PARTIDA pra continuar jogando.");
+}
+function leaveToHomeViaBack(){
+  backInLobbyDuringGame=false;
+  persistOnLeave();
+  $("pauseMenu").classList.remove("on");$("end").classList.remove("on");
+  exitFullscreen();
+  leaveRoomCleanup();phase="home";players={};
+  showDiag(false);show("home");refreshDeleteButtons();
+  toast(me.isCreator
+    ?"Você saiu pra tela inicial. Sua sala fixa continua sua: ao voltar, você reassume como dono."
+    :"Você saiu da sala pra tela inicial do jogo.");
+}
+window.addEventListener("popstate",function(){
+  if($("confirmRemove").classList.contains("on")){
+    pendingRemoveId=null;$("confirmRemove").classList.remove("on");pushBackTrap();return;
+  }
+  if($("pauseMenu").classList.contains("on")){
+    $("pauseMenu").classList.remove("on");pushBackTrap();return;
+  }
+  if(phase==="game"&&$("game").classList.contains("on")){backFromGameToLobby();return}
+  if(phase==="end"){resetToLobby(me.isHost);return}
+  if(phase==="lobby"||phase==="game"){leaveToHomeViaBack();return}
+  /* tela inicial: voltar sai do jogo normalmente (consome armadilhas extras) */
+  try{history.back()}catch(e){}
+});
+$("btnReturnGame").addEventListener("click",function(){
+  backInLobbyDuringGame=false;
+  phase="game";
+  enterGame(true);
+  applyLobbyActionUi();
+});
 /* Voltar ao lobby reseta de verdade (dono e convidado): fase, vida,
    pontos, eliminados sem sinal fora. O popup da partida encerrada
    não reabre — endShownFor guarda qual partida já foi mostrada. */
 function resetToLobby(announce){
+  var cameFromGame=$("game").classList.contains("on")||$("end").classList.contains("on");
+  backInLobbyDuringGame=false;
   phase="lobby";stopBots();clearRespawnTimers();aimingBots={};
   pruneOfflineHumans();
   playerList().forEach(function(pl){
@@ -1375,6 +1585,8 @@ function resetToLobby(announce){
   $("end").classList.remove("on");
   var pm=$("pauseMenu");if(pm)pm.classList.remove("on");
   show("lobby");renderLobby();renderHud();calibUiSig="";updateCalibUi();updateConnStatus();
+  applyLobbyActionUi();
+  if(cameFromGame)pushBackTrap();
   if(me.isHost&&announce){
     broadcast({t:"tolobby",matchId:matchId,players:snapshot()});
     hostBroadcastState();
@@ -1397,11 +1609,13 @@ function renderPausePlayers(){
     return '<li><span class="av" style="background:'+safeColor(pl.color)+'">'+esc(pl.name.charAt(0).toUpperCase())+'</span>'+esc(pl.name)
       +(pl.bot?' <span class="tag">TREINO</span>':(!online?' <span class="tag" style="color:#ff7ab8">SEM SINAL</span>':""))
       +(!pl.alive?' <span class="tag" style="color:#ff7ab8">ELIMINADO</span>':"")
-      +'<button type="button" class="rm" data-remove="'+esc(pl.id)+'">REMOVER</button></li>';
+      +((pl.id===creatorIdFor(me.code)&&!me.isCreator)?' <span class="tag">👑 CRIADOR</span>'
+        :'<button type="button" class="rm" data-remove="'+esc(pl.id)+'">REMOVER</button>')+'</li>';
   }).join(""):'<li style="color:#8fa8c9">Nenhum outro participante na sala.</li>';
 }
 function askRemovePlayer(id){
   if(!me.isHost||id===me.id)return;
+  if(id===creatorIdFor(me.code)&&!me.isCreator){toast("Esse é o criador da sala — não dá pra remover.");return}
   var pl=players[id];if(!pl)return;
   pendingRemoveId=id;
   $("confirmRemoveText").textContent="Remover "+pl.name+" da sala? Ele sai na hora e não reentra sozinho.";
@@ -1409,6 +1623,7 @@ function askRemovePlayer(id){
 }
 function removePlayer(id){
   if(!me.isHost||id===me.id)return;
+  if(id===creatorIdFor(me.code)&&!me.isCreator)return;   /* criador nunca é removido */
   var pl=players[id];if(!pl)return;
   var name=pl.name;
   removedIds[id]=Date.now();
@@ -1477,9 +1692,13 @@ function updateConnStatus(){
   el.classList.remove("ok");
   var n=sigConnectedCount();
   if(me.isHost){
-    if(checkingIncumbent)el.textContent="⏳ VOCÊ É O DONO — conferindo se a sala já está aberta… um instante.";
+    if(checkingIncumbent)el.textContent=me.isCreator
+      ?"⏳ VOCÊ É O CRIADOR DA SALA — conferindo se alguém assumiu na sua ausência pra você reassumir… um instante."
+      :"⏳ VOCÊ É O DONO — conferindo se a sala já está aberta… um instante.";
     else if(n>0){
-      el.textContent="✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE — pode mandar o convite e sair pro WhatsApp: quem abrir o link entra no lobby e sincroniza quando você voltar.";
+      el.textContent=me.isCreator
+        ?"✅ VOCÊ É O DONO E A SALA ESTÁ ONLINE — pode mandar o convite e sair pro WhatsApp: quem abrir o link entra no lobby, e se você sair e voltar, reassume a sala automaticamente."
+        :"✅ VOCÊ ESTÁ COMO DONO TEMPORÁRIO E A SALA ESTÁ ONLINE — quando o criador da sala voltar, a sala volta pra ele automaticamente e você volta a ser participante.";
       el.classList.add("ok");
     }
     else el.textContent="⏳ VOCÊ É O DONO — conectando ao servidor da sala… o convite já pode ser mandado: o link é fixo.";
@@ -1498,7 +1717,9 @@ function updateConnStatus(){
 }
 function renderHostLine(){
   var el=$("hostStatusLine");if(!el)return;
-  if(me.isHost)el.textContent="👑 Você é o dono desta sala — quem inicia a partida é você.";
+  if(me.isHost)el.textContent=me.isCreator
+    ?"👑 Você é o dono desta sala (criador) — quem inicia a partida é você. Se sair e voltar, reassume automaticamente."
+    :"👑 Você está como dono temporário — quando o criador voltar, a sala volta pra ele e você volta a ser participante.";
   else{
     var host=players[hostId]||hostPresence();
     el.textContent=host?("👑 Dono da sala: "+host.name+" — aguarda ele iniciar."):"👑 Aguardando o dono da sala voltar…";
@@ -1570,8 +1791,10 @@ document.addEventListener("visibilitychange",function(){
   if(document.visibilityState==="hidden"){hiddenAt=Date.now();return}
   if(phase==="home"||!me.code)return;
   /* dono voltou depois de um tempo fora: antes de publicar estado,
-     confere se outro dono assumiu a sala nesse meio-tempo */
+     confere se outro dono assumiu a sala nesse meio-tempo. Criador
+     reassume; dono temporário devolve se o criador assumiu. */
   if(me.isHost&&hiddenAt&&Date.now()-hiddenAt>20000)startIncumbentCheck(2200);
+  else if(!me.isHost&&(me.isCreator||amRoomCreator()))startCreatorReturnCheck(2200);
   forceReconnect();
 });
 window.addEventListener("pageshow",function(){if(phase!=="home"&&me.code)forceReconnect()});
@@ -1592,6 +1815,7 @@ function startHeartbeat(){
 }
 function watchHost(){
   if(me.isHost||phase==="home"||migrating||!hostId)return;
+  if(me.isCreator||amRoomCreator()){startCreatorReturnCheck(1800);return}
   var hp=hostPresence();
   var hostSeenAt=hp?hp.seenAt:0;
   var lastSign=Math.max(hostSeenAt,lastStateAt,lastHostSignAt);
@@ -1619,11 +1843,14 @@ function cleanupAll(){
   });
   sigClients=[];presenceMap={};outbox=[];seenMids={};seenMidOrder=[];
   guestJoined=false;checkingIncumbent=false;migrating=false;
+  incumbentState=null;incumbentHostId=null;returnCheckFromGuest=false;
+  roomCreatorPub=null;roomCreatorPubHint=null;
   calibrated=false;calibUiSig="";
   lastEpoch=0;seenEpochMax=0;lastSeq=0;lastHostId=null;lastStateAt=0;remotePhase="lobby";
   matchId=null;endShownFor=null;removedIds={};eliminatedInMatch={};lastHostSignAt=0;
 }
 function leaveRoomCleanup(){
+  backInLobbyDuringGame=false;
   /* saída explícita: avisa, limpa presença retida (e o estado, se sou
      dono sem sucessor) e só depois fecha — o convite continua o mesmo */
   if(sigActive&&me.code){
@@ -1692,11 +1919,16 @@ function onMqttMessage(entry,t,payload,retain){
     var isNew=!presenceMap[pid];
     var seenAt=(retain&&pr.ts&&pr.ts<=Date.now())?pr.ts:Date.now();
     presenceMap[pid]={id:pid,name:String(pr.name||"Jogador").slice(0,16),
-      role:pr.role==="host"?"host":"guest",ts:pr.ts||0,seenAt:seenAt,
+      role:pr.role==="host"?"host":"guest",creator:!!pr.creator,ts:pr.ts||0,seenAt:seenAt,
       firstSeenAt:(presenceMap[pid]&&presenceMap[pid].firstSeenAt)||seenAt};
     if(players[pid]){delete players[pid]._offlineSince;players[pid].offline=false}
     if(pr.role==="host"&&pid!==me.id){
-      if(checkingIncumbent&&me.isHost){demoteToGuest(pid);return}
+      if(checkingIncumbent&&me.isHost){
+        if(me.isCreator){incumbentHostId=pid;updateConnStatus();return}  /* criador voltando: coleta e reassume, não vira convidado */
+        demoteToGuest(pid);return;
+      }
+      /* presença do criador sozinha não devolve a sala: a devolução
+         exige o estado/retomada ASSINADOS com a chave dele */
       if(!me.isHost&&!hostId)hostId=pid;
     }
     if(me.isHost&&!checkingIncumbent&&isNew&&pid!==me.id)hostAdoptPresenceGuests();
@@ -1713,17 +1945,50 @@ function onMqttMessage(entry,t,payload,retain){
 }
 function onRoomState(m,retain){
   if(!m||m.from===me.id)return;
+  if(validPubJwk(m.creatorPub)&&!roomCreatorPub&&!roomCreatorPubHint)
+    roomCreatorPubHint=m.creatorPub;   /* verificador propagado: só fixa após prova válida */
+  var fromCreatorId=m.from===creatorIdFor(me.code);
+  if(fromCreatorId&&m.creatorHost){
+    /* quem se diz criador-dono prova com a chave privada dele;
+       convidado que sabe o código não consegue assinar */
+    verifyOwnerProof(m).then(function(ok){
+      if(ok)processRoomState(m,retain);
+      else dlog(diag.stage,"Estado de suposto criador sem assinatura válida ignorado.");
+    });
+    return;
+  }
+  if(fromCreatorId&&!m.creatorHost&&(me.isHost||roomCreatorPub)){
+    return;   /* sem prova, id do criador não manda na sala */
+  }
+  processRoomState(m,retain);
+}
+function processRoomState(m,retain){
   var epoch=Number(m.epoch)||1,seq=Number(m.seq)||0;
+  var fromCreator=m.from===creatorIdFor(me.code);
   if(epoch>seenEpochMax)seenEpochMax=epoch;
-  if(epoch<lastEpoch)return;
+  /* criador já reassumiu mas um dono temporário (versão antiga ou
+     servidor diferente) ainda publica estado com época maior: sobe a
+     época e republica, pra sala inteira seguir o criador */
+  if(me.isHost&&me.isCreator&&!checkingIncumbent&&m.from!==me.id&&epoch>=hostEpoch
+     &&!(retain&&m.ts&&Date.now()-m.ts>PRESENCE_TTL_MS)
+     &&presenceFresh(presenceMap[m.from])&&presenceMap[m.from].role==="host"){
+    hostEpoch=epoch+1;lastEpoch=hostEpoch;lastSeq=0;lastHostId=me.id;
+    publishPresence();
+    broadcastOwnerReturn(m.from);
+    publishRoomState();
+    return;
+  }
+  if(epoch<lastEpoch&&!fromCreator)return;   /* estado do criador sempre vale pra devolução */
   if(epoch===lastEpoch&&m.from===lastHostId&&seq<=lastSeq)return;
-  if(epoch===lastEpoch&&lastHostId&&m.from!==lastHostId&&Date.now()-lastStateAt<30000&&presenceFresh(hostPresence()))return;
+  if(epoch===lastEpoch&&lastHostId&&m.from!==lastHostId&&m.from!==creatorIdFor(me.code)&&Date.now()-lastStateAt<30000&&presenceFresh(hostPresence()))return;
   /* estado RETIDO velho = sala de sessão anterior, dono fantasma:
      não ressuscita jogador eliminado nem reabre "VENCEU". Só registra
      quem era o dono e quando foi o último sinal — se ele não voltar,
      o jogador mais antigo presente assume a sala (watchHost). */
   if(retain&&m.ts&&Date.now()-m.ts>PRESENCE_TTL_MS){
     if(checkingIncumbent&&me.isHost)return;   /* sala antiga vazia: assumo */
+    /* estado velho do dono temporário não derruba o criador presente */
+    if(hostId===creatorIdFor(me.code)&&m.from!==hostId&&presenceFresh(hostPresence()))return;
     if(!me.isHost){
       hostId=m.from;
       if(m.ts>lastHostSignAt)lastHostSignAt=m.ts;
@@ -1736,11 +2001,18 @@ function onRoomState(m,retain){
   lastStateAt=(retain&&m.ts&&m.ts<=Date.now())?m.ts:Date.now();
   if(lastStateAt>lastHostSignAt)lastHostSignAt=lastStateAt;
   if(checkingIncumbent&&me.isHost){
+    if(me.isCreator&&m.from!==me.id){adoptIncumbent(m);return}  /* dono temporário presente: adoto o estado e reassumo no fim da conferência */
     if(presenceFresh(presenceMap[m.from])&&presenceMap[m.from].role==="host"){demoteToGuest(m.from);return}
     /* estado retido sem dono presente = sala antiga vazia: assumo */
     return;
   }
-  if(me.isHost)return;   /* dono confirmado não aceita estado de outro */
+  if(me.isHost){
+    /* criador voltou e publicou estado assinado e fresco: dono
+       temporário devolve a sala */
+    if(!me.isCreator&&m.from===creatorIdFor(me.code)
+       &&m.signedTs&&Math.abs(Date.now()-m.signedTs)<=120000)demoteInterim(m.from);
+    else return;   /* dono confirmado não aceita estado de outro */
+  }
   hostId=m.from;
   touchPresence(m.from,m.hostName,"host",lastStateAt);
   roomName=String(m.roomName||"").slice(0,24);
@@ -1780,8 +2052,45 @@ function onRoomState(m,retain){
   }
   updateConnStatus();
 }
+function processOwnerReturn(m){
+    var wasHost=me.isHost;
+    touchPresence(m.from,m.hostName||(players[m.from]&&players[m.from].name),"host",Date.now(),true);
+    if(wasHost)demoteInterim(m.from,true);
+    hostId=m.from;lastHostId=m.from;lastStateAt=Date.now();lastHostSignAt=Date.now();
+    if(typeof m.epoch==="number"){lastEpoch=m.epoch;lastSeq=0}   /* época do criador vira a referência */
+    roomName=String(m.roomName||roomName||"").slice(0,24);
+    if(m.matchId)matchId=m.matchId;
+    var list=Array.isArray(m.players)?m.players:null;
+    if(list)applySnapshot(list);
+    mergePresenceIntoLobby();
+    var rp=["lobby","game","end"].indexOf(m.phase)>=0?m.phase:phase;
+    if(rp==="game"&&players[me.id]){
+      if(backInLobbyDuringGame){phase="game";show("lobby");renderLobby()}
+      else if(phase!=="game"){phase="game";enterGame(true)}
+    }else if(rp==="end"){
+      var eKey2=m.matchId||matchId||endSignature(list);
+      if(endShownFor!==eKey2){phase="end";showEnd()}
+    }else if(rp==="lobby"){
+      var wasInGame=phase==="game"||phase==="end";
+      phase="lobby";
+      if(wasInGame)resetToLobby(false);else{show("lobby");renderLobby()}
+    }
+    if(!wasHost)toast("👑 "+String(m.hostName||"O dono da sala").slice(0,16)+" voltou e reassumiu a sala!");
+    refreshShare();updateConnStatus();
+}
 function onRoomEvent(m){
-  if(!m||m.from===me.id||me.isHost)return;
+  if(!m||m.from===me.id)return;
+  if(m.t==="ownerreturn"){
+    /* criador voltou e reassumiu: quem era dono temporário devolve a
+       sala e volta a participante, com aviso na tela */
+    if(m.from!==creatorIdFor(me.code)||me.isCreator)return;
+    verifyOwnerProof(m).then(function(ok){
+      if(ok)processOwnerReturn(m);
+      else dlog(diag.stage,"Retomada de suposto criador sem assinatura válida ignorada.");
+    });
+    return;
+  }
+  if(me.isHost)return;
   touchPresence(m.from,players[m.from]&&players[m.from].name,"host");
   if(m.t==="removed"){
     removedIds[m.to]=Date.now();
@@ -1868,19 +2177,25 @@ function createRoom(){
   storeSet("pulsoGuestRoom",null);
   $("codeIn").value="";$("statusHome").textContent="";
   var fixed=fixedRoom();
-  me.name=name;me.isHost=true;me.code=fixed?fixed.code:genCode();
-  me.id="host-"+me.code.toLowerCase();
+  me.name=name;me.isHost=true;me.isCreator=true;me.code=fixed?fixed.code:genCode();
+  me.id=creatorIdFor(me.code);
+  loadPinnedCreatorPub(me.code);
+  incumbentState=null;incumbentHostId=null;returnCheckFromGuest=false;
   hostId=me.id;hostEpoch=Math.max(1,lastEpoch+1);hostSeq=0;
   roomName=($("roomName").value.trim()||(fixed?fixed.roomName:"")||"").slice(0,24);
   saveFixedRoom(false);
   migrating=false;guestJoined=false;myPresenceSince=Date.now();
+  ensureCreatorKeys().then(function(){
+    if(sigActive&&me.isHost&&!checkingIncumbent){publishPresence();publishRoomState()}
+  });
   diag={stage:"abrindo sala",log:[],t0:Date.now(),role:"dono da sala"};
   showDiag(false);
   hostEnterLobby(me.id);
   connectBrokers();
   startHeartbeat();
-  /* se a sala fixa já está aberta com outro dono (sucessor), entro
-     como jogador em vez de brigar pelo estado */
+  /* se a sala fixa já está aberta com um dono temporário (assumiu na
+     minha ausência), adoto o estado dele e REASSUMO como dono —
+     a sala é minha; ele volta a participante com aviso na tela */
   startIncumbentCheck(fixed?2600:1200);
   dlog("abrindo sala","Sala "+me.code+" aberta. Conectando aos servidores da sala (443 primeiro)…");
   updateConnStatus();
@@ -1893,6 +2208,12 @@ function startIncumbentCheck(ms){
   incumbentTimer=setTimeout(function(){
     checkingIncumbent=false;
     if(!me.isHost||!sigActive)return;
+    if(me.isCreator&&(incumbentState||incumbentHostId||returnCheckFromGuest)){
+      var inc=incumbentState;incumbentState=null;returnCheckFromGuest=false;
+      reclaimHost(inc);
+      return;
+    }
+    incumbentState=null;incumbentHostId=null;returnCheckFromGuest=false;
     if(hostEpoch<=seenEpochMax)hostEpoch=seenEpochMax+1;
     dlog(diag.stage,"Sala livre — você é o dono. Publicando presença e estado retidos.");
     publishPresence();
@@ -1908,13 +2229,133 @@ function demoteToGuest(newHostId){
   me.isHost=false;hostId=newHostId;guestJoined=false;
   stopBots();
   $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
-  saveFixedRoom(true);
-  dlog("sala já aberta","Sua sala já está aberta com outro dono — entrando como jogador, mesmo código.");
-  toast("Sua sala já está aberta — entrando como jogador.");
+  applyLobbyActionUi();
+  if(newHostId===creatorIdFor(me.code)){
+    dlog("dono voltou","O criador da sala voltou e reassumiu — você volta a ser participante.");
+    toast("👑 O dono da sala voltou e reassumiu — você volta a ser participante.");
+    if(phase==="game")bigMsg("👑 O DONO VOLTOU — VOCÊ VOLTA A PARTICIPANTE",2800);
+  }else{
+    dlog("sala já aberta","Sua sala já está aberta com outro dono — entrando como jogador, mesmo código.");
+    toast("Sua sala já está aberta — entrando como jogador.");
+  }
   publishPresence();
   sendJoin();
   startGuestSync();
   refreshShare();refreshDeleteButtons();updateConnStatus();
+}
+/* Criador voltando: guarda o estado atual da sala (do dono
+   temporário) pra reassumir sem resetar jogadores, vida nem pontos. */
+function adoptIncumbent(m){
+  incumbentState=m;incumbentHostId=m.from;
+  roomName=String(m.roomName||roomName||"").slice(0,24);
+  if(m.matchId)matchId=m.matchId;
+  remotePhase=["lobby","game","end"].indexOf(m.phase)>=0?m.phase:"lobby";
+  applySnapshot(Array.isArray(m.players)?m.players:[]);
+  if(!players[me.id]){
+    var sp=spawnPos(playerList().length);
+    players[me.id]={id:me.id,name:me.name,x:sp.x,y:sp.y,heading:me.heading,hp:HPMAX,
+      score:0,alive:true,bot:false,color:COLORS[0]};
+    me.x=sp.x;me.y=sp.y;me.hp=HPMAX;me.score=0;me.alive=true;
+  }else{
+    players[me.id].name=me.name;players[me.id].offline=false;
+    delete players[me.id].provisional;delete players[me.id]._offlineSince;
+    me.x=players[me.id].x;me.y=players[me.id].y;
+  }
+  renderLobby();updateConnStatus();
+}
+/* Dono temporário devolve a sala pro criador e volta a participante,
+   sem sair da partida nem perder vida/pontos. */
+function demoteInterim(newHostId){
+  if(!me.isHost){hostId=newHostId;return}
+  me.isHost=false;hostId=newHostId;guestJoined=true;migrating=false;checkingIncumbent=false;
+  stopBots();
+  $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
+  $("btnEndGame").style.display="none";
+  applyLobbyActionUi();
+  publishPresence();
+  sendToHost(myPosMsg());
+  startGuestSync();
+  toast("👑 O dono da sala voltou e reassumiu — você volta a ser participante.");
+  if(phase==="game")bigMsg("👑 O DONO VOLTOU — VOCÊ VOLTA A PARTICIPANTE",2800);
+  if(phase==="lobby")$("statusLobby").textContent="👑 O criador da sala voltou e reassumiu como dono. Você continua na sala como participante.";
+  dlog("dono voltou","O criador reassumiu a sala "+me.code+" — você volta a ser participante.");
+  renderLobby();renderPausePlayers();refreshShare();refreshDeleteButtons();updateConnStatus();
+}
+/* Criador reassume a própria sala: preserva jogadores/partida do
+   estado adotado, avisa todo mundo e volta a publicar o estado. */
+function reclaimHost(incumbent){
+  if(!me.isCreator&&!amRoomCreator())return;
+  me.isCreator=true;
+  var oldHost=incumbent?incumbent.from:incumbentHostId;
+  var targetPhase=incumbent?(["lobby","game","end"].indexOf(incumbent.phase)>=0?incumbent.phase:"lobby"):phase;
+  incumbentState=null;incumbentHostId=null;returnCheckFromGuest=false;
+  checkingIncumbent=false;migrating=false;guestJoined=false;
+  if(guestSyncTimer){clearInterval(guestSyncTimer);guestSyncTimer=null}
+  me.isHost=true;hostId=me.id;
+  hostEpoch=Math.max(lastEpoch,seenEpochMax,hostEpoch)+1;hostSeq=0;
+  lastEpoch=hostEpoch;lastSeq=0;lastHostId=me.id;lastStateAt=Date.now();lastHostSignAt=Date.now();
+  if(!players[me.id]){
+    var sp=spawnPos(playerList().length);
+    players[me.id]={id:me.id,name:me.name,x:me.x||sp.x,y:me.y||sp.y,heading:me.heading,
+      hp:me.hp,score:me.score,alive:me.alive,bot:false,color:COLORS[0]};
+  }else{
+    players[me.id].name=me.name;players[me.id].offline=false;
+    delete players[me.id].provisional;delete players[me.id]._offlineSince;
+  }
+  if(targetPhase==="game"){
+    eliminatedInMatch={};
+    playerList().forEach(function(pl){if(!pl.bot&&!pl.alive)eliminatedInMatch[pl.id]=true});
+  }
+  hostAdoptPresenceGuests();
+  $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
+  $("btnEndGame").style.display="block";
+  if(targetPhase==="lobby"){
+    var needReset=phase==="game"||phase==="end"||$("game").classList.contains("on");
+    phase="lobby";
+    if(needReset)resetToLobby(false);else{show("lobby");renderLobby()}
+  }else if(targetPhase==="game"){
+    var wasGameScreen=$("game").classList.contains("on");
+    phase="game";
+    if(backInLobbyDuringGame){show("lobby");renderLobby()}
+    else if(!wasGameScreen){
+      enterGame(true);
+      if(!document.fullscreenElement)$("enterOverlay").classList.add("on");
+    }
+    startBots();
+  }else{ /* end */
+    var endKey=matchId||endSignature();
+    if(endShownFor===endKey){phase="lobby";resetToLobby(false)}
+    else{phase="end";showEnd()}
+  }
+  applyLobbyActionUi();
+  saveFixedRoom(false);
+  publishPresence();
+  broadcastOwnerReturn(oldHost);
+  publishRoomState();
+  var msg=(oldHost&&oldHost!==me.id)
+    ?"👑 Você voltou e reassumiu sua sala! Quem estava como dono volta a participante."
+    :"👑 Você é o dono da sua sala!";
+  toast(msg);
+  if(phase==="game")bigMsg("👑 VOCÊ REASSUMIU SUA SALA!",2800);
+  if(phase==="lobby")$("statusLobby").textContent=msg;
+  dlog("criador reassumiu","Você reassumiu como dono da sala "+me.code+" (criador).");
+  beep(880,.18);
+  renderLobby();renderHud();renderMinimap();renderPausePlayers();
+  refreshShare();refreshDeleteButtons();updateConnStatus();updateCalibUi();
+}
+/* Criador que estava como participante (ou voltou do segundo plano):
+   confere o estado atual por um instante e reassume. */
+function startCreatorReturnCheck(ms){
+  if(checkingIncumbent||phase==="home"||!me.code)return;
+  if(!me.isCreator&&!amRoomCreator())return;
+  me.isCreator=true;
+  ensureCreatorKeys();
+  returnCheckFromGuest=!me.isHost;
+  incumbentState=null;
+  incumbentHostId=(hostId&&hostId!==me.id)?hostId:null;
+  me.isHost=true;   /* provisório: checkingIncumbent segura a publicação */
+  startIncumbentCheck(ms||2000);
+  updateConnStatus();
 }
 function hostEnterLobby(id){
   me.id=id;players={};
@@ -1924,6 +2365,7 @@ function hostEnterLobby(id){
   phase="lobby";refreshShare();show("lobby");
   $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
   $("statusHome").textContent="";$("statusLobby").textContent="";renderLobby();
+  applyLobbyActionUi();pushBackTrap();
 }
 
 /* ---------- migração de dono ----------
@@ -1938,11 +2380,12 @@ function successorId(){
   if(me.id&&me.id!==hostId&&!cands.some(function(c){return c.id===me.id}))
     cands.push({id:me.id,since:myPresenceSince||Date.now()});
   cands.sort(function(a,b){return a.since-b.since});
-  if(cands.length)return cands[0].id;
+  if(cands.length)return cands[0].id;   /* criador presente reassume pela prova assinada, não pela eleição */
   var humans=playerList().filter(function(pl){return !pl.bot&&pl.id!==hostId&&isOnlinePlayer(pl)});
   return humans.length?humans[0].id:null;
 }
 function becomeHost(oldHostId){
+  me.isCreator=amRoomCreator();
   me.isHost=true;hostId=me.id;migrating=false;checkingIncumbent=false;guestJoined=false;
   hostEpoch=Math.max(lastEpoch,seenEpochMax)+1;hostSeq=0;
   if(oldHostId&&oldHostId!==me.id){delete players[oldHostId];delete presenceMap[oldHostId]}
@@ -1951,26 +2394,39 @@ function becomeHost(oldHostId){
   if(guestSyncTimer){clearInterval(guestSyncTimer);guestSyncTimer=null}
   $("hostTools").style.display="block";$("btnStart").style.display="block";$("waitHost").style.display="none";
   $("btnEndGame").style.display="block";
+  applyLobbyActionUi();
+  if(me.isCreator)saveFixedRoom(false);
   publishPresence();
   hostAdoptPresenceGuests();
   publishRoomState();
   refreshShare();refreshDeleteButtons();updateConnStatus();
-  toast("👑 Você é o novo dono da sala — mesmo código, mesmo link!");
-  bigMsg("VOCÊ É O NOVO DONO DA SALA 👑",2600);
-  dlog("novo dono","Você assumiu como dono da sala "+me.code+".");
+  if(me.isCreator){
+    toast("👑 Você voltou e reassumiu sua sala!");
+    bigMsg("👑 VOCÊ REASSUMIU SUA SALA!",2600);
+    dlog("criador reassumiu","Você reassumiu como dono da sala "+me.code+" (criador).");
+  }else{
+    toast("👑 Você é o dono temporário da sala — mesmo código, mesmo link! Se o criador voltar, a sala volta pra ele.");
+    bigMsg("VOCÊ É O DONO TEMPORÁRIO 👑",2600);
+    dlog("dono temporário","Você assumiu como dono temporário da sala "+me.code+".");
+  }
   if(phase==="game")startBots();
   hostBroadcastState();
 }
 function hostGone(oldHostId,announcedSuccessor){
   if(migrating||me.isHost||phase==="home")return;
+  if(me.isCreator||amRoomCreator()){
+    toast("👑 O dono temporário saiu — você reassume sua sala…");
+    startCreatorReturnCheck(1200);
+    return;
+  }
   migrating=true;
   var succ=announcedSuccessor||successorId();
   if(succ===me.id){
-    toast("O dono saiu. Você é o jogador mais antigo e assume a sala…");
+    toast("O dono saiu. Você é o jogador mais antigo e assume como dono temporário…");
     setTimeout(function(){becomeHost(oldHostId)},600);
   }else if(succ){
     migrating=false;
-    toast("O dono saiu — o jogador mais antigo assume a sala, mesmo link. Aguardando sincronizar…");
+    toast("O dono saiu — o jogador mais antigo assume como dono temporário, mesmo link. Aguardando sincronizar…");
     dlog("novo dono","Aguardando o novo dono ("+succ+") publicar o estado da sala…");
     lastStateAt=Date.now();   /* dá tempo pro novo dono assumir */
   }else{
@@ -1986,7 +2442,14 @@ function sendJoin(){
 function startGuestSync(){
   if(guestSyncTimer)clearInterval(guestSyncTimer);
   guestSyncTimer=setInterval(function(){
-    if(me.isHost||guestJoined||phase==="home")return;
+    if(me.isHost||phase==="home")return;
+    if(me.isCreator||amRoomCreator()){
+      /* criador como participante não fica: reassume a própria sala */
+      if(sigConnectedCount()>0&&(guestJoined||presenceFresh(hostPresence())||Date.now()-myPresenceSince>8000))
+        startCreatorReturnCheck(1800);
+      return;
+    }
+    if(guestJoined)return;
     publishPresence();
     sendJoin();
     updateConnStatus();
@@ -1996,9 +2459,16 @@ function joinRoom(keepId){
   var name=requireName();if(!name)return;
   var code=$("codeIn").value.trim().toUpperCase();
   if(code.length!==6){$("statusHome").textContent="O código tem 6 caracteres. Confere aí.";return}
+  var fixedOwn=fixedRoom();
+  if(fixedOwn&&fixedOwn.code===code&&(!fixedOwn.ownerId||fixedOwn.ownerId===creatorIdFor(code))){
+    /* é a MINHA sala fixa: entro como criador e reassumo, não como convidado */
+    createRoom();
+    return;
+  }
   var prevGuest=storeGet("pulsoGuestRoom");
   cleanupAll();
-  me.name=name;me.isHost=false;me.code=code;
+  me.name=name;me.isHost=false;me.isCreator=false;me.code=code;
+  loadPinnedCreatorPub(code);
   if(keepId&&me.id&&me.id!=="host-"+code.toLowerCase()){/* mantém o id */}
   else if(prevGuest&&prevGuest.code===code&&prevGuest.id)me.id=prevGuest.id;
   else me.id="g"+Math.random().toString(36).slice(2,10);
@@ -2017,6 +2487,7 @@ function joinRoom(keepId){
   $("hostTools").style.display="none";$("btnStart").style.display="none";$("waitHost").style.display="block";
   $("statusHome").textContent="";$("statusLobby").textContent="";
   renderLobby();
+  applyLobbyActionUi();pushBackTrap();
   connectBrokers();
   startHeartbeat();
   startGuestSync();
@@ -2029,7 +2500,7 @@ function joinRoom(keepId){
 $("btnCreate").addEventListener("click",createRoom);
 $("btnJoin").addEventListener("click",function(){joinRoom(false)});
 $("btnLeave").addEventListener("click",function(){
-  if(me.isHost)saveFixedRoom(true);else storeSet("pulsoGuestRoom",null);
+  persistOnLeave();
   leaveRoomCleanup();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
 });
 $("btnDeleteRoom").addEventListener("click",deleteFixedRoom);
@@ -2072,13 +2543,14 @@ function renderLobby(){
   $("plist").innerHTML=list.map(function(pl){
     var online=isOnlinePlayer(pl);
     var tags="";
-    if(pl.id===hostId)tags+='<span class="tag">👑 DONO DA SALA</span>';
+    if(pl.id===hostId)tags+='<span class="tag">👑 '+(pl.id===creatorIdFor(me.code)?"DONO DA SALA (CRIADOR)":"DONO TEMPORÁRIO")+'</span>';
+    else if(pl.id===creatorIdFor(me.code)&&!pl.bot)tags+='<span class="tag">👑 CRIADOR</span>';
     else if(pl.bot)tags+='<span class="tag">TREINO</span>';
     else if(pl.provisional&&online)tags+='<span class="tag">ENTRANDO…</span>';
     if(!pl.bot&&pl.id!==me.id&&!online)tags+='<span class="tag" style="color:#ff7ab8">SEM SINAL</span>';
     if(!pl.alive)tags+='<span class="tag" style="color:#ff7ab8">ELIMINADO</span>';
     if(online&&(pl.cal||(pl.id===me.id&&calibrated)))tags+='<span class="tag" style="color:#ff7ab8">🎯 CALIBRADO</span>';
-    var rm=(me.isHost&&pl.id!==me.id)
+    var rm=(me.isHost&&pl.id!==me.id&&!(pl.id===creatorIdFor(me.code)&&!me.isCreator))
       ?'<button type="button" class="rm" data-remove="'+esc(pl.id)+'">REMOVER</button>':"";
     return '<li><span class="av" style="background:'+safeColor(pl.color)+'">'+esc(pl.name.charAt(0).toUpperCase())+'</span>'+esc(pl.name)+
       (pl.id===me.id?' <span style="color:#8fa8c9">(você)</span>':'')+tags+rm+'</li>';
@@ -2425,7 +2897,7 @@ $("btnFullscreen").addEventListener("click",function(){
 $("btnQuitGame").addEventListener("click",function(){
   $("pauseMenu").classList.remove("on");
   exitFullscreen();
-  if(me.isHost)saveFixedRoom(true);else storeSet("pulsoGuestRoom",null);
+  persistOnLeave();
   leaveRoomCleanup();phase="home";players={};showDiag(false);show("home");refreshDeleteButtons();
 });
 $("btnEnterGame").addEventListener("click",function(){
@@ -2435,7 +2907,11 @@ $("btnEnterGame").addEventListener("click",function(){
   enableCompass();
 });
 function enterGame(skipCam){
+  var wasGameScreen=$("game").classList.contains("on");
+  backInLobbyDuringGame=false;
   show("game");$("end").classList.remove("on");
+  if(!wasGameScreen)pushBackTrap();
+  applyLobbyActionUi();
   lastShot=0;reloading=false;updateFireBtn();renderBots();
   $("btnEndGame").style.display=me.isHost?"block":"none";
   renderHud();renderMinimap();buildCompass();updateCompass();renderBots();
@@ -2678,6 +3154,7 @@ function showEnd(){
     return "<li><span>"+(i+1)+"º "+esc(pl.name)+note+"</span><span>"+pl.score+" pts</span></li>";
   }).join("");
   $("btnRematch").style.display=me.isHost?"block":"none";
+  applyLobbyActionUi();
   if(endShownFor===key)return;   /* já mostrou esta partida: não reabre nem apita de novo */
   endShownFor=key;
   $("end").classList.add("on");
@@ -2793,6 +3270,16 @@ $("btnDiag").addEventListener("click",function(){
   refreshDeleteButtons();
   var m=location.search.match(/[?&]sala=([A-Za-z0-9]{6})/);
   var fixed=fixedRoom();
+  if(m&&fixed&&m[1].toUpperCase()===fixed.code){
+    /* abri o link da MINHA sala fixa: volto como criador e reassumo,
+       mesmo se alguém assumiu como dono temporário na minha ausência */
+    $("nome").value=fixed.name||"";
+    $("roomName").value=fixed.roomName||"";
+    if(fixed.name){createRoom();return}
+    $("statusHome").textContent="É a tua sala fixa ("+fixed.code+")! Põe teu nome e aperta CRIAR / ABRIR MINHA SALA pra reassumir como dono.";
+    $("nome").focus();
+    return;
+  }
   if(m&&(!fixed||m[1].toUpperCase()!==fixed.code)){
     /* convite de outra sala tem prioridade sobre reabrir a minha.
        O link é só ?sala=CODIGO (links antigos com &dono= também abrem). */
