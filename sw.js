@@ -1,4 +1,4 @@
-/* Pulso Neon — service worker (v20dez-16)
+/* Pulso Neon — service worker (v20dez-18)
    PUBLICAÇÃO (GitHub Pages /pulso-neon/): este arquivo vai na RAIZ
    do site como "sw.js", ao lado do index.html, junto de
    manifest.webmanifest, icon-192.png, icon-512.png,
@@ -8,12 +8,12 @@
    Estratégia: rede primeiro (o jogo atualiza sempre no mesmo link,
    nada de versão velha presa no cache), cache só como reserva
    offline da tela inicial e dos ícones. */
-var CACHE = "pulso-neon-v20dez-16";
+var CACHE = "pulso-neon-v20dez-18";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png", "./assets/manifest.webmanifest",
   "./assets/icon-192.png", "./assets/icon-512.png",
-  "./assets/icon-maskable-512.png", "./assets/apple-touch-icon.png", "./assets/tiro.mp3"];
+  "./assets/icon-maskable-512.png", "./assets/apple-touch-icon.png", "./assets/tiro.mp3", "./tiro.mp3"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -53,7 +53,9 @@ self.addEventListener("fetch", function (e) {
       return res;
     }).catch(function () {
       return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-        return hit || caches.match("./index.html");
+        if (hit) return hit;
+        if (req.mode === "navigate") return caches.match("./index.html");
+        return new Response("", { status: 504, statusText: "offline" });
       });
     })
   );
