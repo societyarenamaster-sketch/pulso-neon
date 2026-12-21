@@ -656,6 +656,104 @@
   .botEdge .arr{font-size:22px}
   @media (orientation:landscape){#minimap{width:122px;height:152px;bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
   body.force-landscape #minimap{width:122px;height:152px;bottom:112px}
+
+  /* ---------- v21dez-32: lobby numa tela só + modo ONLINE x COM ROBÔ ----------
+     Print do Brian (v31, em pé): seletores cortando texto e a seção
+     GPS cortada pela metade. Rótulos curtos, grade compacta e a
+     seção de posição inteira visível em pé e deitado. */
+  .modeRow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .modeBtn{background:#131d42;color:#8fa8c9;border:2px solid #2a3c7d;border-radius:12px;padding:10px 6px;font-weight:800;font-size:15px;min-height:44px}
+  .modeBtn.sel{background:#00e5ff;color:#04222b;border-color:#00e5ff}
+  .modeBtn.sel.robot{background:#ff2d95;color:#fff;border-color:#ff2d95}
+  #modeHint{font-size:12.5px;line-height:1.35;color:#cfe6ff;margin:6px 0 0;text-align:center}
+  .botBtnRow{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:6px}
+  .botBtnRow .btn{margin-top:0!important}
+  #btnBotRemove{background:#3a0f2b;color:#ffb3d9;border:2px solid #ff2d95;border-radius:12px;padding:8px 10px;font-weight:800;font-size:13px;min-height:42px}
+  #hostTools label{display:block!important;font-size:11px;margin:0 0 2px;color:#8fa8c9}
+  #hostTools select{width:100%;min-width:0;padding:6px 22px 6px 8px;font-size:14.5px;min-height:40px;text-overflow:ellipsis}
+  #hostTools .row,#hostTools .teamRow{gap:6px;margin-top:6px}
+  #hostTools .row>div,#hostTools .teamRow>div{min-width:0}
+  #btnBot{padding:9px 8px;font-size:13.5px;min-height:42px;white-space:normal;line-height:1.25}
+  #lobby.on{align-content:start;gap:5px;padding-top:8px}
+  #lobbyTitle{font-size:17px}
+  .codebox{padding:7px 10px}
+  .codebox .code{font-size:25px;letter-spacing:6px}
+  .codebox .btn{padding:7px;font-size:14px;min-height:40px}
+  #connStatus{padding:5px 9px;font-size:12.5px}
+  #playersCard,#calibCard,#mapCard{padding:8px 10px}
+  #playersCard>label,#mapCard>label{font-size:12px;margin-bottom:2px}
+  .plist{max-height:76px}
+  .plist li{padding:3px 2px;font-size:14.5px}
+  .plist .av{width:26px;height:26px}
+  #btnCalibrateLobby{padding:9px 6px;font-size:13.5px;min-height:42px;white-space:normal;line-height:1.25}
+  #calibStatus{display:none!important}
+  #mapCard .mapwrap{flex:none;height:58px;min-height:0}
+  #mapCard .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  #mapCard .btn{padding:7px 4px;font-size:12.5px;min-height:40px;white-space:normal;line-height:1.2;margin-top:6px}
+  #mapCard .row .btn{margin-top:0}
+  #btnStart,#btnReturnGame{padding:11px;font-size:17px;min-height:48px}
+  #btnLeave,#btnDeleteRoom{padding:8px 4px;font-size:13px;min-height:42px;white-space:normal;line-height:1.2}
+  #statusLobby{font-size:13px;line-height:1.3}
+  @media (orientation:portrait) and (max-height:760px){
+    #mapCard .mapwrap{height:42px}
+    .plist{max-height:40px}
+    .modeBtn{min-height:40px;padding:8px 4px;font-size:14px}
+    #modeHint{display:none}
+    #hostTools select{min-height:37px}
+    #btnBot,#btnBotRemove{min-height:39px}
+    .codebox .code{font-size:23px}
+  }
+  @media (orientation:landscape){
+    #lobby.on{gap:6px;padding-top:6px}
+    #mapCard .mapwrap{flex:1;height:auto;min-height:54px}
+    .plist{max-height:none}
+    .modeBtn{min-height:40px;padding:8px 4px;font-size:14px}
+    #modeHint{font-size:11.5px}
+    #hostTools select{min-height:37px;font-size:13.5px}
+    #btnBot,#btnBotRemove{min-height:39px}
+    #btnCalibrateLobby{min-height:40px}
+    #mapCard .btn{min-height:37px}
+    #btnStart,#btnReturnGame{min-height:44px;padding:9px}
+    #btnLeave,#btnDeleteRoom{min-height:40px}
+  }
+
+  /* v21dez-32b: a linha do mapa absorve a falta de altura (o
+     desenho encolhe, os botões GPS/casa nunca cortam) */
+  #lobby.on{height:100dvh;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto auto}
+  #mapCard{min-height:0}
+  #mapCard .mapwrap{flex:1 1 auto;height:auto;min-height:0}
+  #mapCard>label,#mapCard .row{flex:none}
+  #playersCard{min-height:0}
+  @media (orientation:portrait) and (max-height:820px){
+    .codebox .code{font-size:22px}
+    .codebox .btn{min-height:37px;padding:6px}
+    #connStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .plist{max-height:34px}
+    .modeBtn{min-height:38px}
+    #modeHint{display:none}
+    #hostTools select{min-height:36px}
+    #btnBot,#btnBotRemove{min-height:38px}
+    #btnCalibrateLobby{min-height:40px}
+    #mapCard .btn{min-height:37px}
+    #btnStart,#btnReturnGame{min-height:45px}
+    #btnLeave,#btnDeleteRoom{min-height:39px}
+  }
+  @media (orientation:portrait) and (max-height:700px){
+    #mapCard .row{grid-template-columns:repeat(4,1fr)}
+    #mapCard .btn{font-size:11px;padding:5px 2px}
+    #lobbyTitle{font-size:15px}
+    #statusLobby{font-size:12px}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    #modeHint{display:none}
+    .plist{max-height:44px}
+    #hostTools label{font-size:10px}
+  }
+
+  @media (orientation:portrait) and (max-height:700px){
+    #connStatus{display:none}
+    #hostTools label{display:none!important}
+  }
 </style>
 </head>
 <body>
@@ -666,7 +764,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-31</span>
+    <span class="versionStamp">VERSÃO v21dez-32</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -781,7 +879,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-31</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-32</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -801,6 +899,12 @@
     <label>Jogadores (<span id="pcount">1</span>/12)</label>
     <ul class="plist" id="plist"></ul>
     <div id="hostTools" style="display:none">
+      <div class="modeRow" role="group" aria-label="Modo de jogo">
+        <button type="button" class="modeBtn" id="btnModeOnline">🌐 ONLINE</button>
+        <button type="button" class="modeBtn robot" id="btnModeRobot">🤖 COM ROBÔ</button>
+      </div>
+      <p id="modeHint"></p>
+      <div id="robotFields">
       <div class="row mt">
         <div>
           <label for="botDiff">Dificuldade</label>
@@ -821,23 +925,23 @@
       </div>
       <div class="teamRow">
         <div>
-          <label for="teamSize">Equipe (cada lado)</label>
+          <label for="teamSize">Equipe</label>
           <select id="teamSize">
-            <option value="1">1 · clássico solo</option>
-            <option value="3" selected>3 x 3 (você + 2 aliados)</option>
-            <option value="4">4 x 4 (você + 3 aliados)</option>
-            <option value="5">5 x 5 (você + 4 aliados)</option>
+            <option value="1">1 · solo</option>
+            <option value="3" selected>3 x 3</option>
+            <option value="4">4 x 4</option>
+            <option value="5">5 x 5</option>
           </select>
         </div>
         <div>
-          <label for="teamBase">Sua base</label>
+          <label for="teamBase">Base: você</label>
           <select id="teamBase">
-            <option value="quintal" selected>Quintal (inimigo na Garagem)</option>
-            <option value="garagem">Garagem (inimigo no Quintal)</option>
+            <option value="quintal" selected>Quintal</option>
+            <option value="garagem">Garagem</option>
           </select>
         </div>
         <div>
-          <label for="teamColorAlly">Cor da sua equipe</label>
+          <label for="teamColorAlly">Sua cor</label>
           <select id="teamColorAlly">
             <option value="cinza" selected>Cinza</option>
             <option value="preta">Preta</option>
@@ -847,7 +951,7 @@
           </select>
         </div>
         <div>
-          <label for="teamColorEnemy">Cor da equipe inimiga</label>
+          <label for="teamColorEnemy">Cor inimiga</label>
           <select id="teamColorEnemy">
             <option value="preta" selected>Preta</option>
             <option value="cinza">Cinza</option>
@@ -858,7 +962,11 @@
           </select>
         </div>
       </div>
-      <button class="btn btn-ghost mt" id="btnBot">+ EQUIPES NO MAPA DA CASA</button>
+      <div class="botBtnRow">
+        <button class="btn btn-ghost mt" id="btnBot">+ EQUIPES NO MAPA DA CASA</button>
+        <button type="button" id="btnBotRemove" style="display:none">✕ DESMARCAR</button>
+      </div>
+      </div>
       <p class="hint" style="margin-top:8px">🏠 <b>Mapa da casa</b> (Garagem, Sala, Quarto, Banheiro, Quarto, Cozinha, Quintal): os humanoides nascem na <b>base de cada equipe</b>, andam pelo <b>corredor e pelas portas</b> sem atravessar parede, e atrás de parede <b>não aparecem nem acertam</b> — tem que arrodiar. Quem morre <b>renasce na base da equipe</b>. <b>Tiro em aliado não causa dano.</b> É uma simulação sobre a câmera com a planta desenhada: a posição é <b>aproximada</b> (GPS dentro de casa erra metros) — calibra onde você está no botão do mapa, aqui embaixo.</p>
     </div>
   </div>
@@ -871,14 +979,16 @@
   </div>
 
   <div class="card" id="mapCard">
-    <label>Sua posição — GPS automático</label>
+    <label>Sua posição — GPS / mapa da casa</label>
     <div class="mapwrap" id="lobbyMap"></div>
     <div class="row mt">
       <button class="btn btn-ghost" id="btnGps">📍 GPS AUTOMÁTICO</button>
       <button class="btn btn-ghost" id="btnCompass">ATIVAR BÚSSOLA</button>
     </div>
-    <button class="btn btn-ghost mt" id="btnMapRooms" type="button">🗺 MAPEAR CÔMODOS · PONTOS DE NASCIMENTO</button>
-    <button class="btn btn-ghost mt" id="btnHouseCalib" type="button">🏠 MAPA DA CASA · ONDE ESTOU</button>
+    <div class="row">
+      <button class="btn btn-ghost" id="btnMapRooms" type="button">🗺 MAPEAR CÔMODOS</button>
+      <button class="btn btn-ghost" id="btnHouseCalib" type="button">🏠 MAPA DA CASA · ONDE ESTOU</button>
+    </div>
     <p class="hint" id="lobbyHint" style="margin-top:10px">O GPS detecta sua posição sozinho — não precisa marcar nada no mapa. Na partida o radar mostra o oponente pela posição do GPS dele, com distância. Humano só acerta se a câmera detectar a pessoa: mira rosa 🎯 ALVO = tiro que acerta.</p>
   </div>
 
@@ -1137,7 +1247,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-31</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-32</span></p>
   </div>
 </div>
 
@@ -2380,7 +2490,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-31</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-32</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -2669,7 +2779,7 @@ function aimCandidate(shooter,heading,raw,grace,pitch,seen){
        (raio da mira + deslocamento da figura) — baixar/levantar
        demais ainda erra, mas mira sobre a cara nunca erra */
     if(t.bot&&(t.model==="humanoide"||t.model==="robo")&&typeof pitch==="number"&&isFinite(pitch)){
-      var ga=groundAngles(dist),marg=9+(grace||0);   /* v21dez-31: folga vertical maior p/ acerto longe/cabeça na quina */
+      var ga=groundAngles(dist),marg=9+(grace||0);   /* v21dez-32: folga vertical maior p/ acerto longe/cabeça na quina */
       if(pitch<ga.head-marg||pitch>ga.feet+marg)return;
     }
     var diff=dist<0.04?(t.bot?0:null):angDiff(heading,angleTo(shooter,t));
@@ -3427,12 +3537,44 @@ try{history.replaceState({pulso:"home"},"")}catch(e){}
 function pushBackTrap(){
   try{history.pushState({pulso:"trap",phase:phase},"")}catch(e){}
 }
+/* v21dez-32: modo claro ONLINE x COM ROBÔ (pedido do Brian: tava
+   tudo misturado e não dava pra desmarcar as equipes). */
+var lobbyMode=(storeGet("pulsoLobbyMode")==="robo")?"robo":"online";
+function botsInRoom(){return playerList().filter(function(p){return p.bot})}
+function applyModeUi(){
+  if(botsInRoom().length)lobbyMode="robo";
+  var on=lobbyMode==="online";
+  var bo=$("btnModeOnline"),br=$("btnModeRobot");
+  if(bo)bo.classList.toggle("sel",on);
+  if(br)br.classList.toggle("sel",!on);
+  var rf=$("robotFields");if(rf)rf.style.display=on?"none":"block";
+  var mh=$("modeHint");
+  if(mh)mh.textContent=on
+    ?"Contra pessoas: manda o convite da sala. O INICIAR libera com outro jogador online."
+    :"Treino com humanoides: escolhe e toca no botão pra adicionar. ✕ DESMARCAR tira tudo.";
+  var bots=botsInRoom(),size=Number(($("teamSize")||{}).value)||1;
+  var bb=$("btnBot");
+  if(bb)bb.textContent=bots.length
+    ?(size<=1?"↻ TROCAR PRO ROBÔ SOLO":"↻ ATUALIZAR EQUIPES "+size+" x "+size)
+    :(size<=1?"+ ROBÔ SOLO (1 HUMANOIDE)":"+ EQUIPES "+size+" x "+size+" NO MAPA DA CASA");
+  var rm=$("btnBotRemove");if(rm)rm.style.display=bots.length?"block":"none";
+}
+function setLobbyMode(m){
+  lobbyMode=m;storeSet("pulsoLobbyMode",m);
+  if(m==="online"&&botsInRoom().length){
+    botsInRoom().forEach(function(p){delete players[p.id]});
+    hostBroadcastState();renderLobby();
+    toast("Modo ONLINE: robôs/equipes desmarcados. Manda o convite da sala!");
+  }
+  applyModeUi();
+}
 function applyLobbyActionUi(){
   var inMatchLobby=backInLobbyDuringGame&&phase==="game";
   var rb=$("btnReturnGame");if(rb)rb.style.display=inMatchLobby?"block":"none";
   $("hostTools").style.display=(me.isHost&&!inMatchLobby)?"block":"none";
   $("btnStart").style.display=(me.isHost&&!inMatchLobby)?"block":"none";
   $("waitHost").style.display=(!me.isHost&&!inMatchLobby&&phase==="lobby")?"block":"none";
+  applyModeUi();
   if(inMatchLobby)$("statusLobby").textContent="Partida em andamento — aperta VOLTAR PRA PARTIDA pra continuar.";
   else if($("statusLobby").textContent.indexOf("Partida em andamento")===0)$("statusLobby").textContent="";
 }
@@ -4434,7 +4576,9 @@ $("btnDeleteRoomHome").addEventListener("click",deleteFixedRoom);
 $("btnStart").addEventListener("click",function(){
   sweepPresence();
   if(playerList().filter(function(pl){return pl.bot||pl.id===me.id||isOnlinePlayer(pl)}).length<2){
-    $("statusLobby").textContent="Precisa de 2 jogadores online ou um robô de treino.";
+    $("statusLobby").textContent=lobbyMode==="online"
+      ?"Modo ONLINE: precisa de outro jogador na sala — manda o convite (COPIAR LINK/WHATSAPP). Pra treinar sozinho, toca 🤖 COM ROBÔ."
+      :"Modo COM ROBÔ: toca no botão de adicionar robô/equipes antes de iniciar.";
     renderLobby();return;
   }
   /* v21dez-30: modo casa sem calibração confirmada nesta sessão =
@@ -4452,6 +4596,16 @@ $("btnStart").addEventListener("click",function(){
   startGame();
 });
 var BOT_MODELS={humanoide:"Humanoide",robo:"Robô",drone:"Drone"};
+$("btnModeOnline").addEventListener("click",function(){if(me.isHost)setLobbyMode("online")});
+$("btnModeRobot").addEventListener("click",function(){if(me.isHost)setLobbyMode("robo")});
+$("teamSize").addEventListener("change",applyModeUi);
+$("btnBotRemove").addEventListener("click",function(){
+  if(!me.isHost)return;
+  botsInRoom().forEach(function(p){delete players[p.id]});
+  $("teamSize").value="1";
+  hostBroadcastState();renderLobby();applyModeUi();
+  toast("Equipes desmarcadas — voltou pro treino solo. Toca + ROBÔ SOLO pra 1 humanoide, ou 🌐 ONLINE pra jogar contra pessoas.");
+});
 $("btnBot").addEventListener("click",function(){
   if(!me.isHost)return;
   var model=$("botModel").value,diff=$("botDiff").value;
@@ -4463,7 +4617,7 @@ $("btnBot").addEventListener("click",function(){
     if(humans>=MAXP)return;
     var sp=spawnPos(humans),id="bot-"+Date.now();
     players[id]={id:id,name:BOT_MODELS[model]+" 1",x:sp.x,y:sp.y,heading:0,hp:HPMAX,score:0,alive:true,bot:true,model:model,diff:diff,hidden:false,color:COLORS[humans%COLORS.length]};
-    placeBotsInFront();hostBroadcastState();
+    placeBotsInFront();hostBroadcastState();renderLobby();applyModeUi();
     toast(BOT_MODELS[model]+" ("+diff+") entrou no treino clássico!");
     return;
   }
@@ -4486,7 +4640,7 @@ $("btnBot").addEventListener("click",function(){
       hp:HPMAX,score:0,alive:true,bot:true,model:model,diff:diff,hidden:false,
       color:TEAM_COLORS[enemyColor].dot,team:"inimigo",base:enemyBase,teamColor:enemyColor};
   }
-  placeBotsInFront();hostBroadcastState();
+  placeBotsInFront();hostBroadcastState();renderLobby();applyModeUi();
   toast("🏠 Equipes na casa: você + "+(size-1)+" "+TEAM_COLORS[allyColor].name.toLowerCase()+
     " ("+(myBase==="quintal"?"Quintal":"Garagem")+") x "+size+" "+TEAM_COLORS[enemyColor].name.toLowerCase()+
     " ("+(enemyBase==="quintal"?"Quintal":"Garagem")+"). Calibra onde você está no 🏠 MAPA DA CASA.");
@@ -4655,6 +4809,7 @@ function renderLobby(){
       (pl.id===me.id?' <span style="color:#8fa8c9">(você)</span>':'')+tags+rm+'</li>';
   }).join("");
   drawMap($("lobbyMap"),true);
+  applyModeUi();
   renderHostLine();renderPausePlayers();
   updateCalibUi();
 }
@@ -4964,11 +5119,11 @@ function ensurePersonDetection(){
 }
 function startPersonLoop(){
   if(personTimer)return;
-  personTimer=setInterval(personTick,180);   /* v21dez-31: detecção mais rápida */
+  personTimer=setInterval(personTick,180);   /* v21dez-32: detecção mais rápida */
 }
 function zoneFromRel(relX,relY,partial){
   var edge=(relX<0.18||relX>0.82);   /* borda do corpo = membro/raspão */
-  /* v21dez-31: caixa pequena = só cabeça/ombro aparecendo na quina:
+  /* v21dez-32: caixa pequena = só cabeça/ombro aparecendo na quina:
      mira sobre ela é CABEÇA (1 tiro), não tronco. */
   if(partial)return(relX<0.08||relX>0.92)?"cabeca_raspao":"cabeca";
   if(relY<0.16)return(edge||relY<0.045)?"cabeca_raspao":"cabeca";
@@ -4978,7 +5133,7 @@ function zoneFromRel(relX,relY,partial){
 function freshPersonSeen(){
   if(!personDet||!personDet.onBody)return null;
   var age=Date.now()-personDet.at;
-  if(age>1500)return null;   /* v21dez-31: persistência curta — modelo falha frame sim, frame não */
+  if(age>1500)return null;   /* v21dez-32: persistência curta — modelo falha frame sim, frame não */
   return{onBody:true,zone:personDet.zone,age:age,score:personDet.score,distM:(typeof personDet.distM==="number")?personDet.distM:null};
 }
 function personSeenState(){
@@ -5014,7 +5169,7 @@ function personTick(){
   var video=$("cam");
   if(!video||!video.videoWidth||video.readyState<2){renderPersonBox();return}
   personBusy=true;
-  personModel.detect(video,5,0.30).then(function(preds){   /* v21dez-31: limiar menor p/ pessoa parcial/longe; filtro abaixo segura ruído */
+  personModel.detect(video,5,0.30).then(function(preds){   /* v21dez-32: limiar menor p/ pessoa parcial/longe; filtro abaixo segura ruído */
     var gameEl=$("game");
     var viewW=gameEl.clientWidth||window.innerWidth;
     var viewH=gameEl.clientHeight||window.innerHeight;
@@ -5028,7 +5183,7 @@ function personTick(){
       var bx=(offX+pr.bbox[0]*scale)/viewW,by=(offY+pr.bbox[1]*scale)/viewH;
       var bw=pr.bbox[2]*scale/viewW,bh=pr.bbox[3]*scale/viewH;
       var relX=(cx-bx)/bw,relY=(cy-by)/bh;
-      /* v21dez-31: cabeça na quina a 4-5 m é caixa pequena; não
+      /* v21dez-32: cabeça na quina a 4-5 m é caixa pequena; não
          descartar quando a mira está sobre/perto dela. Ruído longe
          do centro e confiança baixa continua fora. */
       var nearCross=(relX>=-0.35&&relX<=1.35&&relY>=-0.35&&relY<=1.35);
@@ -5052,7 +5207,7 @@ function personTick(){
       if(!best||(cand.onBody&&!best.onBody)||
          (cand.onBody===best.onBody&&cand.centerDist<best.centerDist))best=cand;
     });
-    /* v21dez-31: se este frame não viu mas o anterior (<=1,4 s)
+    /* v21dez-32: se este frame não viu mas o anterior (<=1,4 s)
        estava com a mira no corpo, mantém — detecção intermitente
        não pode virar "NÃO VIU" com a pessoa na frente. */
     if(!best&&personDet&&personDet.onBody&&Date.now()-personDet.at<=1400){
@@ -5472,7 +5627,7 @@ function renderMinimap(){
     var x=Math.min(93,Math.max(7,50+right/R*50));
     var y=Math.min(93,Math.max(7,50-forward/R*50));
     var unrel=it.gps&&!it.p.bot&&gpsDirUnreliable({dist:it.dist},myGps?myGps.acc:null,it.p.acc);
-    if(unrel){x=50;y=50}   /* v21dez-31: perto, sem direção falsa no radar */
+    if(unrel){x=50;y=50}   /* v21dez-32: perto, sem direção falsa no radar */
     html+='<div class="mapdot'+(it.p.bot?"":" opp")+'" style="left:'+x+'%;top:'+y+'%;background:'+safeColor(it.p.color)+';opacity:'+(it.p.alive?1:.3)+'">'+esc(it.p.name.charAt(0).toUpperCase())+'</div>';
     var lx=Math.min(76,Math.max(24,x));
     var top=y<76?("calc("+y+"% + 13px)"):("calc("+y+"% - 31px)");
