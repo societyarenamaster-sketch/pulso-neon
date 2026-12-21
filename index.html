@@ -191,14 +191,34 @@
   #aimWarn .bar{height:8px;background:#0008;border-radius:5px;margin-top:8px;overflow:hidden}
   #aimWarn .bar i{display:block;height:100%;background:#ff0033;width:0%}
   #msg{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-family:Orbitron,sans-serif;font-weight:800;font-size:24px;text-align:center;color:#fff;text-shadow:0 0 16px #00e5ff,0 2px 6px #000;z-index:7;pointer-events:none;opacity:0;transition:opacity .2s;width:92vw}
-  #dmg{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 40%,#ff003388 100%);opacity:0;pointer-events:none;z-index:8}
-  #dmg.go{animation:dmg .55s ease-out}
+  /* v21dez-33: dano avermelha FORTE (pedido do Brian) — vinheta
+     vermelha clara a cada acerto, pico proporcional ao dano via
+     --dmgPeak, centro livre pra mira continuar jogável */
+  #dmg{position:absolute;inset:0;background:radial-gradient(ellipse,transparent 30%,#ff001499 62%,#c4001add 100%);opacity:0;pointer-events:none;z-index:8}
+  #dmg.go{animation:dmg .7s ease-out}
   /* v20dez-22: tiro na perna = tela vermelha forte e demorada;
      vida baixa deixa a borda vermelha permanente */
   #dmg.leg{animation:dmgLeg 1.15s ease-out}
-  @keyframes dmgLeg{12%{opacity:1}55%{opacity:.85}100%{opacity:0}}
-  #dmg.low{opacity:.55}
-  @keyframes dmg{15%{opacity:1}100%{opacity:0}}
+  @keyframes dmgLeg{12%{opacity:1}55%{opacity:.92}100%{opacity:0}}
+  #dmg.low{opacity:.62}
+  @keyframes dmg{15%{opacity:var(--dmgPeak,1)}100%{opacity:0}}
+  /* v21dez-33: tela de morte — VOCÊ MORREU bem claro, sangue nas
+     bordas, quem eliminou e o caminho de volta visível */
+  #deathOverlay{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;background:radial-gradient(ellipse,rgba(60,0,6,.42) 34%,rgba(150,0,14,.78) 72%,rgba(90,0,8,.96) 100%)}
+  #deathOverlay.on{display:flex}
+  #deathOverlay .deathTitle{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(38px,11vw,64px);letter-spacing:2px;color:#ff2233;text-shadow:0 0 26px #ff0011,0 4px 10px #000}
+  #deathOverlay .deathSub{margin-top:10px;font-size:clamp(16px,4.6vw,21px);font-weight:800;color:#ffe3e6;text-shadow:0 2px 8px #000;max-width:92vw}
+  #deathOverlay .deathHint{margin-top:8px;font-size:15px;font-weight:700;color:#ffb9c0;text-shadow:0 2px 8px #000}
+  #deathOverlay button{pointer-events:auto;margin-top:22px;min-width:min(78vw,320px)}
+  /* v21dez-33: MODO LEVE automático p/ aparelho fraco (2º celular
+     do Brian) — sem animações decorativas nem sombras caras;
+     câmera, mira, dano e detecção continuam os mesmos */
+  body.lite .botTarget .drone.humanoidFigure{animation:none;filter:none}
+  body.lite .humanoidFigure .legL,body.lite .humanoidFigure .legR,body.lite .humanoidFigure .aimGroup,body.lite .humanoidFigure .headGroup{animation:none}
+  body.lite #flash{filter:none}
+  body.lite #beam{box-shadow:none}
+  body.lite #aimWarn.on{animation:none}
+  body.lite .botTarget.grounded{transition:none}
   .gamebtns{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;z-index:6}
   .gamebtns button{background:#050a1ed9;color:#cfe6ff;border:1px solid #2a3c7d;border-radius:12px;padding:10px 13px;font-weight:800;font-size:15px}
   /* v20dez-12: botões do canto inferior esquerdo (pausa, DEITADO,
@@ -764,7 +784,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-32</span>
+    <span class="versionStamp">VERSÃO v21dez-33</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -879,7 +899,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-32</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-33</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -1220,6 +1240,12 @@
   <div id="aimHint"></div>
   <div id="msg"></div>
   <div id="dmg"></div>
+  <div id="deathOverlay">
+    <div class="deathTitle">💀 VOCÊ MORREU</div>
+    <div class="deathSub" id="deathSub"></div>
+    <div class="deathHint" id="deathHint">Aguarda o fim da partida ou volta pro lobby pra revanche.</div>
+    <button class="btn btn-pink" id="btnDeathLobby" type="button">VOLTAR AO LOBBY</button>
+  </div>
 </section>
 
 <!-- ============ END ============ -->
@@ -1247,7 +1273,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-32</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-33</span></p>
   </div>
 </div>
 
@@ -2490,7 +2516,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-32</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-33</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -2551,7 +2577,7 @@ function applySnapshot(list){
   });
   players=keep;
   var mine=players[me.id];
-  if(mine){me.hp=mine.hp;me.score=mine.score;me.alive=mine.alive}
+  if(mine){me.hp=mine.hp;me.score=mine.score;me.alive=mine.alive;if(me.alive)hideDeath()}
   renderLobby();renderHud();renderMinimap();renderBots();
 }
 function broadcast(msg){
@@ -2613,11 +2639,18 @@ function hostHandle(fromId,msg){
     else if(phase==="game"){renderMinimap();hostBroadcastState()}}
   else if(msg.t==="shoot"&&p&&phase==="game"&&isFinite(Number(msg.heading))){
     if(msg.ts&&Date.now()-msg.ts>20000)return;   /* tiro preso na fila com dono fora não vale depois */
+    /* mesmo tiro chegando por 2 brokers/fila não causa dano 2x */
+    if(typeof msg.shotId==="string"&&msg.shotId){
+      if(processedShotIds[msg.shotId])return;
+      processedShotIds[msg.shotId]=Date.now();
+      var pk=Object.keys(processedShotIds);
+      if(pk.length>120)pk.slice(0,pk.length-120).forEach(function(k){delete processedShotIds[k]});
+    }
     p.heading=normDeg(Number(msg.heading));
     if(msg.raw!==null&&msg.raw!==undefined&&isFinite(Number(msg.raw)))p.raw=normDeg(Number(msg.raw));
     if(typeof msg.cal==="boolean")p.cal=msg.cal;
     if(msg.cp!==null&&msg.cp!==undefined&&isFinite(Number(msg.cp)))p.cp=Math.min(80,Math.max(-60,Number(msg.cp)));
-    resolveShot(p,p.heading,{raw:p.raw,cal:p.cal,lockId:typeof msg.lockId==="string"?msg.lockId:null,pitch:(msg.pitch!==null&&msg.pitch!==undefined&&isFinite(Number(msg.pitch)))?Number(msg.pitch):null,seen:sanitizeSeen(msg.seen),seenState:typeof msg.seenState==="string"?msg.seenState:null});
+    resolveShot(p,p.heading,{shotId:typeof msg.shotId==="string"?msg.shotId:null,raw:p.raw,cal:p.cal,lockId:typeof msg.lockId==="string"?msg.lockId:null,pitch:(msg.pitch!==null&&msg.pitch!==undefined&&isFinite(Number(msg.pitch)))?Number(msg.pitch):null,seen:sanitizeSeen(msg.seen),seenState:typeof msg.seenState==="string"?msg.seenState:null});
   }
   else if(msg.t==="leave"&&p&&fromId!==me.id){
     toast(p.name+" saiu.");delete players[fromId];delete presenceMap[fromId];
@@ -2874,8 +2907,8 @@ function resolveShot(shooter,heading,opts){
   var reason=null;
   if(!hit&&!shooter.bot&&!seen&&playerList().some(function(t){return t.id!==shooter.id&&!t.bot&&t.alive&&isOnlinePlayer(t)}))
     reason=(opts.seenState==="loading")?"detectando":"sem-ver";
-  broadcast({t:"shot",shooter:shooter.id,shooterName:shooter.name,hit:hit?hit.id:null,hitName:hit?hit.name:null,eliminated:hit?!hit.alive:false,zone:zone,dmg:dmg,hpLeft:hit?hit.hp:null,reason:reason,distM:shotDistM!==null?Math.round(shotDistM*10)/10:null});
-  onShotEvent(shooter.id,shooter.name,hit?hit.id:null,hit?hit.name:null,hit?!hit.alive:false,zone,dmg,hit?hit.hp:null,reason,shotDistM);
+  broadcast({t:"shot",shotId:opts.shotId||null,shooter:shooter.id,shooterName:shooter.name,hit:hit?hit.id:null,hitName:hit?hit.name:null,eliminated:hit?!hit.alive:false,zone:zone,dmg:dmg,hpLeft:hit?hit.hp:null,reason:reason,distM:shotDistM!==null?Math.round(shotDistM*10)/10:null});
+  onShotEvent(shooter.id,shooter.name,hit?hit.id:null,hit?hit.name:null,hit?!hit.alive:false,zone,dmg,hit?hit.hp:null,reason,shotDistM,opts.shotId||null);
   hostBroadcastState();
   checkEnd();
   if(hit&&hit.bot&&!hit.alive&&phase==="game")scheduleBotRespawn(hit);
@@ -3243,20 +3276,75 @@ function stopBots(){if(botTimer){clearInterval(botTimer);botTimer=null}}
 /* ---------- shot feedback (all clients) ---------- */
 var msgTimer=null;
 function bigMsg(t,ms){var el=$("msg");el.textContent=t;el.style.opacity="1";clearTimeout(msgTimer);msgTimer=setTimeout(function(){el.style.opacity="0"},ms||1600)}
-function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated,zone,dmg,hpLeft,reason,distM){
+/* v21dez-33: tiro do CONVIDADO com feedback otimista. Antes o
+   acerto só aparecia depois da ida e volta MQTT convidado->dono
+   ->eventos->convidado (o "delay ao atirar" do 2º jogador). Agora
+   o aparelho de quem atirou prevê o resultado com a MESMA conta
+   (trava + detecção fresca) e mostra na hora; o dono continua
+   sendo a autoridade de vida/dano/placar e a confirmação chega
+   em segundo plano — se confirmar o previsto, não repete aviso
+   nem som; se divergir, corrige com um aviso curto. Dano nunca
+   é aplicado localmente: sem duplicar na reconciliação. */
+var pendingShots={},processedShotIds={};
+function predictGuestShot(lock,seen,seenState){
+  if(me.isHost)return null;
+  if(lock){
+    var mine=players[me.id]||{x:me.x,y:me.y,id:me.id,acc:myGps?myGps.acc:null};
+    var zone=lock._zone||"tronco";
+    var distM=(typeof lock._distM==="number")?lock._distM:shotDistanceM(mine,lock,seen);
+    var dmg=Math.max(1,Math.round((ZONE_DMG[zone]||22)*distFalloff(distM)));
+    if(zone==="perna"&&!lock.bot)dmg=Math.min(dmg,Math.max(0,lock.hp-1));
+    var hpLeft=Math.max(0,lock.hp-dmg);
+    return{hitId:lock.id,hitName:lock.name,zone:zone,dmg:dmg,hpLeft:hpLeft,eliminated:hpLeft===0,distM:distM};
+  }
+  if(!seen&&humanOpponents().some(function(p){return p.alive}))
+    return{hitId:null,reason:seenState==="loading"?"detectando":"sem-ver"};
+  return{hitId:null,reason:null};
+}
+function showMyShotFeedback(hitId,hitName,eliminated,zone,dmg,hpLeft,reason,distM){
+  var farTxt=(typeof distM==="number"&&isFinite(distM)&&distM>10)?(" · "+Math.round(distM)+"m, dano reduzido"):"";
+  var zl=zone?(ZONE_LABEL[zone]||zone):"";
+  if(hitId){var head=(zone==="cabeca"||zone==="cabeca_raspao");sfxHit(eliminated||head);buzz(head?[60,40,60]:40);
+    var art=(zone==="cabeca"||zone==="cabeca_raspao"||zone==="perna")?"A ":"O ";
+    bigMsg(eliminated?((head?"🎯 HEADSHOT! ":"")+"ELIMINOU "+hitName+"! +300")
+      :("ACERTOU "+(zl?(art+zl+" DE "):"")+hitName+"! -"+dmg+farTxt+(hpLeft!==null&&hpLeft!==undefined?(" (restam "+hpLeft+")"):"")),1700)}
+  else{sfxMiss();bigMsg(reason==="sem-ver"?"👁 NÃO VIU A PESSOA — SEM ACERTO"
+    :(reason==="detectando"?"👁 DETECÇÃO LIGANDO — AGUARDA VER A PESSOA":"ERROU…"),reason?1500:800)}
+}
+function showDeath(shooterName,zone){
+  var ov=$("deathOverlay");if(!ov)return;
+  var zl=zone?(ZONE_LABEL[zone]||zone):"";
+  $("deathSub").textContent="Eliminado por "+(shooterName||"adversário")+(zl?(" · "+zl):"");
+  $("deathHint").textContent=houseMode()
+    ?"Tua equipe continua na partida. Aguarda o fim ou volta pro lobby pra revanche."
+    :"Aguarda o fim da partida ou volta pro lobby pra revanche.";
+  ov.classList.add("on");
+}
+function hideDeath(){var ov=$("deathOverlay");if(ov)ov.classList.remove("on")}
+function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated,zone,dmg,hpLeft,reason,distM,shotId){
   var farTxt=(typeof distM==="number"&&isFinite(distM)&&distM>10)?(" · "+Math.round(distM)+"m, dano reduzido"):"";
   var zl=zone?(ZONE_LABEL[zone]||zone):"";
   if(shooterId===me.id){
-    if(hitId){var head=(zone==="cabeca"||zone==="cabeca_raspao");sfxHit(eliminated||head);buzz(head?[60,40,60]:40);
-      var art=(zone==="cabeca"||zone==="cabeca_raspao"||zone==="perna")?"A ":"O ";
-      bigMsg(eliminated?((head?"🎯 HEADSHOT! ":"")+"ELIMINOU "+hitName+"! +300")
-        :("ACERTOU "+(zl?(art+zl+" DE "):"")+hitName+"! -"+dmg+farTxt+(hpLeft!==null&&hpLeft!==undefined?(" (restam "+hpLeft+")"):"")),1700)}
-    else{sfxMiss();bigMsg(reason==="sem-ver"?"👁 NÃO VIU A PESSOA — SEM ACERTO"
-      :(reason==="detectando"?"👁 DETECÇÃO LIGANDO — AGUARDA VER A PESSOA":"ERROU…"),reason?1500:800)}
+    var pend=shotId?pendingShots[shotId]:null;
+    if(pend){
+      delete pendingShots[shotId];
+      var confirmed=(pend.hitId||null)===(hitId||null)&&(!hitId||pend.zone===zone);
+      if(confirmed)return;   /* já mostrei na hora do toque; dono confirmou */
+      /* dono divergiu do previsto: corrige curto, sem repetir som de acerto */
+      if(hitId)showMyShotFeedback(hitId,hitName,eliminated,zone,dmg,hpLeft,reason,distM);
+      else bigMsg(reason==="sem-ver"?"👁 NÃO VIU A PESSOA — SEM ACERTO":"ERROU…",1200);
+      return;
+    }
+    showMyShotFeedback(hitId,hitName,eliminated,zone,dmg,hpLeft,reason,distM);
   }else if(hitId===me.id){
-    var d=$("dmg");d.classList.remove("go","leg");void d.offsetWidth;d.classList.add(zone==="perna"?"leg":"go");
+    var d=$("dmg");
+    /* pico do vermelho proporcional ao dano (perna/cabeça = máximo) */
+    var peak=eliminated||zone==="perna"?1:Math.min(1,.55+(dmg||0)/90);
+    d.style.setProperty("--dmgPeak",peak.toFixed(2));
+    d.classList.remove("go","leg");void d.offsetWidth;d.classList.add(zone==="perna"||eliminated?"leg":"go");
     sfxShot(.7);sfxHurt();buzz([120,60,120]);
-    bigMsg(eliminated?(((zone==="cabeca"||zone==="cabeca_raspao")?"🎯 HEADSHOT! ":"")+"VOCÊ FOI ELIMINADO!")
+    if(eliminated)showDeath(shooterName,zone);
+    bigMsg(eliminated?(((zone==="cabeca"||zone==="cabeca_raspao")?"🎯 HEADSHOT! ":"")+"VOCÊ MORREU!")
       :("ATINGIDO"+(zl?(" N"+((zone==="perna"||zone==="cabeca"||zone==="cabeca_raspao")?"A ":"O ")+zl):"")+" POR "+shooterName+"! -"+dmg+farTxt),2000);
     updateFireBtn();
   }else{
@@ -4180,7 +4268,7 @@ function onRoomEvent(m){
     toast("Sala cheia (12 jogadores).");
     leaveRoomCleanup();phase="home";players={};show("home");refreshDeleteButtons();
   }
-  else if(m.t==="shot")onShotEvent(m.shooter,m.shooterName,m.hit,m.hitName,m.eliminated,m.zone,m.dmg,m.hpLeft,m.reason,(typeof m.distM==="number"&&isFinite(m.distM))?m.distM:null);
+  else if(m.t==="shot")onShotEvent(m.shooter,m.shooterName,m.hit,m.hitName,m.eliminated,m.zone,m.dmg,m.hpLeft,m.reason,(typeof m.distM==="number"&&isFinite(m.distM))?m.distM:null,typeof m.shotId==="string"?m.shotId:null);
   else if(m.t==="botaim")botAimEvent(m.botId,m.botName,m.targetId,m.aimMs);
   else if(m.t==="botdown")botDownEvent(String(m.botName||"Adversário").slice(0,16));
   else if(m.t==="botrespawn")botRespawnEvent(String(m.botName||"Adversário").slice(0,16),clamp01(m.x),clamp01(m.y));
@@ -5087,6 +5175,26 @@ $("btnCalibratePause").addEventListener("click",function(){$("pauseMenu").classL
    ser. O modelo baixa uma vez (CDN) quando há humano na sala; se
    não baixar, o jogo avisa e humano não acerta até detectar. */
 var personModel=null,personState="idle",personDet=null,personBusy=false,personTimer=null,personRetryAt=0;
+/* v21dez-33: aparelho fraco (2º celular do Brian travando) entra
+   em MODO LEVE sozinho: specs fracas já ligam; se a detecção
+   demorar demais em aparelho "forte", liga também. Modo leve =
+   detecção em canvas menor e ritmo adaptativo, bússola/HUD com
+   redesenho espaçado e sem animações decorativas (CSS body.lite).
+   Limiares de detecção NÃO mudam: acerto a 4-5 m e cabeça parcial
+   continuam valendo. */
+var liteMode=false,personAvgMs=0,personIntervalMs=180,personCanvas=null;
+function setLiteMode(on){
+  if(liteMode===!!on)return;
+  liteMode=!!on;
+  try{document.body.classList.toggle("lite",liteMode)}catch(e){}
+}
+(function(){
+  try{
+    var cores=navigator.hardwareConcurrency||8;
+    var mem=navigator.deviceMemory||8;
+    if(cores<=4||mem<=3)setLiteMode(true);
+  }catch(e){}
+})();
 var PERSON_TF_URL="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js";
 var PERSON_COCO_URL="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js";
 function loadPersonScript(src){
@@ -5119,7 +5227,13 @@ function ensurePersonDetection(){
 }
 function startPersonLoop(){
   if(personTimer)return;
-  personTimer=setInterval(personTick,180);   /* v21dez-32: detecção mais rápida */
+  /* v21dez-33: ritmo adaptativo — aparelho fraco detecta em
+     canvas menor e com intervalo maior em vez de travar a tela;
+     a persistência da detecção acompanha o intervalo */
+  (function loop(){
+    personTimer=setTimeout(loop,personIntervalMs);
+    personTick();
+  })();
 }
 function zoneFromRel(relX,relY,partial){
   var edge=(relX<0.18||relX>0.82);   /* borda do corpo = membro/raspão */
@@ -5133,7 +5247,7 @@ function zoneFromRel(relX,relY,partial){
 function freshPersonSeen(){
   if(!personDet||!personDet.onBody)return null;
   var age=Date.now()-personDet.at;
-  if(age>1500)return null;   /* v21dez-32: persistência curta — modelo falha frame sim, frame não */
+  if(age>Math.max(1500,personIntervalMs*3.2))return null;   /* persistência curta, acompanha o ritmo adaptativo */
   return{onBody:true,zone:personDet.zone,age:age,score:personDet.score,distM:(typeof personDet.distM==="number")?personDet.distM:null};
 }
 function personSeenState(){
@@ -5144,7 +5258,7 @@ function personSeenState(){
 }
 function renderPersonBox(){
   var box=$("personBox");if(!box)return;
-  if(phase!=="game"||!personDet||Date.now()-personDet.at>1200){
+  if(phase!=="game"||!personDet||Date.now()-personDet.at>Math.max(1200,personIntervalMs*2.6)){
     box.className="";return;
   }
   var b=personDet.box;
@@ -5169,14 +5283,34 @@ function personTick(){
   var video=$("cam");
   if(!video||!video.videoWidth||video.readyState<2){renderPersonBox();return}
   personBusy=true;
-  personModel.detect(video,5,0.30).then(function(preds){   /* v21dez-32: limiar menor p/ pessoa parcial/longe; filtro abaixo segura ruído */
+  var detectT0=Date.now();
+  /* v21dez-33: detecta numa cópia reduzida do frame (416px, ou
+     320px no modo leve) em vez da resolução cheia da câmera —
+     era o maior peso no aparelho fraco. As caixas voltam nas
+     coordenadas da cópia e o mapeamento abaixo usa srcW/srcH. */
+  var srcW=video.videoWidth,srcH=video.videoHeight,detectSrc=video;
+  try{
+    var targetW=liteMode?320:416;
+    if(srcW>targetW){
+      if(!personCanvas)personCanvas=document.createElement("canvas");
+      var cw=targetW,ch=Math.max(2,Math.round(srcH*targetW/srcW));
+      if(personCanvas.width!==cw||personCanvas.height!==ch){personCanvas.width=cw;personCanvas.height=ch}
+      personCanvas.getContext("2d").drawImage(video,0,0,cw,ch);
+      detectSrc=personCanvas;srcW=cw;srcH=ch;
+    }
+  }catch(e){detectSrc=video;srcW=video.videoWidth;srcH=video.videoHeight}
+  personModel.detect(detectSrc,5,0.30).then(function(preds){   /* limiar menor p/ pessoa parcial/longe; filtro abaixo segura ruído */
+    var detectMs=Date.now()-detectT0;
+    personAvgMs=personAvgMs?Math.round(personAvgMs*.7+detectMs*.3):detectMs;
+    if(personAvgMs>170)setLiteMode(true);
+    personIntervalMs=liteMode?(personAvgMs>240?420:300):180;
     var gameEl=$("game");
     var viewW=gameEl.clientWidth||window.innerWidth;
     var viewH=gameEl.clientHeight||window.innerHeight;
     var landscapeNow=(typeof forceLandscape!=="undefined"&&forceLandscape)||window.innerWidth>window.innerHeight;
     var cx=0.5,cy=landscapeNow?0.5:0.46;   /* onde a mira está na tela */
-    var scale=Math.max(viewW/video.videoWidth,viewH/video.videoHeight);
-    var offX=(viewW-video.videoWidth*scale)/2,offY=(viewH-video.videoHeight*scale)/2;
+    var scale=Math.max(viewW/srcW,viewH/srcH);
+    var offX=(viewW-srcW*scale)/2,offY=(viewH-srcH*scale)/2;
     var best=null;
     (preds||[]).forEach(function(pr){
       if(!pr||pr.class!=="person"||!pr.bbox)return;
@@ -5210,7 +5344,7 @@ function personTick(){
     /* v21dez-32: se este frame não viu mas o anterior (<=1,4 s)
        estava com a mira no corpo, mantém — detecção intermitente
        não pode virar "NÃO VIU" com a pessoa na frente. */
-    if(!best&&personDet&&personDet.onBody&&Date.now()-personDet.at<=1400){
+    if(!best&&personDet&&personDet.onBody&&Date.now()-personDet.at<=Math.max(1400,personIntervalMs*3)){
       renderPersonBox();updateCompass();
     }else{
       personDet=best;
@@ -5564,7 +5698,12 @@ function enterGame(skipCam){
     updateCompass();renderBots();renderMinimap();
   },600);
 }
+var hudSig="";
 function renderHud(){
+  var sig=[me.name,me.hp,me.score,me.alive,phase,aliveCount(),
+    houseMode()?playerList().map(function(p){return p.team+p.score}).join(","):""].join("|");
+  if(sig===hudSig)return;
+  hudSig=sig;
   $("hudName").textContent=me.name||"—";
   var hearts="",filled=Math.ceil(Math.max(0,me.hp)/20);
   for(var i=0;i<5;i++)hearts+='<span class="'+(i<filled?"":"off")+'">♥</span>';
@@ -5590,8 +5729,16 @@ function renderHud(){
    em metros, atualizando a cada posição que chega. Sem fix de GPS
    dos dois lados, cai pra posição do mapa do jogo (aproximada) e
    o rodapé do radar avisa. */
+var minimapSig="";
 function renderMinimap(){
   var el=$("minimap");if(!el)return;
+  /* v21dez-33: mapinha só redesenha quando algo muda de verdade
+     (posições arredondadas) — innerHTML a cada estado travava o
+     aparelho fraco */
+  var msig=phase+"|"+Math.round(me.heading/4)+"|"+Math.round(me.x*60)+","+Math.round(me.y*60)+"|"+
+    playerList().map(function(p){return p.id+":"+Math.round(p.x*60)+","+Math.round(p.y*60)+":"+(p.alive?1:0)}).join(";");
+  if(msig===minimapSig&&el.innerHTML)return;
+  minimapSig=msig;
   if(phase!=="game"){drawMap(el,false);return}
   if(houseMode()){
     /* planta da casa: você + quem está na sua vista/perto/mirando —
@@ -5652,7 +5799,25 @@ function lockTarget(){
     isHostPlayer:me.isHost};
   return aimCandidate(mine,me.heading,rawHeading,0,camPitch,freshPersonSeen());
 }
+/* v21dez-33: bússola dispara dezenas de vezes por segundo; o
+   redesenho pesado (marcas, trava, robôs, calibração) roda no
+   máximo a cada ~50 ms (90 ms no modo leve), coalescendo os
+   eventos. A faixa da bússola continua girando na hora. */
+var compassHeavyAt=0,compassHeavyTimer=null;
 function updateCompass(){
+  var strip0=$("compassStrip");
+  if(strip0)strip0.style.transform="translateX("+(-(me.heading/360)*480-510)+"px)";
+  var nowC=Date.now(),minGap=liteMode?90:50;
+  if(nowC-compassHeavyAt<minGap){
+    if(!compassHeavyTimer)compassHeavyTimer=setTimeout(function(){
+      compassHeavyTimer=null;updateCompassHeavy();
+    },minGap-(nowC-compassHeavyAt));
+    return;
+  }
+  updateCompassHeavy();
+}
+function updateCompassHeavy(){
+  compassHeavyAt=Date.now();
   if(countdownUntil)tickCountdown();
   var strip=$("compassStrip");
   if(strip)strip.style.transform="translateX("+(-(me.heading/360)*480-510)+"px)";
@@ -6022,7 +6187,8 @@ function updateFireBtn(){
   else if(reloading){b.className="reloading";b.textContent="RECARREGANDO…"}
   else{b.className="";b.textContent="ATIRAR"}
 }
-$("fireBtn").addEventListener("click",function(){
+var suppressFireClickUntil=0;
+function fireNow(){
   var now=Date.now();
   if(phase!=="game")return;
   if(inCountdown()){buzz(30);bigMsg("Espera a contagem…",700);return}
@@ -6038,7 +6204,35 @@ $("fireBtn").addEventListener("click",function(){
   if(players[me.id]){var q=players[me.id];q.x=me.x;q.y=me.y;q.heading=me.heading;q.raw=rawHeading;q.cal=calibrated;q.cp=calibPitch;if(myGps){q.gx=myGps.gx;q.gy=myGps.gy;q.acc=myGps.acc;q.ce=myGps.ce}}
   ensurePersonDetection();
   var lock=lockTarget();
-  sendToHost({t:"shoot",heading:me.heading,raw:rawHeading,cal:calibrated,cp:calibPitch,lockId:lock?lock.id:null,pitch:camPitch,seen:freshPersonSeen(),seenState:personSeenState()});
+  var seenNow=freshPersonSeen(),seenStateNow=personSeenState();
+  var shotId=me.id+"-s"+now.toString(36)+Math.random().toString(36).slice(2,7);
+  /* convidado: feedback do acerto/erro NA HORA, sem esperar a
+     rede; confirmação do dono reconcilia em segundo plano */
+  var predicted=predictGuestShot(lock,seenNow,seenStateNow);
+  if(predicted){
+    pendingShots[shotId]=predicted;
+    var pk2=Object.keys(pendingShots);
+    if(pk2.length>24)pk2.slice(0,pk2.length-24).forEach(function(k){delete pendingShots[k]});
+    showMyShotFeedback(predicted.hitId,predicted.hitName,predicted.eliminated,predicted.zone,predicted.dmg,predicted.hpLeft,predicted.reason,predicted.distM);
+  }
+  sendToHost({t:"shoot",shotId:shotId,heading:me.heading,raw:rawHeading,cal:calibrated,cp:calibPitch,lockId:lock?lock.id:null,pitch:camPitch,seen:seenNow,seenState:seenStateNow});
+}
+/* v21dez-33: atira no pointerdown (toque), não no click — o
+   click espera o dedo levantar e somava delay no 2º jogador.
+   O click seguinte é ignorado; teclado continua funcionando. */
+$("fireBtn").addEventListener("pointerdown",function(e){
+  e.preventDefault();
+  suppressFireClickUntil=Date.now()+600;
+  fireNow();
+});
+$("fireBtn").addEventListener("click",function(){
+  if(Date.now()<suppressFireClickUntil)return;
+  fireNow();
+});
+var btnDeathLobby=$("btnDeathLobby");
+if(btnDeathLobby)btnDeathLobby.addEventListener("click",function(){
+  hideDeath();
+  var b=$("btnBackLobby");if(b)b.click();
 });
 function matchRanking(){
   var list=playerList().slice();
@@ -6059,6 +6253,7 @@ function matchRanking(){
   return{winner:winner,list:winner?[winner].concat(rest):rest};
 }
 function showEnd(){
+  hideDeath();
   stopBots();clearRespawnTimers();hideToast();
   pruneEliminatedOffline();
   var key=matchId||endSignature();
