@@ -307,6 +307,15 @@
   .botTarget.aiming .drone.humanoidFigure{animation:soldierBob .5s ease-in-out infinite;filter:drop-shadow(0 8px 12px #000b) drop-shadow(0 0 13px #ff003355)}
   .botTarget.aiming .humanoidFigure .aimGroup{animation:aimSteady .45s ease-in-out infinite}
   @keyframes aimSteady{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.35deg) translateY(-.8px)}}
+  /* v21dez-28: mirando em outro humanoide, braços/arma viram pro lado do alvo */
+  .botTarget.aimL .humanoidFigure .aimGroup{animation:aimSwayL 2.3s ease-in-out infinite}
+  @keyframes aimSwayL{0%,100%{transform:scaleX(-1) rotate(-1.1deg)}50%{transform:scaleX(-1) rotate(1.1deg) translateY(-1.6px)}}
+  .botTarget.aiming.aimL .humanoidFigure .aimGroup{animation:aimSteadyL .45s ease-in-out infinite}
+  @keyframes aimSteadyL{0%,100%{transform:scaleX(-1) rotate(-.35deg)}50%{transform:scaleX(-1) rotate(.35deg) translateY(-.8px)}}
+  .botTarget.aimL .humanoidFigure .headGroup{animation:headTurnL 3.4s ease-in-out infinite}
+  @keyframes headTurnL{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(-5deg)}}
+  .botTarget.aimR .humanoidFigure .headGroup{animation:headTurnR 3.4s ease-in-out infinite}
+  @keyframes headTurnR{0%,100%{transform:rotate(7deg)}50%{transform:rotate(5deg)}}
   .botTarget.hiddenBot .drone.humanoidFigure{clip-path:inset(0 47% 0 4%);animation:soldierPeek 1.6s ease-in-out infinite}
   @keyframes soldierPeek{0%,100%{transform:translateX(-7px) rotate(-2.6deg)}50%{transform:translateX(-3px) rotate(-1.4deg)}}
   .botTarget.emerging .drone.humanoidFigure{animation:emergeIn .55s ease-out}
@@ -650,7 +659,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-27</span>
+    <span class="versionStamp">VERSÃO v21dez-28</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -765,7 +774,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-27</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-28</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -1120,7 +1129,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-27</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-28</span></p>
   </div>
 </div>
 
@@ -2298,7 +2307,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-27</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-28</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -5394,18 +5403,26 @@ var DRONE_SVG='<svg class="drone" viewBox="0 0 100 100" aria-hidden="true">'
    óculos, colete plate carrier com bolsos, carabina mirando em você,
    luvas pretas, joelheiras e botas. Pernas/braços/cabeça animados
    por CSS (caminhada, mira, espiar da quina, surgir do canto). */
-var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-hidden="true">'
+/* v21dez-28 (foto de referência do Brian): soldado de capacete
+   camuflado, óculos escuros envolventes, colete tático e PISTOLA
+   nas duas mãos com braços estendidos, apontada pro alvo — pra
+   câmera quando o alvo é o jogador; quando mira em outro
+   humanoide, a classe aimL/aimR vira braços/arma/cabeça pro lado
+   do alvo. Arte original inspirada na foto (sem recorte), corpo
+   inteiro em pé ~1,70m, cor de uniforme por equipe via botSvg. */
+var HUMANOIDE_SVG=  +'<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-hidden="true">'
   +'<defs>'
   +'<linearGradient id="hsUni" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4038"/><stop offset=".55" stop-color="#262b26"/><stop offset="1" stop-color="#171b18"/></linearGradient>'
   +'<linearGradient id="hsVest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a3c"/><stop offset=".5" stop-color="#33332a"/><stop offset="1" stop-color="#20211b"/></linearGradient>'
   +'<linearGradient id="hsHelm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#565a4c"/><stop offset=".55" stop-color="#363a30"/><stop offset="1" stop-color="#1e211b"/></linearGradient>'
-  +'<linearGradient id="hsSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57f56"/><stop offset="1" stop-color="#7d5233"/></linearGradient>'
-  +'<linearGradient id="hsRifle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#33373d"/><stop offset=".5" stop-color="#1d2024"/><stop offset="1" stop-color="#101215"/></linearGradient>'
+  +'<linearGradient id="hsSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08a5e"/><stop offset="1" stop-color="#8a5a36"/></linearGradient>'
+  +'<linearGradient id="hsPistol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f46"/><stop offset=".5" stop-color="#1d2024"/><stop offset="1" stop-color="#0e1013"/></linearGradient>'
   +'</defs>'
   +'<ellipse cx="60" cy="189" rx="43" ry="7.5" fill="#000" opacity=".62"/>'
   +'<g class="legL">'
   +'<path d="M50 100 L41 128 L37 156 L34 180 L50 180 L54 148 L58 116 L57 100 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
-  +'<path d="M44 118 Q50 114 56 118 L55 132 Q49 129 44 132 Z" fill="#2e332c" opacity=".8"/>'
+  +'<path d="M44 122 Q50 118 55 122 L54 134 Q49 131 44 134 Z" fill="#8a7a54" opacity=".55"/>'
+  +'<path d="M47 146 Q52 143 55 147 L54 158 Q49 156 46 158 Z" fill="#5c5a3e" opacity=".5"/>'
   +'<rect x="36" y="134" width="16" height="15" rx="4" fill="#22261f" stroke="#0a0b08" stroke-width="1.8"/>'
   +'<path d="M39 138 L49 138 M39 144 L49 144" stroke="#454b40" stroke-width="1.6"/>'
   +'<path d="M31 180 L52 180 L54 189 L28 189 Q27 182 31 180 Z" fill="#141310" stroke="#0a0b08" stroke-width="2"/>'
@@ -5413,19 +5430,21 @@ var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-
   +'</g>'
   +'<g class="legR">'
   +'<path d="M70 100 L80 126 L86 154 L90 180 L75 180 L68 148 L63 116 L64 100 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
-  +'<path d="M68 116 Q75 112 80 117 L82 130 Q74 127 68 130 Z" fill="#272c25" opacity=".85"/>'
+  +'<path d="M69 120 Q75 116 80 120 L82 132 Q74 129 68 132 Z" fill="#8a7a54" opacity=".5"/>'
+  +'<path d="M70 148 Q76 145 80 149 L82 160 Q75 158 70 160 Z" fill="#5c5a3e" opacity=".5"/>'
   +'<rect x="74" y="133" width="16" height="15" rx="4" fill="#1e221c" stroke="#0a0b08" stroke-width="1.8"/>'
   +'<path d="M77 137 L87 137 M77 143 L87 143" stroke="#3d433a" stroke-width="1.6"/>'
   +'<path d="M72 180 L94 180 Q98 182 97 189 L70 189 Z" fill="#12110e" stroke="#0a0b08" stroke-width="2"/>'
   +'<path d="M73 184 L96 184" stroke="#333126" stroke-width="2"/>'
   +'<path d="M76 108 L87 112 L85 130 L75 126 Z" fill="#1b1c17" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<rect x="79" y="104" width="7" height="9" rx="2" transform="rotate(14 82 108)" fill="#26282b" stroke="#0a0b08" stroke-width="1.4"/>'
   +'</g>'
   +'<path d="M42 94 L78 94 L80 108 Q60 113 40 108 Z" fill="#23261f" stroke="#0a0b08" stroke-width="2"/>'
   +'<rect x="42" y="97" width="36" height="6" fill="#15160f"/>'
   +'<rect x="55" y="97" width="10" height="6" rx="1.5" fill="none" stroke="#6b6a55" stroke-width="1.6"/>'
   +'<rect x="38" y="98" width="9" height="13" rx="2" fill="#2c2d24" stroke="#0a0b08" stroke-width="1.6"/>'
   +'<path d="M38 50 Q60 43 82 50 L84 98 Q60 105 36 98 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2.2"/>'
+  +'<path d="M40 58 Q46 54 50 59 Q45 64 40 62 Z" fill="#8a7a54" opacity=".5"/>'
+  +'<path d="M72 56 Q79 53 82 58 Q77 63 71 61 Z" fill="#5c5a3e" opacity=".5"/>'
   +'<path d="M43 52 L77 52 L79 97 Q60 101 41 97 Z" fill="url(#hsVest)" stroke="#0a0b08" stroke-width="2"/>'
   +'<path d="M43 52 L52 49 L53 60 L44 61 Z" fill="#3d3e31" stroke="#0a0b08" stroke-width="1.6"/>'
   +'<path d="M77 52 L68 49 L67 60 L76 61 Z" fill="#36372c" stroke="#0a0b08" stroke-width="1.6"/>'
@@ -5439,58 +5458,57 @@ var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-
   +'<rect x="35" y="58" width="9" height="14" rx="2" fill="#191a15" stroke="#0a0b08" stroke-width="1.6"/>'
   +'<path d="M38 58 L34 38" stroke="#101110" stroke-width="2.2" stroke-linecap="round"/>'
   +'<circle cx="39.5" cy="62" r="1.8" fill="#7a2d22"/>'
-  +'<rect x="74" y="60" width="5" height="13" rx="2.4" fill="#5c1f16" stroke="#0a0b08" stroke-width="1.3"/>'
-  +'<path d="M45 53 L77 97" stroke="#171812" stroke-width="5" opacity=".55"/>'
   +'<g class="aimGroup">'
-  /* v21dez-26: pose corrigida (Brian: parecia mão no colete).
-     Carabina NAS DUAS MÃOS apontada pra câmera: boca do cano no
-     centro, guarda-mão em perspectiva, mão esquerda segurando o
-     guarda-mão por baixo, mão direita no punho, braços dobrados
-     segurando a arma — nenhuma mão encostada no colete. */
-  +'<path d="M42 54 L25 76 L45 79" fill="none" stroke="#0a0b08" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>'
-  +'<path d="M42 54 L25 76 L45 79" fill="none" stroke="#3a4038" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'
-  +'<path d="M78 54 L95 76 L73 88" fill="none" stroke="#0a0b08" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>'
-  +'<path d="M78 54 L95 76 L73 88" fill="none" stroke="#3a4038" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'
-  +'<path d="M25 76 L45 79 M95 76 L73 88" fill="none" stroke="#262b26" stroke-width="11" stroke-linecap="round"/>'
-  +'<path d="M54 82 L67 82 L64 106 Q58 109 53 104 Z" fill="#17191c" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M56 90 L65 90 M55 97 L64 97" stroke="#454c56" stroke-width="1.8"/>'
-  +'<path d="M67 78 L79 83 L75 98 Q69 99 65 92 Z" fill="#141619" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M43 76 L77 76 L70 57 L50 57 Z" fill="url(#hsRifle)" stroke="#050607" stroke-width="2.2"/>'
-  +'<path d="M46 70 L74 70 M48 64 L72 64" stroke="#454c56" stroke-width="2.2"/>'
-  +'<path d="M50 57 L70 57 L68 48 L52 48 Z" fill="#22252a" stroke="#050607" stroke-width="1.8"/>'
-  +'<rect x="53" y="38" width="14" height="11" rx="2" fill="#191b1f" stroke="#050607" stroke-width="1.8"/>'
-  +'<circle cx="60" cy="43.5" r="3.6" fill="#2a1214" stroke="#6b7684" stroke-width="1.4"/>'
-  +'<circle cx="60" cy="43.5" r="1.4" fill="#ff2a1e"/>'
-  +'<circle cx="60" cy="68" r="11.5" fill="#1d2024" stroke="#050607" stroke-width="2.4"/>'
-  +'<circle cx="60" cy="68" r="8" fill="#33373d" stroke="#6b7684" stroke-width="1.6"/>'
-  +'<circle cx="60" cy="68" r="4.6" fill="#050607"/>'
-  +'<path d="M60 56.5 L60 60 M60 76 L60 79.5 M48.5 68 L52 68 M68 68 L71.5 68" stroke="#6b7684" stroke-width="2"/>'
-  +'<ellipse cx="45" cy="80" rx="10.5" ry="8" fill="#17181b" stroke="#050607" stroke-width="1.9"/>'
-  +'<path d="M38 75 Q45 71 52 75 M37 80 Q45 76 53 80 M39 85 Q45 82 51 85" stroke="#565e6a" stroke-width="1.9" fill="none"/>'
-  +'<ellipse cx="72" cy="91" rx="9.5" ry="8" fill="#141519" stroke="#050607" stroke-width="1.9"/>'
-  +'<path d="M65 86 Q72 82 79 86 M64 91 Q72 87 80 91 M66 96 Q72 93 78 96" stroke="#4c545f" stroke-width="1.9" fill="none"/>'
+  +'<path d="M40 54 L26 72 L58 74" fill="none" stroke="#0a0b08" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M40 54 L26 72 L58 74" fill="none" stroke="#3a4038" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M80 54 L94 68 L82 72" fill="none" stroke="#0a0b08" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M80 54 L94 68 L82 72" fill="none" stroke="#3a4038" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M31 58 Q38 52 43 57 Q37 63 30 62 Z" fill="#8a7a54" opacity=".65"/>'
+  +'<path d="M89 58 Q82 52 77 57 Q83 63 90 62 Z" fill="#8a7a54" opacity=".65"/>'
+  +'<path d="M30 73 L74 70" fill="none" stroke="#0a0b08" stroke-width="14.5" stroke-linecap="round"/>'
+  +'<path d="M30 73 L74 70" fill="none" stroke="url(#hsSkin)" stroke-width="11" stroke-linecap="round"/>'
+  +'<path d="M92 69 L80 71" fill="none" stroke="#0a0b08" stroke-width="14.5" stroke-linecap="round"/>'
+  +'<path d="M92 69 L80 71" fill="none" stroke="url(#hsSkin)" stroke-width="11" stroke-linecap="round"/>'
+  +'<rect x="52" y="63" width="9" height="11" rx="2.6" transform="rotate(-4 56 68)" fill="#1a1c20" stroke="#0a0b08" stroke-width="1.5"/>'
+  +'<circle cx="56.5" cy="68.5" r="3" fill="#2e343c" stroke="#8a94a2" stroke-width="1.1"/>'
+  +'<path d="M74 54 L77 76 Q82 79 86 75 L85 56 Z" fill="#141619" stroke="#050607" stroke-width="2"/>'
+  +'<path d="M70 42 L106 42 Q109 42 109 46 L109 51 Q109 55 105 55 L72 55 Q68 55 68 51 L68 46 Q68 42 70 42 Z" fill="url(#hsPistol)" stroke="#050607" stroke-width="2.2"/>'
+  +'<path d="M68 42 L109 42 L109 46 L68 46 Z" fill="#59626e"/>'
+  +'<path d="M73 50 L104 50" stroke="#59626e" stroke-width="2"/>'
+  +'<path d="M97 46 L97 55 M102 46 L102 55" stroke="#454c56" stroke-width="2"/>'
+  +'<rect x="100" y="36" width="4.4" height="7" rx="1" fill="#191b1f" stroke="#050607" stroke-width="1.5"/>'
+  +'<circle cx="102.2" cy="39.5" r="1.4" fill="#ff2a1e"/>'
+  +'<rect x="68" y="36" width="6.6" height="7" rx="1.4" fill="#191b1f" stroke="#050607" stroke-width="1.5"/>'
+  +'<path d="M85 55 Q94 55 95 60 Q94 66 87 66" fill="none" stroke="#050607" stroke-width="2.6"/>'
+  +'<path d="M89 56 L87 64" stroke="#454c56" stroke-width="2.4"/>'
+  +'<ellipse cx="108" cy="48.5" rx="2" ry="4.2" fill="#050607"/>'
+  +'<path d="M69 61 Q69 54 76 54 L83 54 Q88 54 88 61 L88 74 Q88 81 80 81 L77 81 Q69 81 69 73 Z" fill="url(#hsSkin)" stroke="#3d2716" stroke-width="1.9"/>'
+  +'<path d="M71 62 Q78 60 86 62 M71 68 Q78 66 86 68 M71 74 Q78 72 86 74" stroke="#6e4527" stroke-width="2" fill="none"/>'
+  +'<path d="M83 54 Q88 50 92 54 Q88 58 83 57 Z" fill="url(#hsSkin)" stroke="#3d2716" stroke-width="1.7"/>'
   +'</g>'
   +'<g class="headGroup">'
   +'<rect x="53" y="42" width="14" height="12" rx="4" fill="#6e4527" stroke="#3d2716" stroke-width="1.6"/>'
   +'<path d="M46 20 Q60 12 74 20 Q76 36 70 46 Q65 52 60 52 Q55 52 50 46 Q44 36 46 20 Z" fill="url(#hsSkin)" stroke="#3d2716" stroke-width="1.9"/>'
-  +'<path d="M48 38 Q52 50 60 51 Q68 50 72 38 Q68 46 60 46 Q52 46 48 38 Z" fill="#241a12" opacity=".72"/>'
-  +'<path d="M55 45 Q60 47.5 65 45" stroke="#4a2c1c" stroke-width="2" fill="none" stroke-linecap="round"/>'
-  +'<path d="M60 32 L58.6 39 Q60 40.4 61.8 39" stroke="#6e4527" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
-  +'<path d="M45 26 L75 26 L73.5 34 Q66 36.5 60 34.6 Q54 36.5 46.5 34 Z" fill="#1c1710" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M48 28.5 L58 28.5 M63 28.5 L72 28.5" stroke="#8a6a3a" stroke-width="2" opacity=".75"/>'
-  +'<path d="M45 27 L41 25 M75 27 L79 25" stroke="#0a0b08" stroke-width="2.4"/>'
-  +'<path d="M41 26 Q40 8 60 6 Q80 8 79 26 L74 28 Q60 23 46 28 Z" fill="url(#hsHelm)" stroke="#0a0b08" stroke-width="2.2"/>'
-  +'<path d="M46 14 Q54 9 64 10 Q56 12 50 17 Z" fill="#6a6e5c" opacity=".65"/>'
-  +'<path d="M64 20 Q72 18 76 22 Q70 24 65 23 Z" fill="#2c3028" opacity=".8"/>'
-  +'<path d="M41 26 L79 26" stroke="#14150f" stroke-width="3"/>'
-  +'<rect x="55" y="12" width="10" height="9" rx="1.8" fill="#22241e" stroke="#0a0b08" stroke-width="1.6"/>'
-  +'<rect x="58" y="8" width="4" height="6" rx="1.2" fill="#2e3026" stroke="#0a0b08" stroke-width="1.3"/>'
-  +'<path d="M42 20 L47 19 M73 19 L78 20" stroke="#191b15" stroke-width="3.4" stroke-linecap="round"/>'
-  +'<rect x="38" y="24" width="8" height="15" rx="3.4" fill="#1d1f1a" stroke="#0a0b08" stroke-width="1.7"/>'
-  +'<rect x="74" y="24" width="8" height="15" rx="3.4" fill="#191b16" stroke="#0a0b08" stroke-width="1.7"/>'
-  +'<circle cx="42" cy="31.5" r="2.2" fill="#34372c"/><circle cx="78" cy="31.5" r="2.2" fill="#2e3128"/>'
-  +'<path d="M78 39 Q77 47 69 48" fill="none" stroke="#14150f" stroke-width="2.2"/>'
-  +'<circle cx="68" cy="48" r="2.3" fill="#22241e" stroke="#0a0b08" stroke-width="1.2"/>'
+  +'<path d="M47 37 Q50 49 60 50.5 Q70 49 73 37 Q69 45 60 45.5 Q51 45 47 37 Z" fill="#2a2019" opacity=".8"/>'
+  +'<path d="M55 44.5 Q60 47 65 44.5" stroke="#4a2c1c" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  +'<path d="M60 33 L58.6 39.5 Q60 40.8 61.8 39.5" stroke="#6e4527" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+  +'<path d="M44 25 L76 25 L74.5 34 Q67 37 60 35 Q53 37 45.5 34 Z" fill="#0d0f12" stroke="#050607" stroke-width="1.9"/>'
+  +'<path d="M47 27.5 L57 27.5 M63 27.5 L73 27.5" stroke="#5a6a7a" stroke-width="2.2" opacity=".8"/>'
+  +'<path d="M44 26 L40 24 M76 26 L80 24" stroke="#0a0b08" stroke-width="2.6"/>'
+  +'<path d="M40 26 Q39 6 60 4 Q81 6 80 26 L74 28.5 Q60 23 46 28.5 Z" fill="url(#hsHelm)" stroke="#0a0b08" stroke-width="2.2"/>'
+  +'<path d="M45 12 Q52 7 59 9 Q53 13 47 16 Z" fill="#a08c5e" opacity=".8"/>'
+  +'<path d="M63 10 Q71 8 76 13 Q69 16 63 15 Z" fill="#6b6a4a" opacity=".8"/>'
+  +'<path d="M50 19 Q56 16 61 18 Q55 21 50 21 Z" fill="#4a4632" opacity=".8"/>'
+  +'<path d="M68 20 Q74 18 77 21 Q72 24 68 23 Z" fill="#a08c5e" opacity=".7"/>'
+  +'<path d="M42 20 Q46 17 49 19 Q45 22 42 22 Z" fill="#6b6a4a" opacity=".7"/>'
+  +'<path d="M40 26 L80 26" stroke="#14150f" stroke-width="3"/>'
+  +'<rect x="55" y="11" width="10" height="9" rx="1.8" fill="#22241e" stroke="#0a0b08" stroke-width="1.6"/>'
+  +'<rect x="58" y="7" width="4" height="6" rx="1.2" fill="#2e3026" stroke="#0a0b08" stroke-width="1.3"/>'
+  +'<rect x="37" y="23" width="8" height="16" rx="3.4" fill="#1d1f1a" stroke="#0a0b08" stroke-width="1.7"/>'
+  +'<rect x="75" y="23" width="8" height="16" rx="3.4" fill="#191b16" stroke="#0a0b08" stroke-width="1.7"/>'
+  +'<circle cx="41" cy="31" r="2.2" fill="#34372c"/><circle cx="79" cy="31" r="2.2" fill="#2e3128"/>'
+  +'<path d="M79 39 Q78 47 70 48" fill="none" stroke="#14150f" stroke-width="2.2"/>'
+  +'<circle cx="69" cy="48" r="2.3" fill="#22241e" stroke="#0a0b08" stroke-width="1.2"/>'
   +'<path d="M47 40 Q54 50 60 50 Q66 50 73 40" fill="none" stroke="#23241c" stroke-width="2.6"/>'
   +'</g>'
   +'</svg>';
@@ -5555,6 +5573,14 @@ function renderBots(){
     var diff=signedDiff(bearing,me.heading);
     var aim=aimingBots[bot.id];
     var aiming=aim&&aim.until>Date.now();
+    /* v21dez-28: arma apontada pro alvo — jogador = pra câmera (pose
+       padrão); outro humanoide = vira braços/arma/cabeça pro lado dele */
+    var aimSide="";
+    if(aiming&&aim.targetId&&aim.targetId!==me.id&&players[aim.targetId]){
+      var tp=players[aim.targetId];
+      var tDiff=signedDiff(angleTo(mine,tp),me.heading);
+      aimSide=tDiff<diff-3?" aimL":(tDiff>diff+3?" aimR":"");
+    }
     var el=null;
     for(var i=0;i<box.children.length;i++)
       if(box.children[i].dataset.botId===bot.id)el=box.children[i];
@@ -5593,7 +5619,7 @@ function renderBots(){
         var figH=(feetPct-headPct)/100*viewH;
         var baseH=bot.model==="humanoide"?(landscapeNow?137:193):(landscapeNow?70:92);
         var gscale=Math.max(.3,Math.min(3.2,figH/baseH));currentScale=gscale;
-        cls="botTarget grounded"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"")+((el&&el.dataset.kind==="target"&&el.classList.contains("emerging"))?" emerging":"");
+        cls="botTarget grounded"+(aiming?" aiming":"")+aimSide+(bot.hidden?" hiddenBot":"")+((el&&el.dataset.kind==="target"&&el.classList.contains("emerging"))?" emerging":"");
         style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;z-index:"+zIndex+";transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%;--emerge-x:"+(left<50?-54:54)+"px";
         if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
         el.className=cls;el.style.cssText=style;
@@ -5614,7 +5640,7 @@ function renderBots(){
         }
       }else{
         var scale=Math.max(.65,Math.min(1.35,1.25-dist));currentScale=scale;
-        cls="botTarget"+(aiming?" aiming":"")+(bot.hidden?" hiddenBot":"");
+        cls="botTarget"+(aiming?" aiming":"")+aimSide+(bot.hidden?" hiddenBot":"");
         style="left:"+left+"%;top:44%;z-index:"+zIndex+";transform:translate(-50%,-50%) scale("+scale.toFixed(2)+")";
         if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
         el.className=cls;el.style.cssText=style;
