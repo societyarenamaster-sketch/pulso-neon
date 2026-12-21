@@ -666,7 +666,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-30</span>
+    <span class="versionStamp">VERSÃO v21dez-31</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -781,7 +781,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-30</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-31</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -1137,7 +1137,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-30</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-31</span></p>
   </div>
 </div>
 
@@ -1558,6 +1558,20 @@ function houseCanShoot(a,b){
   var za=houseZone(a.x,a.y),zb=houseZone(b.x,b.y);
   if(za!==zb&&(za!=="aberto"||zb!=="aberto"))return false;
   return houseCanSee(a,b);
+}
+/* v21dez-31 (Brian: "só aparecendo a cabeça, também não acerta"):
+   cabeça/ombro espiando da quina ou da porta é alvo válido. Testa
+   pontos deslocados pros lados do centro do corpo (~largura dos
+   ombros): se algum enxerga pelo vão, a parte visível acerta.
+   Atrás de parede sem nada visível continua sem ver/sem acertar. */
+function housePeekVisible(a,b){
+  if(!a||!b)return false;
+  var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-9,px=-dy/d,py=dx/d;
+  var offs=[.028,-.028,.045,-.045];
+  for(var i=0;i<offs.length;i++){
+    if(houseCanSee(a,{x:b.x+px*offs[i],y:b.y+py*offs[i]}))return true;
+  }
+  return false;
 }
 function houseSegFree(a,b){
   if(!houseLOS(a,b))return false;
@@ -2366,7 +2380,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-30</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-31</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -2552,10 +2566,15 @@ function shotDistanceM(shooter,t,seen){
   if(t.bot||shooter.bot)return Math.max(0,mapDist*12);
   var cam=(seen&&typeof seen.distM==="number"&&isFinite(seen.distM))?seen.distM:null;
   var rel=relMeters(shooter,t),gps=rel?rel.dist:null;
-  var accBad=(typeof shooter.acc==="number"&&shooter.acc>25)||(typeof t.acc==="number"&&t.acc>25);
-  if(cam!==null&&gps!==null)return accBad?cam:Math.min(cam,gps);
+  var accSum=((typeof shooter.acc==="number")?shooter.acc:0)+((typeof t.acc==="number")?t.acc:0);
+  var accBad=accSum>25;
+  /* v21dez-31 (vídeo 2 celulares: GPS 3 m pulando p/ 9 m, ±6-7 m):
+     precisão pior que a distância = GPS não define distância nem
+     direção dentro de casa; não rouba dano de tiro perto. */
+  var gpsUnrel=gps!==null&&accSum>0&&accSum>=gps;
+  if(cam!==null&&gps!==null)return (accBad||gpsUnrel)?Math.min(cam,10):Math.min(cam,gps);
   if(cam!==null)return cam;
-  if(gps!==null)return gps;
+  if(gps!==null)return gpsUnrel?Math.min(gps,10):gps;
   return mapDist*MAP_M;
 }
 /* resultado da detecção de pessoa que veio com o tiro: só vale
@@ -2564,9 +2583,9 @@ function sanitizeSeen(seen){
   if(!seen||typeof seen!=="object"||seen.onBody!==true)return null;
   if(["cabeca","cabeca_raspao","tronco","braco","perna"].indexOf(seen.zone)<0)return null;
   var age=Number(seen.age);
-  if(!isFinite(age)||age<0||age>1500)return null;
+  if(!isFinite(age)||age<0||age>2000)return null;
   var score=Number(seen.score);
-  if(isFinite(score)&&score<0.4)return null;
+  if(isFinite(score)&&score<0.28)return null;   /* v21dez-31: pessoa parcial tem confiança menor */
   var distM=Number(seen.distM);
   return{onBody:true,zone:seen.zone,age:age,score:isFinite(score)?score:null,
     distM:(isFinite(distM)&&distM>=0.5&&distM<=80)?distM:null};
@@ -2639,13 +2658,18 @@ function aimCandidate(shooter,heading,raw,grace,pitch,seen){
     if(t.id===shooter.id||!t.alive||t.provisional||(!t.bot&&t.id!==me.id&&!isOnlinePlayer(t)))return;
     if(t.hidden&&!t.bot)return;   /* robô espiando da quina: a parte visível acerta */
     if(houseBot(t)&&t.team==="aliado"&&!shooter.bot)return;   /* fogo amigo desligado */
-    if(houseBot(t)&&!(shooter.bot?houseCanShoot(shooter,t):houseCanSee(shooter,t)))return;   /* atrás de parede: não é alvo; robô só atira já dentro do cômodo */
+    var peekOnly=false;
+    if(houseBot(t)&&!(shooter.bot?houseCanShoot(shooter,t):houseCanSee(shooter,t))){
+      /* v21dez-31: só a cabeça/ombro visível na quina/porta = alvo
+         (cabeça). Nada visível atrás de parede = continua fora. */
+      if(!shooter.bot&&housePeekVisible(shooter,t))peekOnly=true;else return;
+    }
     var dx=t.x-shooter.x,dy=t.y-shooter.y,dist=Math.sqrt(dx*dx+dy*dy);
     /* mira vertical: cabeça-aos-pés com folga generosa de 7°
        (raio da mira + deslocamento da figura) — baixar/levantar
        demais ainda erra, mas mira sobre a cara nunca erra */
     if(t.bot&&(t.model==="humanoide"||t.model==="robo")&&typeof pitch==="number"&&isFinite(pitch)){
-      var ga=groundAngles(dist),marg=7+(grace||0);
+      var ga=groundAngles(dist),marg=9+(grace||0);   /* v21dez-31: folga vertical maior p/ acerto longe/cabeça na quina */
       if(pitch<ga.head-marg||pitch>ga.feet+marg)return;
     }
     var diff=dist<0.04?(t.bot?0:null):angDiff(heading,angleTo(shooter,t));
@@ -2655,8 +2679,11 @@ function aimCandidate(shooter,heading,raw,grace,pitch,seen){
          participante: sem exigir calibração/dono. Tolerância =
          borda visível do corpo + 7° de folga, piso de 17°. */
       var edge=botBodyEdgeDeg(t,dist,pitch);
-      var tol=Math.max(17,edge+7)+(grace||0);
-      if(diff!==null&&diff<=tol){score=diff;zone=hitZone(t,dist,pitch,diff,edge,shooter)}
+      /* v21dez-31 (Brian: a 4-5 m não acertava): tolerância com piso
+         maior — longe o corpo aparente encolhe e erro de bússola/
+         posição não pode roubar o acerto com a mira no corpo. */
+      var tol=Math.max(21,edge+9)+(grace||0);
+      if(diff!==null&&diff<=tol){score=diff;zone=peekOnly?(diff>edge*.7?"cabeca_raspao":"cabeca"):hitZone(t,dist,pitch,diff,edge,shooter)}
     }else{
       /* HUMANO (v20dez-23): sem a câmera detectar a pessoa com a
          mira no corpo, NÃO é alvo — parede no meio = sem acerto,
@@ -2700,7 +2727,7 @@ function resolveShot(shooter,heading,opts){
   if(!hit&&opts.lockId){
     var lt=players[opts.lockId];
     if(lt&&lt.alive&&!lt.provisional&&lt.id!==shooter.id){
-      if(lt.bot&&!(houseBot(lt)&&lt.team==="aliado")&&!(houseBot(lt)&&!houseCanSee(shooter,lt))){
+      if(lt.bot&&!(houseBot(lt)&&lt.team==="aliado")&&!(houseBot(lt)&&!houseCanSee(shooter,lt)&&!housePeekVisible(shooter,lt))){
         /* o celular de quem atirou JÁ mostrava a trava rosa sobre
            o corpo: vale o que ele viu, mesmo se o robô andou no
            caminho da rede. Região recalculada da mira enviada. */
@@ -4698,6 +4725,14 @@ function relMeters(from,to){
   var dy=wrapDelta(to.gy-from.gy,1105.74);
   return{dx:dx,dy:dy,dist:Math.hypot(dx,dy)};
 }
+/* v21dez-31 (vídeo: "atrás de você" com ele NA FRENTE, GPS ±6-7 m
+   a 3 m): precisão pior que a distância = direção do GPS é chute.
+   Não afirmar atrás/direita/esquerda; só "perto". */
+function gpsDirUnreliable(rel,accA,accB){
+  if(!rel)return true;
+  var acc=((typeof accA==="number")?accA:0)+((typeof accB==="number")?accB:0);
+  return acc>0&&acc>=rel.dist;
+}
 function mapPosFromGps(p){
   if(!gpsAnchor||!p||typeof p.gx!=="number")return null;
   var rel=relMeters(gpsAnchor,p);if(!rel)return null;
@@ -4929,10 +4964,13 @@ function ensurePersonDetection(){
 }
 function startPersonLoop(){
   if(personTimer)return;
-  personTimer=setInterval(personTick,260);
+  personTimer=setInterval(personTick,180);   /* v21dez-31: detecção mais rápida */
 }
-function zoneFromRel(relX,relY){
+function zoneFromRel(relX,relY,partial){
   var edge=(relX<0.18||relX>0.82);   /* borda do corpo = membro/raspão */
+  /* v21dez-31: caixa pequena = só cabeça/ombro aparecendo na quina:
+     mira sobre ela é CABEÇA (1 tiro), não tronco. */
+  if(partial)return(relX<0.08||relX>0.92)?"cabeca_raspao":"cabeca";
   if(relY<0.16)return(edge||relY<0.045)?"cabeca_raspao":"cabeca";
   if(relY<0.58)return edge?"braco":"tronco";
   return"perna";
@@ -4940,7 +4978,7 @@ function zoneFromRel(relX,relY){
 function freshPersonSeen(){
   if(!personDet||!personDet.onBody)return null;
   var age=Date.now()-personDet.at;
-  if(age>900)return null;   /* detecção velha não vale: a mira já saiu do corpo */
+  if(age>1500)return null;   /* v21dez-31: persistência curta — modelo falha frame sim, frame não */
   return{onBody:true,zone:personDet.zone,age:age,score:personDet.score,distM:(typeof personDet.distM==="number")?personDet.distM:null};
 }
 function personSeenState(){
@@ -4976,7 +5014,7 @@ function personTick(){
   var video=$("cam");
   if(!video||!video.videoWidth||video.readyState<2){renderPersonBox();return}
   personBusy=true;
-  personModel.detect(video,5,0.45).then(function(preds){
+  personModel.detect(video,5,0.30).then(function(preds){   /* v21dez-31: limiar menor p/ pessoa parcial/longe; filtro abaixo segura ruído */
     var gameEl=$("game");
     var viewW=gameEl.clientWidth||window.innerWidth;
     var viewH=gameEl.clientHeight||window.innerHeight;
@@ -4989,23 +5027,40 @@ function personTick(){
       if(!pr||pr.class!=="person"||!pr.bbox)return;
       var bx=(offX+pr.bbox[0]*scale)/viewW,by=(offY+pr.bbox[1]*scale)/viewH;
       var bw=pr.bbox[2]*scale/viewW,bh=pr.bbox[3]*scale/viewH;
-      if(bw<0.04||bh<0.08)return;   /* ruído longe/pequeno demais */
       var relX=(cx-bx)/bw,relY=(cy-by)/bh;
-      var onBody=(relX>=-0.03&&relX<=1.03&&relY>=-0.03&&relY<=1.03);
+      /* v21dez-31: cabeça na quina a 4-5 m é caixa pequena; não
+         descartar quando a mira está sobre/perto dela. Ruído longe
+         do centro e confiança baixa continua fora. */
+      var nearCross=(relX>=-0.35&&relX<=1.35&&relY>=-0.35&&relY<=1.35);
+      if(bw<0.022||bh<0.04)return;
+      if(pr.score<0.45&&!nearCross)return;
+      if(pr.score<0.30)return;
+      var onBody=(relX>=-0.14&&relX<=1.14&&relY>=-0.14&&relY<=1.14);
       var centerDist=Math.hypot(bx+bw/2-cx,by+bh/2-cy);
       /* distância pelo tamanho na câmera (v21dez-25): pessoa de
          ~1,70 m ocupando bh da altura da tela, mesmo FOV vertical
          do desenho do humanoide (62° em pé, 40° deitado) */
       var vfov=landscapeNow?40:62;
-      var camDistM=Math.max(.8,Math.min(60,.85/Math.tan(Math.min(bh,1)*vfov/2*Math.PI/180)));
+      var partial=bh<0.25;   /* só parte do corpo visível */
+      /* distância: caixa parcial subestima o corpo e infla a
+         distância; estima altura cheia pela largura dos ombros */
+      var effBh=partial?Math.max(bh,Math.min(1,bw*3.2)):bh;
+      var camDistM=Math.max(.8,Math.min(60,.85/Math.tan(Math.min(effBh,1)*vfov/2*Math.PI/180)));
       var cand={at:Date.now(),score:pr.score,onBody:onBody,distM:Math.round(camDistM*10)/10,
-        zone:onBody?zoneFromRel(Math.min(1,Math.max(0,relX)),Math.min(1,Math.max(0,relY))):null,
+        zone:onBody?zoneFromRel(Math.min(1,Math.max(0,relX)),Math.min(1,Math.max(0,relY)),partial):null,
         relX:relX,relY:relY,box:{x:bx,y:by,w:bw,h:bh},centerDist:centerDist};
       if(!best||(cand.onBody&&!best.onBody)||
          (cand.onBody===best.onBody&&cand.centerDist<best.centerDist))best=cand;
     });
-    personDet=best;
-    renderPersonBox();
+    /* v21dez-31: se este frame não viu mas o anterior (<=1,4 s)
+       estava com a mira no corpo, mantém — detecção intermitente
+       não pode virar "NÃO VIU" com a pessoa na frente. */
+    if(!best&&personDet&&personDet.onBody&&Date.now()-personDet.at<=1400){
+      renderPersonBox();updateCompass();
+    }else{
+      personDet=best;
+      renderPersonBox();
+    }
     updateCompass();
   }).catch(function(){
     personDet=null;renderPersonBox();
@@ -5416,10 +5471,12 @@ function renderMinimap(){
     var right=it.dx*cosH-it.dy*sinH,forward=it.dx*sinH+it.dy*cosH;
     var x=Math.min(93,Math.max(7,50+right/R*50));
     var y=Math.min(93,Math.max(7,50-forward/R*50));
+    var unrel=it.gps&&!it.p.bot&&gpsDirUnreliable({dist:it.dist},myGps?myGps.acc:null,it.p.acc);
+    if(unrel){x=50;y=50}   /* v21dez-31: perto, sem direção falsa no radar */
     html+='<div class="mapdot'+(it.p.bot?"":" opp")+'" style="left:'+x+'%;top:'+y+'%;background:'+safeColor(it.p.color)+';opacity:'+(it.p.alive?1:.3)+'">'+esc(it.p.name.charAt(0).toUpperCase())+'</div>';
     var lx=Math.min(76,Math.max(24,x));
     var top=y<76?("calc("+y+"% + 13px)"):("calc("+y+"% - 31px)");
-    html+='<div class="radarLbl" style="left:'+lx+'%;top:'+top+'">'+esc(it.p.name)+" · "+Math.round(it.dist)+"m</div>";
+    html+='<div class="radarLbl" style="left:'+lx+'%;top:'+top+'">'+esc(it.p.name)+(unrel?" · perto":" · "+Math.round(it.dist)+"m")+"</div>";
   });
   html+='<div class="mapdir" style="left:calc(50% - 7px);top:calc(50% - 30px);transform:rotate(0deg)"></div>'
     +'<div class="mapdot me" style="left:50%;top:50%;background:'+safeColor((players[me.id]||{}).color||"#00e5ff")+'">'+esc((me.name||"V").charAt(0).toUpperCase())+'</div>'
@@ -5451,7 +5508,8 @@ function updateCompass(){
       if(t.id===me.id||!t.alive||(!t.bot&&!isOnlinePlayer(t)))return;
       if(houseBot(t)&&!houseCanSee(mine,t))return;   /* v21dez-30: bússola não entrega quem está atrás de parede */
       var relM=(myGps&&typeof t.gx==="number")?relMeters(myGps,t):null;
-      var d=signedDiff((relM&&relM.dist>=0.5)?normDeg(Math.atan2(relM.dx,relM.dy)*180/Math.PI):angleTo(mine,t),me.heading);
+      if(!t.bot&&relM&&gpsDirUnreliable(relM,myGps.acc,t.acc))return;   /* sem direção falsa na bússola */
+      var d=signedDiff((relM&&relM.dist>=0.5&&!gpsDirUnreliable(relM,myGps?myGps.acc:null,t.acc))?normDeg(Math.atan2(relM.dx,relM.dy)*180/Math.PI):angleTo(mine,t),me.heading);
       var x=Math.min(97,Math.max(3,50+d/90*50));
       mh+='<div class="enemyMark" style="left:'+x+'%;opacity:'+(Math.abs(d)<=70?1:.45)+'"></div>';
     });
@@ -5476,9 +5534,13 @@ function updateCompass(){
     else if(calibrated&&near){
       var mine2=players[me.id]||{x:me.x,y:me.y};
       var relN=(myGps&&typeof near.gx==="number")?relMeters(myGps,near):null;
-      var dd=signedDiff((relN&&relN.dist>=0.5)?normDeg(Math.atan2(relN.dx,relN.dy)*180/Math.PI):angleTo(mine2,near),me.heading);
-      ln.textContent=(Math.abs(dd)>115?("⬇ "+near.name+" atrás de você — vira!"):
-        (dd>0?("➡ "+near.name+" à sua direita"):("⬅ "+near.name+" à sua esquerda")))+" · não estou vendo";
+      if(relN&&gpsDirUnreliable(relN,myGps.acc,near.acc)){
+        ln.textContent="👁 Não estou vendo "+near.name+" — perto (GPS ±"+Math.round(((myGps.acc||0)+(near.acc||0))/2)+"m), procura na câmera";
+      }else{
+        var dd=signedDiff((relN&&relN.dist>=0.5)?normDeg(Math.atan2(relN.dx,relN.dy)*180/Math.PI):angleTo(mine2,near),me.heading);
+        ln.textContent=(Math.abs(dd)>115?("⬇ "+near.name+" atrás de você — vira!"):
+          (dd>0?("➡ "+near.name+" à sua direita"):("⬅ "+near.name+" à sua esquerda")))+" · não estou vendo";
+      }
     }
     else ln.textContent="👁 Não estou vendo a pessoa — sem acerto";
   }
@@ -5647,7 +5709,7 @@ function renderBots(){
      sobreporem. Fora da vista, as setas também ganham alturas
      diferentes em cada borda. */
   var aliveBots=playerList().filter(function(p){
-    return p.bot&&p.alive&&isFinite(p.x)&&isFinite(p.y)&&isFinite(mine.x)&&isFinite(mine.y)&&(!houseBot(p)||houseCanSee(mine,p));
+    return p.bot&&p.alive&&isFinite(p.x)&&isFinite(p.y)&&isFinite(mine.x)&&isFinite(mine.y)&&(!houseBot(p)||houseCanSee(mine,p)||housePeekVisible(mine,p));
   });
   var labelLane={},edgeOffset={},edgeCount={left:0,right:0};
   aliveBots.map(function(bot){
