@@ -295,7 +295,7 @@
      arma acompanha; mirando, ele firma a mira; escondido, espia da
      quina; ao surgir/renascer, entra pelo canto. Só visual — posição,
      mira, dano e tempos do jogo não mudaram. */
-  .botTarget .drone.humanoidFigure{width:118px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 8px 12px #000b);animation:soldierBob 1.15s ease-in-out infinite;transform-origin:50% 100%}
+  .botTarget .drone.humanoidFigure{width:118px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 8px 12px #000b) drop-shadow(0 0 2.5px #ffffff99);animation:soldierBob 1.15s ease-in-out infinite;transform-origin:50% 100%}
   @keyframes soldierBob{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-3.5px) rotate(.7deg)}}
   .humanoidFigure .legL,.humanoidFigure .legR{transform-box:fill-box;transform-origin:50% 4%;animation:legSwing 1.15s ease-in-out infinite alternate}
   .humanoidFigure .legR{animation-delay:-.575s}
@@ -625,6 +625,9 @@
   .radarCross{position:absolute;background:#00e5ff26;pointer-events:none}
   .radarFront{position:absolute;left:50%;top:1px;transform:translateX(-50%);color:#9fefff;font-size:10px;font-weight:800;pointer-events:none;text-shadow:0 1px 3px #000}
   #minimap .mapdot{width:22px;height:22px;font-size:11px;border-color:#ffffffcc;z-index:2}
+  /* v21dez-26: ponto do mapinha sempre azul vivo (aliado) / vermelho vivo (inimigo), com contorno branco e brilho — nunca cinza */
+  .mapdot.ally{background:#1287ff!important;color:#fff;border:2.5px solid #fff;box-shadow:0 0 0 2px #1287ff,0 0 14px #1287ff;text-shadow:0 1px 2px #000}
+  .mapdot.enemy{background:#ff1e12!important;color:#fff;border:2.5px solid #fff;box-shadow:0 0 0 2px #ff1e12,0 0 14px #ff1e12;text-shadow:0 1px 2px #000}
   #minimap .mapdot.opp{box-shadow:0 0 0 2px #ff2d95,0 0 14px #ff2d95;animation:radarPulse .8s ease-in-out infinite alternate}
   @keyframes radarPulse{from{box-shadow:0 0 0 2px #ff2d95,0 0 6px #ff2d95}to{box-shadow:0 0 0 3px #ff2d95,0 0 18px #ff2d95}}
   .radarLbl{position:absolute;transform:translate(-50%,0);font-size:10.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap;background:#2a0214d9;border:1px solid #ff2d95;border-radius:999px;padding:1px 6px;z-index:3;max-width:96%;overflow:hidden;text-overflow:ellipsis}
@@ -647,7 +650,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-25</span>
+    <span class="versionStamp">VERSÃO v21dez-26</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -762,7 +765,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-25</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-26</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -1117,7 +1120,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-25</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-26</span></p>
   </div>
 </div>
 
@@ -1467,7 +1470,7 @@ var HOUSE={x0:.20,x1:.80,y0:.03,y1:.97,
   [.20,.67,.52,.67],[.52,.67,.52,.75],          /* cozinha, meia-parede */
   [.20,.85,.63,.85],[.72,.85,.80,.85]]};        /* quintal, porta à direita */
 var TEAM_COLORS={
- cinza:{name:"Cinza",main:"#8a8f98",dark:"#454a52",light:"#c9ccd2",dot:"#9aa0a8"},
+ cinza:{name:"Cinza",main:"#b4bcc8",dark:"#5d6673",light:"#eef1f6",dot:"#e8edf4"} /* v21dez-26: cinza claro p/ enxergar (Brian: "não dá pra ver o cinza") */,
  preta:{name:"Preta",main:"#26262b",dark:"#0c0c0f",light:"#4c4c55",dot:"#2b2b31"},
  azul:{name:"Azul",main:"#2456c8",dark:"#122c66",light:"#5b84e8",dot:"#2f6bff"},
  rosa:{name:"Rosa",main:"#c2185b",dark:"#6e0d33",light:"#ff5cae",dot:"#ff2d95"},
@@ -2229,7 +2232,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-25</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-26</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -4465,7 +4468,7 @@ function drawMap(el,labels){
   if(houseMode()){
     var hh=houseSvgHtml();
     playerList().filter(function(p){return p.bot||p.id===me.id||isOnlinePlayer(p)}).forEach(function(p){
-      hh+='<div class="mapdot'+(p.id===me.id?" me":"")+'" style="'+houseDotStyle(p.x,p.y)+';background:'+(p.team==="inimigo"?"#ff2a1e":(p.team==="aliado"||p.id===me.id)?"#2f6bff":safeColor(p.color))+';opacity:'+(p.alive?1:.3)+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>';
+      hh+='<div class="mapdot'+(p.id===me.id?" me":"")+(p.team==="inimigo"?" enemy":(p.team==="aliado"||p.id===me.id)?" ally":"")+'" style="'+houseDotStyle(p.x,p.y)+(p.team||p.id===me.id?"":';background:'+safeColor(p.color))+';opacity:'+(p.alive?1:.3)+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>';
     });
     el.innerHTML=hh;return;
   }
@@ -5212,9 +5215,9 @@ function renderMinimap(){
     var hh=houseSvgHtml();
     playerList().filter(function(p){return p.bot&&p.alive}).forEach(function(p){
       if(p.team!=="aliado"&&!houseVisibleOnMap(p))return;
-      hh+='<div class="mapdot" style="'+houseDotStyle(p.x,p.y)+';background:'+(p.team==="inimigo"?"#ff2a1e":"#2f6bff")+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>';
+      hh+='<div class="mapdot '+(p.team==="inimigo"?"enemy":"ally")+'" style="'+houseDotStyle(p.x,p.y)+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>';
     });
-    hh+='<div class="mapdot me" style="'+houseDotStyle(me.x,me.y)+';background:#2f6bff">'+esc((me.name||"V").charAt(0).toUpperCase())+'</div>'
+    hh+='<div class="mapdot me ally" style="'+houseDotStyle(me.x,me.y)+'">'+esc((me.name||"V").charAt(0).toUpperCase())+'</div>'
       +'<div class="radarScale">🏠 🔵 aliados · 🔴 inimigos</div>';
     el.innerHTML=hh;return;
   }
@@ -5373,30 +5376,33 @@ var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-
   +'<rect x="74" y="60" width="5" height="13" rx="2.4" fill="#5c1f16" stroke="#0a0b08" stroke-width="1.3"/>'
   +'<path d="M45 53 L77 97" stroke="#171812" stroke-width="5" opacity=".55"/>'
   +'<g class="aimGroup">'
-  +'<path d="M40 52 Q28 56 26 72 Q24 85 34 89 L44 84 Q37 72 42 60 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
-  +'<path d="M25 74 Q30 70 36 73 L34 83 Q28 82 25 79 Z" fill="#1f231e" stroke="#0a0b08" stroke-width="1.5"/>'
-  +'<path d="M32 88 Q42 92 50 86 L52 78 Q42 76 34 80 Z" fill="#262b26" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M80 52 Q92 56 94 72 Q96 85 86 89 L76 85 Q83 72 78 60 Z" fill="url(#hsUni)" stroke="#0a0b08" stroke-width="2"/>'
-  +'<path d="M95 74 Q90 70 84 73 L86 84 Q92 83 95 79 Z" fill="#1c201b" stroke="#0a0b08" stroke-width="1.5"/>'
-  +'<path d="M88 89 Q79 94 71 89 L70 81 Q80 78 87 82 Z" fill="#22261f" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M52 84 L63 84 L60 106 Q56 109 52 105 Z" fill="#17191c" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M54 90 L61 90 M53 97 L60 97" stroke="#33373d" stroke-width="1.8"/>'
-  +'<path d="M66 82 L76 86 L73 97 Q68 98 65 93 Z" fill="#141619" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M47 60 L73 60 L76 85 L44 85 Z" fill="url(#hsRifle)" stroke="#0a0b08" stroke-width="2"/>'
-  +'<path d="M50 56 L70 56 L73 72 L47 72 Z" fill="#22252a" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M50 62 L70 62 M49 67 L71 67" stroke="#0d0e10" stroke-width="2.2"/>'
-  +'<rect x="53" y="47" width="14" height="11" rx="2" fill="#191b1f" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<path d="M55 50 L65 50 M55 54 L65 54" stroke="#3d434c" stroke-width="1.8"/>'
-  +'<circle cx="60" cy="52.5" r="3.4" fill="#050607" stroke="#454c56" stroke-width="1.4"/>'
-  +'<circle cx="60" cy="52.5" r="1.15" fill="#000"/>'
-  +'<rect x="56" y="42" width="8" height="6" fill="#141619" stroke="#0a0b08" stroke-width="1.4"/>'
-  +'<rect x="52" y="30" width="16" height="13" rx="2.5" fill="#1b1e23" stroke="#0a0b08" stroke-width="1.8"/>'
-  +'<circle cx="60" cy="36.5" r="4.6" fill="#2a1214" stroke="#4a525e" stroke-width="1.4"/>'
-  +'<circle cx="60" cy="36.5" r="1.5" fill="#ff2a1e"/>'
-  +'<circle cx="49" cy="80" r="6.4" fill="#17181b" stroke="#050607" stroke-width="1.8"/>'
-  +'<path d="M44 77 Q49 74 54 77 M44 82 Q49 79 54 82" stroke="#3c4048" stroke-width="1.6" fill="none"/>'
-  +'<circle cx="71" cy="86" r="6.4" fill="#141519" stroke="#050607" stroke-width="1.8"/>'
-  +'<path d="M66 83 Q71 80 76 83 M66 88 Q71 85 76 88" stroke="#34383f" stroke-width="1.6" fill="none"/>'
+  /* v21dez-26: pose corrigida (Brian: parecia mão no colete).
+     Carabina NAS DUAS MÃOS apontada pra câmera: boca do cano no
+     centro, guarda-mão em perspectiva, mão esquerda segurando o
+     guarda-mão por baixo, mão direita no punho, braços dobrados
+     segurando a arma — nenhuma mão encostada no colete. */
+  +'<path d="M42 54 L25 76 L45 79" fill="none" stroke="#0a0b08" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M42 54 L25 76 L45 79" fill="none" stroke="#3a4038" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M78 54 L95 76 L73 88" fill="none" stroke="#0a0b08" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M78 54 L95 76 L73 88" fill="none" stroke="#3a4038" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<path d="M25 76 L45 79 M95 76 L73 88" fill="none" stroke="#262b26" stroke-width="11" stroke-linecap="round"/>'
+  +'<path d="M54 82 L67 82 L64 106 Q58 109 53 104 Z" fill="#17191c" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M56 90 L65 90 M55 97 L64 97" stroke="#454c56" stroke-width="1.8"/>'
+  +'<path d="M67 78 L79 83 L75 98 Q69 99 65 92 Z" fill="#141619" stroke="#0a0b08" stroke-width="1.8"/>'
+  +'<path d="M43 76 L77 76 L70 57 L50 57 Z" fill="url(#hsRifle)" stroke="#050607" stroke-width="2.2"/>'
+  +'<path d="M46 70 L74 70 M48 64 L72 64" stroke="#454c56" stroke-width="2.2"/>'
+  +'<path d="M50 57 L70 57 L68 48 L52 48 Z" fill="#22252a" stroke="#050607" stroke-width="1.8"/>'
+  +'<rect x="53" y="38" width="14" height="11" rx="2" fill="#191b1f" stroke="#050607" stroke-width="1.8"/>'
+  +'<circle cx="60" cy="43.5" r="3.6" fill="#2a1214" stroke="#6b7684" stroke-width="1.4"/>'
+  +'<circle cx="60" cy="43.5" r="1.4" fill="#ff2a1e"/>'
+  +'<circle cx="60" cy="68" r="11.5" fill="#1d2024" stroke="#050607" stroke-width="2.4"/>'
+  +'<circle cx="60" cy="68" r="8" fill="#33373d" stroke="#6b7684" stroke-width="1.6"/>'
+  +'<circle cx="60" cy="68" r="4.6" fill="#050607"/>'
+  +'<path d="M60 56.5 L60 60 M60 76 L60 79.5 M48.5 68 L52 68 M68 68 L71.5 68" stroke="#6b7684" stroke-width="2"/>'
+  +'<ellipse cx="45" cy="80" rx="10.5" ry="8" fill="#17181b" stroke="#050607" stroke-width="1.9"/>'
+  +'<path d="M38 75 Q45 71 52 75 M37 80 Q45 76 53 80 M39 85 Q45 82 51 85" stroke="#565e6a" stroke-width="1.9" fill="none"/>'
+  +'<ellipse cx="72" cy="91" rx="9.5" ry="8" fill="#141519" stroke="#050607" stroke-width="1.9"/>'
+  +'<path d="M65 86 Q72 82 79 86 M64 91 Q72 87 80 91 M66 96 Q72 93 78 96" stroke="#4c545f" stroke-width="1.9" fill="none"/>'
   +'</g>'
   +'<g class="headGroup">'
   +'<rect x="53" y="42" width="14" height="12" rx="4" fill="#6e4527" stroke="#3d2716" stroke-width="1.6"/>'
@@ -5585,8 +5591,8 @@ function renderBots(){
 }
 /* Botão ATIRAR: sempre visível e tocável na partida. Nunca fica
    "disabled" (era isso que travava: ao ser eliminado ele apagava e
-   parecia quebrado). Só mostra recarga curta de 0,6s entre tiros. */
-var RELOAD_MS=600,reloading=false;
+   parecia quebrado). Recarga curtinha de 0,17s entre tiros (v21dez-26). */
+var RELOAD_MS=170,reloading=false; /* v21dez-26: cadência rápida, sem espera perceptível entre tiros (Brian relatou delay) */
 function updateFireBtn(){
   var b=$("fireBtn");if(!b)return;
   b.disabled=false;
