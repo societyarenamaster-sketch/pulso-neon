@@ -307,7 +307,7 @@
   .botTarget.aiming .drone.humanoidFigure{animation:soldierBob .5s ease-in-out infinite;filter:drop-shadow(0 8px 12px #000b) drop-shadow(0 0 13px #ff003355)}
   .botTarget.aiming .humanoidFigure .aimGroup{animation:aimSteady .45s ease-in-out infinite}
   @keyframes aimSteady{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.35deg) translateY(-.8px)}}
-  /* v21dez-28: mirando em outro humanoide, braços/arma viram pro lado do alvo */
+  /* v21dez-29: mirando em outro humanoide, braços/arma viram pro lado do alvo */
   .botTarget.aimL .humanoidFigure .aimGroup{animation:aimSwayL 2.3s ease-in-out infinite}
   @keyframes aimSwayL{0%,100%{transform:scaleX(-1) rotate(-1.1deg)}50%{transform:scaleX(-1) rotate(1.1deg) translateY(-1.6px)}}
   .botTarget.aiming.aimL .humanoidFigure .aimGroup{animation:aimSteadyL .45s ease-in-out infinite}
@@ -649,6 +649,13 @@
   #houseCalibMap{height:52dvh;min-height:280px;aspect-ratio:auto;flex:none;cursor:pointer}
   #hudTeams{font-weight:800;font-size:12.5px;color:#ffd166;text-shadow:0 1px 3px #000}
   .teamRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  /* v21dez-29: mapinha da casa maior e legível, legenda sem cortar */
+  #minimap{width:138px;height:176px}
+  .radarScale{font-size:10px;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis}
+  .botEdge{max-width:82px;padding:7px 5px;font-size:11.5px;overflow-wrap:anywhere}
+  .botEdge .arr{font-size:22px}
+  @media (orientation:landscape){#minimap{width:122px;height:152px;bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+  body.force-landscape #minimap{width:122px;height:152px;bottom:112px}
 </style>
 </head>
 <body>
@@ -659,7 +666,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-28</span>
+    <span class="versionStamp">VERSÃO v21dez-29</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -774,7 +781,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-28</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-29</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -1129,7 +1136,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-28</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-29</span></p>
   </div>
 </div>
 
@@ -1384,7 +1391,7 @@ function updateCamPitch(){
 /* ângulos da cabeça e dos pés abaixo do horizonte, na distância
    do robô — a MESMA geometria desenha o corpo e decide o acerto */
 function groundAngles(dist){
-  var distM=Math.max(1.2,dist*12);
+  var distM=Math.max(1.2,(isFinite(dist)?dist:0)*12); /* v21dez-29: nunca NaN na projeção */
   return{distM:distM,
     head:-Math.atan((BOT_H_M-CAM_H_M)/distM)*180/Math.PI,
     feet:Math.atan(CAM_H_M/distM)*180/Math.PI};
@@ -2307,7 +2314,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-28</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-29</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -2666,8 +2673,14 @@ function resolveShot(shooter,heading,opts){
     /* perna de PESSOA não mata (v20dez-23): só fere, para em 1 */
     if(zone==="perna"&&!hit.bot)dmg=Math.min(dmg,Math.max(0,hit.hp-1));
     hit.hp=Math.max(0,hit.hp-dmg);
-    shooter.score+=100;
-    if(hit.hp===0){hit.alive=false;shooter.score+=200;if(!hit.bot)eliminatedInMatch[hit.id]=1}
+    /* v21dez-29: eliminação bot x bot longe do jogador não pontua */
+    var scoreOk=true;
+    if(houseBot(shooter)&&hit.bot){
+      var human3=players[me.id]||me;
+      scoreOk=Math.hypot(shooter.x-human3.x,shooter.y-human3.y)<.40||Math.hypot(hit.x-human3.x,hit.y-human3.y)<.40;
+    }
+    if(scoreOk)shooter.score+=100;
+    if(hit.hp===0){hit.alive=false;if(scoreOk)shooter.score+=200;if(!hit.bot)eliminatedInMatch[hit.id]=1}
   }
   var reason=null;
   if(!hit&&!shooter.bot&&!seen&&playerList().some(function(t){return t.id!==shooter.id&&!t.bot&&t.alive&&isOnlinePlayer(t)}))
@@ -2726,7 +2739,7 @@ function scheduleBotRespawn(bot){
       bot._path=null;bot._pathGoal=null;bot._nextDecision=Date.now()+1200;
       bot.heading=bot.base==="quintal"?0:180;
       broadcast({t:"botrespawn",botId:bot.id,botName:bot.name,x:bot.x,y:bot.y});
-      bigMsg("🔄 "+bot.name+" renasceu na base ("+(bot.base==="quintal"?"Quintal":"Garagem")+").",2200);
+      if(bot.team==="aliado")bigMsg("🔄 "+bot.name+" renasceu na base ("+(bot.base==="quintal"?"Quintal":"Garagem")+").",2200);
       hostBroadcastState();
     },3000);
     return;
@@ -2896,10 +2909,7 @@ function botAimEvent(botId,botName,targetId,aimMs){
       var bar=$("aimBar");if(bar)bar.style.width=pct+"%";
       if(pct>=100){clearInterval(w._t);w.classList.remove("on")}
     },50);
-  }else{
-    var t=players[targetId];
-    if(t)bigMsg(botName+" mirando em "+t.name+"…",1100);
-  }
+  }/* v21dez-29: mirando em outro bot não enche a tela do jogador */
   renderBots();
 }
 function moveBot(bot,near,cfg){
@@ -2965,6 +2975,26 @@ function startBots(){
       if(!targets.length)return;
       var near=targets.slice().sort(function(a,b){
         return Math.hypot(a.x-bot.x,a.y-bot.y)-Math.hypot(b.x-bot.x,b.y-bot.y)})[0],now=Date.now();
+      /* v21dez-29 (Brian: eles se matavam longe e o placar corria
+         sozinho): inimigo vem pra cima do JOGADOR pelo corredor/
+         portas; aliado acompanha/defende perto dele e só parte pra
+         cima de inimigo que esteja perto do jogador. */
+      if(houseBot(bot)){
+        var human=players[me.id]||me;
+        if(bot.team==="inimigo"){
+          if(human&&human.alive)near=human;
+        }else{
+          var threat=targets.filter(function(t){return Math.hypot(t.x-human.x,t.y-human.y)<.36})
+            .sort(function(a,b){return Math.hypot(a.x-human.x,a.y-human.y)-Math.hypot(b.x-human.x,b.y-human.y)})[0];
+          if(threat)near=threat;
+          else{
+            var ai=playerList().filter(function(q){return q.team==="aliado"}).indexOf(bot);
+            var off=[[0,.16],[.14,.10],[-.14,.10],[.10,-.12],[-.10,-.12]][Math.max(0,ai)%5];
+            var anchor=houseNearestFree(human.x+off[0],human.y+off[1]);
+            near={id:"anchor-"+bot.id,x:anchor.x,y:anchor.y,alive:true,heading:human.heading};
+          }
+        }
+      }
       if(bot.hidden&&now>bot._hiddenUntil)bot.hidden=false;
       /* anda SEMPRE (inclusive escondido: reaparece em outro lugar);
          só para enquanto mira, que é o aviso justo pro jogador */
@@ -2980,7 +3010,13 @@ function startBots(){
         return;
       }
       if(Math.random()<cfg.shoot){
-        var vis=targets.filter(function(p){return !houseBot(bot)||houseLOS(bot,p)});
+        var vis=targets.filter(function(p){
+          if(!houseBot(bot))return true;
+          if(!houseLOS(bot,p))return false;
+          var human2=players[me.id]||me;
+          /* bot x bot longe do jogador não atira: sem farmar ponto */
+          return p.id===me.id||Math.hypot(p.x-human2.x,p.y-human2.y)<.36||Math.hypot(bot.x-human2.x,bot.y-human2.y)<.36;
+        });
         if(!vis.length)return;
         var t=vis[Math.floor(Math.random()*vis.length)];
         bot.heading=angleTo(bot,t);
@@ -3035,8 +3071,7 @@ function onShotEvent(shooterId,shooterName,hitId,hitName,eliminated,zone,dmg,hpL
       :("ATINGIDO"+(zl?(" N"+((zone==="perna"||zone==="cabeca"||zone==="cabeca_raspao")?"A ":"O ")+zl):"")+" POR "+shooterName+"! -"+dmg+farTxt),2000);
     updateFireBtn();
   }else{
-    sfxShot(.35);   /* tiro de outro jogador / robô, ao longe */
-    if(hitId)bigMsg(shooterName+" acertou "+(zl?("o "+zl.toLowerCase()+" de "):"")+hitName,1100);
+    sfxShot(.35);   /* tiro de outro jogador / robô, ao longe — sem aviso bot x bot na tela (v21dez-29) */
   }
 }
 
@@ -5293,7 +5328,7 @@ function renderMinimap(){
       hh+='<div class="mapdot '+(p.team==="inimigo"?"enemy":"ally")+'" style="'+houseDotStyle(p.x,p.y)+'">'+esc(p.name.charAt(0).toUpperCase())+'</div>';
     });
     hh+='<div class="mapdot me ally" style="'+houseDotStyle(me.x,me.y)+'">'+esc((me.name||"V").charAt(0).toUpperCase())+'</div>'
-      +'<div class="radarScale">🏠 🔵 aliados · 🔴 inimigos</div>';
+      +'<div class="radarScale">🔵 aliados 🔴 inimigos</div>';
     el.innerHTML=hh;return;
   }
   var opps=playerList().filter(function(p){
@@ -5403,14 +5438,14 @@ var DRONE_SVG='<svg class="drone" viewBox="0 0 100 100" aria-hidden="true">'
    óculos, colete plate carrier com bolsos, carabina mirando em você,
    luvas pretas, joelheiras e botas. Pernas/braços/cabeça animados
    por CSS (caminhada, mira, espiar da quina, surgir do canto). */
-/* v21dez-28 (foto de referência do Brian): soldado de capacete
+/* v21dez-29 (foto de referência do Brian): soldado de capacete
    camuflado, óculos escuros envolventes, colete tático e PISTOLA
    nas duas mãos com braços estendidos, apontada pro alvo — pra
    câmera quando o alvo é o jogador; quando mira em outro
    humanoide, a classe aimL/aimR vira braços/arma/cabeça pro lado
    do alvo. Arte original inspirada na foto (sem recorte), corpo
    inteiro em pé ~1,70m, cor de uniforme por equipe via botSvg. */
-var HUMANOIDE_SVG=  +'<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-hidden="true">'
+var HUMANOIDE_SVG='<svg class="drone humanoidFigure" viewBox="0 0 120 196" aria-hidden="true">'
   +'<defs>'
   +'<linearGradient id="hsUni" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4038"/><stop offset=".55" stop-color="#262b26"/><stop offset="1" stop-color="#171b18"/></linearGradient>'
   +'<linearGradient id="hsVest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a3c"/><stop offset=".5" stop-color="#33332a"/><stop offset="1" stop-color="#20211b"/></linearGradient>'
@@ -5547,7 +5582,7 @@ function renderBots(){
      sobreporem. Fora da vista, as setas também ganham alturas
      diferentes em cada borda. */
   var aliveBots=playerList().filter(function(p){
-    return p.bot&&p.alive&&(!houseBot(p)||houseLOS(mine,p));
+    return p.bot&&p.alive&&isFinite(p.x)&&isFinite(p.y)&&isFinite(mine.x)&&isFinite(mine.y)&&(!houseBot(p)||houseLOS(mine,p));
   });
   var labelLane={},edgeOffset={},edgeCount={left:0,right:0};
   aliveBots.map(function(bot){
@@ -5560,20 +5595,30 @@ function renderBots(){
       var laneGap=Math.max(24,Math.min(70,260/viewW*100));
       labelLane[e.bot.id]=(i&&e.left-arr[i-1].left<laneGap)?(labelLane[arr[i-1].bot.id]||0)+1:0;
     });
+  /* v21dez-29: no máximo 2 caixas laterais (mirando primeiro, depois
+     o mais perto) — nada de pilha cortada cobrindo a tela/mapinha */
+  var edgeAllowed={};
+  aliveBots.filter(function(bot){return Math.abs(signedDiff(angleTo(mine,bot),me.heading))>70})
+    .sort(function(a,b){
+      var aa=(aimingBots[a.id]&&aimingBots[a.id].until>Date.now())?0:1;
+      var bb=(aimingBots[b.id]&&aimingBots[b.id].until>Date.now())?0:1;
+      return aa-bb||Math.hypot(a.x-mine.x,a.y-mine.y)-Math.hypot(b.x-mine.x,b.y-mine.y);
+    }).slice(0,2).forEach(function(bot){edgeAllowed[bot.id]=1});
   aliveBots.forEach(function(bot){
     var diff=signedDiff(angleTo(mine,bot),me.heading);
-    if(Math.abs(diff)<=70)return;
+    if(Math.abs(diff)<=70||!edgeAllowed[bot.id])return;
     var side=diff>0?"right":"left",n=edgeCount[side]++;
     edgeOffset[bot.id]=[0,-88,88,-176,176][n]||(n%2?-1:1)*88*Math.ceil(n/2);
   });
   var seen={};
   aliveBots.forEach(function(bot){
+    if(Math.abs(signedDiff(angleTo(mine,bot),me.heading))>70&&!edgeAllowed[bot.id])return;
     seen[bot.id]=1;
     var bearing=angleTo(mine,bot);
     var diff=signedDiff(bearing,me.heading);
     var aim=aimingBots[bot.id];
     var aiming=aim&&aim.until>Date.now();
-    /* v21dez-28: arma apontada pro alvo — jogador = pra câmera (pose
+    /* v21dez-29: arma apontada pro alvo — jogador = pra câmera (pose
        padrão); outro humanoide = vira braços/arma/cabeça pro lado dele */
     var aimSide="";
     if(aiming&&aim.targetId&&aim.targetId!==me.id&&players[aim.targetId]){
@@ -5587,7 +5632,7 @@ function renderBots(){
     if(Math.abs(diff)<=70){
       var left=50+(diff/70)*46;
       var dist=Math.sqrt(Math.pow(bot.x-mine.x,2)+Math.pow(bot.y-mine.y,2));
-      var hearts="♥"+Math.max(0,Math.round(bot.hp));
+      var hearts="♥"+Math.max(0,Math.round(isFinite(bot.hp)?bot.hp:0));
       var status=aiming?"mirando":(bot.hidden?"escondido":"");
       var tc2=TEAM_COLORS[bot.teamColor];
       var labels='<div class="blabel"'+(tc2?' style="border-color:'+tc2.dot+'"':"")+'><span class="bname">'+esc(bot.name)+(bot.team==="aliado"?" · ALIADO":"")+'</span>'
@@ -5615,10 +5660,12 @@ function renderBots(){
         var tanHalf=Math.tan(vfov/2*Math.PI/180);
         var projY=function(ang){return crossPct+Math.tan((ang-camPitch)*Math.PI/180)/tanHalf*50};
         var feetPct=projY(ga.feet),headPct=projY(ga.head);
+        if(!isFinite(feetPct))feetPct=92;if(!isFinite(headPct))headPct=feetPct-40;
+        feetPct=Math.max(-30,Math.min(135,feetPct));headPct=Math.max(-60,Math.min(130,headPct));
         var viewH=forceLandscape?window.innerWidth:window.innerHeight;
         var figH=(feetPct-headPct)/100*viewH;
         var baseH=bot.model==="humanoide"?(landscapeNow?137:193):(landscapeNow?70:92);
-        var gscale=Math.max(.3,Math.min(3.2,figH/baseH));currentScale=gscale;
+        var gscale=Math.max(.3,Math.min(3.2,isFinite(figH/baseH)?figH/baseH:.8));currentScale=gscale;
         cls="botTarget grounded"+(aiming?" aiming":"")+aimSide+(bot.hidden?" hiddenBot":"")+((el&&el.dataset.kind==="target"&&el.classList.contains("emerging"))?" emerging":"");
         style="left:"+left+"%;top:"+feetPct.toFixed(1)+"%;z-index:"+zIndex+";transform:translate(-50%,-100%) scale("+gscale.toFixed(2)+");transform-origin:50% 100%;--emerge-x:"+(left<50?-54:54)+"px";
         if(!el||el.dataset.kind!=="target"){if(el)el.remove();el=document.createElement("div");el.dataset.botId=bot.id;el.dataset.kind="target";box.appendChild(el)}
@@ -5734,7 +5781,16 @@ function showEnd(){
   pruneEliminatedOffline();
   var key=matchId||endSignature();
   var ranking=matchRanking(),list=ranking.list,winner=ranking.winner;
-  $("endTitle").textContent=winner?("🏆 "+winner.name+" VENCEU!"):"FIM DE JOGO";
+  if(houseMode()){
+    /* v21dez-29: no mapa da casa a vitória é da EQUIPE */
+    var allyPts=me.score,enemyPts=0;
+    playerList().forEach(function(p){
+      if(p.team==="aliado")allyPts+=p.score;
+      if(p.team==="inimigo")enemyPts+=p.score;
+    });
+    $("endTitle").textContent=allyPts>enemyPts?"🏆 SUA EQUIPE VENCEU! "+allyPts+" x "+enemyPts
+      :(enemyPts>allyPts?"EQUIPE INIMIGA VENCEU "+enemyPts+" x "+allyPts:"EMPATE "+allyPts+" x "+enemyPts);
+  }else $("endTitle").textContent=winner?("🏆 "+winner.name+" VENCEU!"):"FIM DE JOGO";
   $("podium").innerHTML=list.map(function(pl,i){
     var note=!pl.alive?" (eliminado)":((!pl.bot&&pl.id!==me.id&&!isOnlinePlayer(pl))?" (sem sinal)":"");
     return "<li><span>"+(i+1)+"º "+esc(pl.name)+note+"</span><span>"+pl.score+" pts</span></li>";
