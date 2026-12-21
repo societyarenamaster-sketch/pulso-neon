@@ -650,7 +650,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-26</span>
+    <span class="versionStamp">VERSÃO v21dez-27</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -765,7 +765,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-26</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-27</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -1120,7 +1120,7 @@
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-26</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-27</span></p>
   </div>
 </div>
 
@@ -1500,6 +1500,30 @@ function houseFree(x,y){
   for(var i=0;i<HOUSE.walls.length;i++)if(ptSegDist(x,y,HOUSE.walls[i])<.009)return false;
   return true;
 }
+/* v21dez-27 (Brian: "não está entrando pela porta... só pode andar
+   pelo corredor e, se for entrar no quarto, tem que entrar PELA
+   PORTA"): cômodos fechados são os quartos e o banheiro (x<.52);
+   o resto (garagem/sala/corredor/cozinha/quintal) é área aberta.
+   houseSegFree confere o TRECHO inteiro do passo (amostrado), não
+   só o ponto final: nenhum passo de humanoide cruza parede, nem
+   cortando a quina da porta. */
+function houseZone(x,y){
+  if(x<.52){
+    if(y>=.33&&y<.47)return "quarto1";
+    if(y>=.47&&y<.53)return "banheiro";
+    if(y>=.53&&y<.67)return "quarto2";
+  }
+  return "aberto";
+}
+function houseSegFree(a,b){
+  if(!houseLOS(a,b))return false;
+  var d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/.004));
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    if(!houseFree(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t))return false;
+  }
+  return true;
+}
 function houseNearestFree(x,y){
   if(houseFree(x,y))return{x:x,y:y};
   var best=null,bd=1e9;
@@ -1518,10 +1542,15 @@ function housePath(from,to){
   var free=[];
   for(var r=0;r<rows;r++){free.push([]);for(var c=0;c<cols;c++){var ct=center(c,r);free[r].push(houseFree(ct.x,ct.y))}}
   function nearestNode(pt){var n=node(pt);if(free[n[1]][n[0]])return n;
-    var best=null,bd=1e9;
+    /* v21dez-27: a célula livre mais perto tem que ser alcançável SEM
+       cruzar parede — senão o caminho "nascia" do outro lado da
+       parede do quarto (teleporte disfarçado de pathfinding). */
+    var best=null,bd=1e9,fallback=null,fd=1e9;
     for(var rr=0;rr<rows;rr++)for(var cc=0;cc<cols;cc++){if(!free[rr][cc])continue;
-      var d=(cc-n[0])*(cc-n[0])+(rr-n[1])*(rr-n[1]);if(d<bd){bd=d;best=[cc,rr]}}
-    return best}
+      var d=(cc-n[0])*(cc-n[0])+(rr-n[1])*(rr-n[1]);
+      if(d<fd){fd=d;fallback=[cc,rr]}
+      if(d<bd&&d<=36&&houseSegFree(pt,center(cc,rr))){bd=d;best=[cc,rr]}}
+    return best||fallback}
   var start=nearestNode(from),goal=nearestNode(to);
   if(!start||!goal)return[];
   var key=function(c,r){return r*cols+c},prev={},seen={},queue=[start];
@@ -1539,8 +1568,12 @@ function housePath(from,to){
   var path=[],cur2=goal;
   while(cur2){path.unshift(center(cur2[0],cur2[1]));cur2=prev[key(cur2[0],cur2[1])]}
   var end=houseNearestFree(to.x,to.y);
-  if(path.length&&houseLOS(path[path.length-1],end))path.push(end);
-  return path.slice(1);
+  if(path.length&&houseSegFree(path[path.length-1],end))path.push(end);
+  /* v21dez-27: mantém a primeira célula no caminho. Descartá-la fazia
+     o bot andar em linha reta até a segunda célula, cortando a quina
+     da porta/parede quando estava fora da grade (ex.: depois do
+     passo lateral de combate). */
+  return path;
 }
 function houseSpawnPoint(base,idx){
   var slots=base==="garagem"
@@ -1588,15 +1621,24 @@ function houseSvgHtml(){
 function houseDotStyle(x,y){return "left:"+(((x-.14)/.72*100).toFixed(1))+"%;top:"+(y*100).toFixed(1)+"%"}
 function houseVisibleOnMap(bot){
   var mine=players[me.id]||me;
-  return houseLOS(mine,bot)||Math.hypot(bot.x-mine.x,bot.y-mine.y)<.22||
-    (aimingBots[bot.id]&&aimingBots[bot.id].until>Date.now());
+  /* v21dez-27: atrás de parede não aparece no mapinha — nem por
+     estar perto, nem mirando. Só com linha de visão de verdade. */
+  return houseLOS(mine,bot);
 }
 function moveHouseBot(bot,target,cfg){
   var now=Date.now(),dist=Math.hypot(bot.x-target.x,bot.y-target.y);
   var los=houseLOS(bot,target);
-  /* perto e vendo: mantém distância de combate com passo lateral,
-     sem atravessar parede (passo conferido) */
-  if(los&&dist<.34){
+  /* v21dez-27 (causa do "já fica aqui onde eu estou"): o combate com
+     passo lateral ligava com QUALQUER linha de visão a menos de .34
+     — inclusive enxergando o jogador DENTRO do quarto pela fresta da
+     porta, com o bot ainda no corredor. Aí ele parava de seguir o
+     caminho, ficava strafando colado na parede/porta do quarto (na
+     tela, "já está aqui comigo") e nunca entrava pela porta.
+     Agora combate só no MESMO cômodo/área: alvo em quarto/banheiro
+     com bot fora (ou o contrário) = seguir o caminho pela grade,
+     pelo corredor, e entrar obrigatoriamente pela porta. */
+  var sameZone=houseZone(bot.x,bot.y)===houseZone(target.x,target.y);
+  if(los&&sameZone&&dist<.34){
     if(!bot._strafeDir||now>(bot._strafeUntil||0)){
       bot._strafeDir=bot._strafeDir?-bot._strafeDir:(Math.random()<.5?-1:1);
       bot._strafeUntil=now+2400+Math.random()*2200;
@@ -1605,21 +1647,45 @@ function moveHouseBot(bot,target,cfg){
     var radial=dist<.20?.8:(dist>.30?-.6:0),step=cfg.speed*.32;
     var vx=(-ry*bot._strafeDir)+(rx*radial),vy=(rx*bot._strafeDir)+(ry*radial),vl=Math.hypot(vx,vy)||1;
     var nx=bot.x+vx/vl*step,ny=bot.y+vy/vl*step;
-    if(houseFree(nx,ny)&&houseLOS(bot,{x:nx,y:ny})){bot.x=nx;bot.y=ny}
+    /* trecho inteiro conferido: passo lateral não cruza parede nem
+       sai do cômodo senão pela porta */
+    if(houseSegFree(bot,{x:nx,y:ny})){bot.x=nx;bot.y=ny}
     else bot._strafeDir=-bot._strafeDir;
     bot.heading=angleTo(bot,target);bot._path=null;
     return;
   }
-  /* longe ou atrás de parede: caminho pela grade até perto do alvo */
+  /* longe, atrás de parede ou em outro cômodo: caminho pela grade
+     até o alvo — entre cômodos, só pela célula da porta */
   var goalMoved=!bot._pathGoal||Math.hypot(bot._pathGoal.x-target.x,bot._pathGoal.y-target.y)>.09;
   if(!bot._path||!bot._path.length||goalMoved){
     bot._path=housePath(bot,target);bot._pathGoal={x:target.x,y:target.y};
   }
   if(!bot._path||!bot._path.length){bot.heading=angleTo(bot,target);return}
-  var wp=bot._path[0],step2=cfg.speed*.42,wd=Math.hypot(wp.x-bot.x,wp.y-bot.y);
-  if(wd<step2){bot.x=wp.x;bot.y=wp.y;bot._path.shift()}
-  else{bot.x+=(wp.x-bot.x)/wd*step2;bot.y+=(wp.y-bot.y)/wd*step2}
-  bot.heading=wd>.001?angleTo(bot,wp):angleTo(bot,target);
+  /* anda o orçamento do passo consumindo célula a célula, cada
+     trecho conferido contra parede: nada de pular 2 células em
+     linha reta cortando a quina da porta (o passo era maior que a
+     célula e o snap pro waypoint atravessava a quina). */
+  var budget=cfg.speed*.42,guard=0;
+  while(budget>.0001&&bot._path.length&&guard++<8){
+    var wp=bot._path[0],wd=Math.hypot(wp.x-bot.x,wp.y-bot.y);
+    if(wd<.001){bot._path.shift();continue}
+    var mv=Math.min(budget,wd);
+    var px=bot.x+(wp.x-bot.x)/wd*mv,py=bot.y+(wp.y-bot.y)/wd*mv;
+    if(!houseSegFree(bot,{x:px,y:py})){
+      /* trecho bloqueado (fora da grade): recalcula uma vez; se
+         continuar bloqueado, fica parado neste tick em vez de
+         atravessar a parede */
+      if(bot._pathRetry===now)break;
+      bot._pathRetry=now;
+      bot._path=housePath(bot,target);bot._pathGoal={x:target.x,y:target.y};
+      if(!bot._path.length)break;
+      continue;
+    }
+    bot.heading=angleTo(bot,wp);
+    bot.x=px;bot.y=py;budget-=mv;
+    if(mv>=wd-.0001)bot._path.shift();
+  }
+  if(!bot._path.length)bot.heading=angleTo(bot,target);
 }
 
 /* v20dez-8: presença expira sem heartbeat, popup de vitória uma vez
@@ -2232,7 +2298,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-26</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-27</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
