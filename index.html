@@ -666,7 +666,7 @@
     <div class="ring"><div class="dot"><i></i></div></div>
     <h1><span class="c">PULSO</span> <span class="m">NEON</span></h1>
     <p class="sub">Laser tag com a câmera do celular. Você e seus amigos, na mesma casa.</p>
-    <span class="versionStamp">VERSÃO v21dez-29</span>
+    <span class="versionStamp">VERSÃO v21dez-30</span>
   </div>
 
   <div class="card" id="profileBar">
@@ -781,7 +781,7 @@
 
 <!-- ============ LOBBY ============ -->
 <section id="lobby" class="screen">
-  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-29</span></h2>
+  <h2 id="lobbyTitle">LOBBY DA PARTIDA <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-30</span></h2>
 
   <div class="codebox">
     <div class="lbl">Código da sala</div>
@@ -1130,13 +1130,14 @@
     <button class="btn btn-ghost mt" id="btnCam">LIGAR / TROCAR CÂMERA</button>
     <button class="btn btn-pink mt" id="btnCalibratePause">🎯 CALIBRAR MIRA (FRENTE A FRENTE)</button>
     <button class="btn btn-ghost mt" id="btnHouseCalibPause" type="button">🏠 RECALIBRAR NO MAPA DA CASA</button>
+    <p class="hint" id="pauseHouseRoom" style="margin-top:6px;text-align:center"></p>
     <div id="pausePlayersWrap" style="display:none;margin-top:16px;text-align:left">
       <label>👑 Dono da sala — remover participante</label>
       <ul class="plist" id="pausePlist"></ul>
     </div>
     <button class="btn btn-ghost mt" id="btnEndGame" style="display:none">ENCERRAR PARTIDA</button>
     <button class="btn btn-ghost mt" id="btnQuitGame">SAIR DA SALA</button>
-    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-29</span></p>
+    <p class="hint" style="margin-top:10px;text-align:center">Se a tela não girar sozinha, liga a <b>rotação automática</b> do aparelho ou usa o <b>⟳ DEITADO</b> na partida. <span class="versionStamp">VERSÃO v21dez-30</span></p>
   </div>
 </div>
 
@@ -1531,6 +1532,33 @@ function houseZone(x,y){
   }
   return "aberto";
 }
+/* v21dez-30 (Brian, 3ª vez: "aparecem do meu lado, atrás de mim,
+   atiram sem entrar pela porta"): ver pela porta exige o segmento
+   cruzar o VÃO da porta (x=.52 dentro da faixa do vão), não só
+   "não cruzar parede" raspando a quina; e ATIRAR em quem está em
+   quarto/banheiro exige já ter ENTRADO no mesmo cômodo — da
+   soleira/corredor não atira pra dentro, e de dentro não atira
+   pra fora. Desenhar/mirar pela porta continua valendo: ele
+   mirando na porta VÊ o humanoide entrar. */
+var HOUSE_DOORS={quarto1:[.434,.466],banheiro:[.492,.508],quarto2:[.634,.666]};
+function houseCanSee(a,b){
+  if(!a||!b||!houseLOS(a,b))return false;
+  var za=houseZone(a.x,a.y),zb=houseZone(b.x,b.y);
+  if(za===zb)return true;
+  if(za!=="aberto"&&zb!=="aberto")return false;
+  var closed=za!=="aberto"?za:zb,d=HOUSE_DOORS[closed];
+  if(!d||(a.x-.52)*(b.x-.52)>0)return false;
+  var t=(.52-a.x)/((b.x-a.x)||1e-9);
+  if(t<0||t>1)return false;
+  var y=a.y+(b.y-a.y)*t;
+  return y>=d[0]&&y<=d[1];
+}
+function houseCanShoot(a,b){
+  if(!a||!b)return false;
+  var za=houseZone(a.x,a.y),zb=houseZone(b.x,b.y);
+  if(za!==zb&&(za!=="aberto"||zb!=="aberto"))return false;
+  return houseCanSee(a,b);
+}
 function houseSegFree(a,b){
   if(!houseLOS(a,b))return false;
   var d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/.004));
@@ -1550,6 +1578,19 @@ function houseNearestFree(x,y){
     }
   return best||{x:.5,y:.26};
 }
+/* v21dez-30: ponto livre mais perto DENTRO da mesma zona — a âncora
+   do aliado e o toque de calibração não podem "pular" a parede do
+   quarto pro corredor (nem o contrário) só por proximidade. */
+function houseNearestFreeInZone(x,y,zone){
+  if(houseFree(x,y)&&houseZone(x,y)===zone)return{x:x,y:y};
+  var best=null,bd=1e9;
+  for(var gx=HOUSE.x0+.02;gx<=HOUSE.x1-.02;gx+=.02)
+    for(var gy=HOUSE.y0+.02;gy<=HOUSE.y1-.02;gy+=.02){
+      if(!houseFree(gx,gy)||houseZone(gx,gy)!==zone)continue;
+      var d=Math.hypot(gx-x,gy-y);if(d<bd){bd=d;best={x:gx,y:gy}}
+    }
+  return best;
+}
 function housePath(from,to){
   var cell=.0125,cols=Math.round((HOUSE.x1-HOUSE.x0)/cell),rows=Math.round((HOUSE.y1-HOUSE.y0)/cell);
   function center(c,r){return{x:HOUSE.x0+(c+.5)*cell,y:HOUSE.y0+(r+.5)*cell}}
@@ -1564,7 +1605,7 @@ function housePath(from,to){
     var best=null,bd=1e9,fallback=null,fd=1e9;
     for(var rr=0;rr<rows;rr++)for(var cc=0;cc<cols;cc++){if(!free[rr][cc])continue;
       var d=(cc-n[0])*(cc-n[0])+(rr-n[1])*(rr-n[1]);
-      if(d<fd){fd=d;fallback=[cc,rr]}
+      if(d<fd&&houseZone(center(cc,rr).x,center(cc,rr).y)===houseZone(pt.x,pt.y)){fd=d;fallback=[cc,rr]}
       if(d<bd&&d<=36&&houseSegFree(pt,center(cc,rr))){bd=d;best=[cc,rr]}}
     return best||fallback}
   var start=nearestNode(from),goal=nearestNode(to);
@@ -1604,16 +1645,27 @@ function houseRoomAt(x,y){
   return null;
 }
 var houseCal=storeGet("pulsoHouseCal");
-var houseCalibrated=!!(houseCal&&isFinite(houseCal.x)&&isFinite(houseCal.y));
-function applyHouseCal(x,y,heading,announce){
-  var pt=houseNearestFree(x,y);
+/* v21dez-30: calibração salva é só SUGESTÃO (onde ele estava da
+   última vez). Antes ela valia como verdade na partida seguinte —
+   e até a posição padrão da base era gravada como se fosse
+   calibração — então o jogo punha o Brian num cômodo e ele estava
+   fisicamente em outro (no quarto): os humanoides vinham até a
+   posição errada e "apareciam do lado/atrás, sem entrar pela
+   porta". Agora só vale calibração confirmada NESTA sessão, e o
+   INICIAR no modo casa pede a marcação antes de começar. */
+var houseCalibrated=false,houseCalSession=false,houseStartPending=false;
+function applyHouseCal(x,y,heading,announce,explicit){
+  var pt=houseNearestFreeInZone(x,y,houseZone(x,y))||houseNearestFree(x,y);
   me.x=pt.x;me.y=pt.y;
   if(typeof heading==="number"&&isFinite(heading)){
     me.heading=normDeg(heading);
     if(rawHeading!==null)compassOffset=me.heading-rawHeading;
   }
-  houseCal={x:me.x,y:me.y,heading:me.heading};houseCalibrated=true;
-  storeSet("pulsoHouseCal",houseCal);
+  if(explicit){
+    houseCal={x:me.x,y:me.y,heading:me.heading};
+    houseCalibrated=true;houseCalSession=true;
+    storeSet("pulsoHouseCal",houseCal);
+  }
   if(players[me.id]){players[me.id].x=me.x;players[me.id].y=me.y;players[me.id].heading=me.heading}
   if(announce){var room=houseRoomAt(me.x,me.y);
     toast("🏠 Calibrado no mapa"+(room?" ("+room.name+")":"")+" — posição aproximada, recalibra na pausa se desviar.")}
@@ -1639,7 +1691,7 @@ function houseVisibleOnMap(bot){
   var mine=players[me.id]||me;
   /* v21dez-27: atrás de parede não aparece no mapinha — nem por
      estar perto, nem mirando. Só com linha de visão de verdade. */
-  return houseLOS(mine,bot);
+  return houseCanSee(mine,bot);
 }
 function moveHouseBot(bot,target,cfg){
   var now=Date.now(),dist=Math.hypot(bot.x-target.x,bot.y-target.y);
@@ -1665,7 +1717,7 @@ function moveHouseBot(bot,target,cfg){
     var nx=bot.x+vx/vl*step,ny=bot.y+vy/vl*step;
     /* trecho inteiro conferido: passo lateral não cruza parede nem
        sai do cômodo senão pela porta */
-    if(houseSegFree(bot,{x:nx,y:ny})){bot.x=nx;bot.y=ny}
+    if(houseSegFree(bot,{x:nx,y:ny})&&houseZone(nx,ny)===houseZone(bot.x,bot.y)){bot.x=nx;bot.y=ny}
     else bot._strafeDir=-bot._strafeDir;
     bot.heading=angleTo(bot,target);bot._path=null;
     return;
@@ -1681,7 +1733,7 @@ function moveHouseBot(bot,target,cfg){
      trecho conferido contra parede: nada de pular 2 células em
      linha reta cortando a quina da porta (o passo era maior que a
      célula e o snap pro waypoint atravessava a quina). */
-  var budget=cfg.speed*.42,guard=0;
+  var budget=cfg.speed*.65,guard=0;   /* v21dez-30: vem pelo corredor em tempo de verdade (~1,1 m/s no médio), não 15s depois */
   while(budget>.0001&&bot._path.length&&guard++<8){
     var wp=bot._path[0],wd=Math.hypot(wp.x-bot.x,wp.y-bot.y);
     if(wd<.001){bot._path.shift();continue}
@@ -2314,7 +2366,7 @@ window.addEventListener("load",function(){
 
 /* ---------- invite link / share ---------- */
 function refreshShare(){
-  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-29</span>';
+  $("lobbyTitle").innerHTML=esc(roomName?("LOBBY — "+roomName.toUpperCase()):"LOBBY DA PARTIDA")+' <span class="versionStamp" style="margin-top:0;vertical-align:middle">v21dez-30</span>';
   var link=inviteLink();
   $("roomCode").textContent=me.code;
   $("inviteLink").textContent=link;
@@ -2587,7 +2639,7 @@ function aimCandidate(shooter,heading,raw,grace,pitch,seen){
     if(t.id===shooter.id||!t.alive||t.provisional||(!t.bot&&t.id!==me.id&&!isOnlinePlayer(t)))return;
     if(t.hidden&&!t.bot)return;   /* robô espiando da quina: a parte visível acerta */
     if(houseBot(t)&&t.team==="aliado"&&!shooter.bot)return;   /* fogo amigo desligado */
-    if(houseBot(t)&&!houseLOS(shooter,t))return;   /* atrás de parede: não é alvo */
+    if(houseBot(t)&&!(shooter.bot?houseCanShoot(shooter,t):houseCanSee(shooter,t)))return;   /* atrás de parede: não é alvo; robô só atira já dentro do cômodo */
     var dx=t.x-shooter.x,dy=t.y-shooter.y,dist=Math.sqrt(dx*dx+dy*dy);
     /* mira vertical: cabeça-aos-pés com folga generosa de 7°
        (raio da mira + deslocamento da figura) — baixar/levantar
@@ -2648,7 +2700,7 @@ function resolveShot(shooter,heading,opts){
   if(!hit&&opts.lockId){
     var lt=players[opts.lockId];
     if(lt&&lt.alive&&!lt.provisional&&lt.id!==shooter.id){
-      if(lt.bot&&!(houseBot(lt)&&lt.team==="aliado")&&!(houseBot(lt)&&!houseLOS(shooter,lt))){
+      if(lt.bot&&!(houseBot(lt)&&lt.team==="aliado")&&!(houseBot(lt)&&!houseCanSee(shooter,lt))){
         /* o celular de quem atirou JÁ mostrava a trava rosa sobre
            o corpo: vale o que ele viu, mesmo se o robô andou no
            caminho da rede. Região recalculada da mira enviada. */
@@ -2663,7 +2715,7 @@ function resolveShot(shooter,heading,opts){
     }
   }
   if(opts.forceMiss){hit=null;zone=null;dmg=0}
-  if(opts.forceTarget){var ft=players[opts.forceTarget];hit=(ft&&ft.alive&&ft.id!==shooter.id)?ft:null;zone=opts.forceZone||"tronco";dmg=ZONE_DMG[zone]||22}
+  if(opts.forceTarget){var ft=players[opts.forceTarget];hit=(ft&&ft.alive&&ft.id!==shooter.id&&!(houseBot(shooter)&&!houseCanShoot(shooter,ft)))?ft:null;zone=opts.forceZone||"tronco";dmg=ZONE_DMG[zone]||22}
   var shotDistM=null;
   if(hit){
     /* dano por distância (v21dez-25): aplicado aqui, num lugar só,
@@ -2831,8 +2883,8 @@ function placeBotsInFront(){
     var ally=bots.filter(function(b){return b.team==="aliado"})[0]||
              bots.filter(function(b){return b.team==="inimigo"})[0];
     var myBase=ally&&ally.team==="aliado"?ally.base:(ally.base==="quintal"?"garagem":"quintal");
-    if(houseCalibrated&&houseCal)applyHouseCal(houseCal.x,houseCal.y,houseCal.heading,false);
-    else{var bp=houseSpawnPoint(myBase,4);applyHouseCal(bp.x,bp.y,myBase==="quintal"?0:180,false);houseCalibrated=false}
+    if(houseCalSession){/* posição confirmada nesta sessão: não sobrescrever */}
+    else{var bp=houseSpawnPoint(myBase,4);applyHouseCal(bp.x,bp.y,myBase==="quintal"?0:180,false)}
     return;
   }
   var usedSpawnIdx={};
@@ -2990,7 +3042,7 @@ function startBots(){
           else{
             var ai=playerList().filter(function(q){return q.team==="aliado"}).indexOf(bot);
             var off=[[0,.16],[.14,.10],[-.14,.10],[.10,-.12],[-.10,-.12]][Math.max(0,ai)%5];
-            var anchor=houseNearestFree(human.x+off[0],human.y+off[1]);
+            var anchor=houseNearestFreeInZone(human.x+off[0],human.y+off[1],houseZone(human.x,human.y))||{x:human.x,y:human.y};
             near={id:"anchor-"+bot.id,x:anchor.x,y:anchor.y,alive:true,heading:human.heading};
           }
         }
@@ -3000,7 +3052,7 @@ function startBots(){
          só para enquanto mira, que é o aviso justo pro jogador */
       if(houseBot(bot))moveHouseBot(bot,near,cfg);else moveBot(bot,near,cfg);
       if(bot.hidden)return;
-      if(houseBot(bot)&&!houseLOS(bot,near))return;   /* atrás de parede não atira */
+      if(houseBot(bot)&&!houseCanShoot(bot,near))return;   /* v21dez-30: da soleira/corredor não atira pra dentro do quarto — entra pela porta primeiro */
       /* esconder/atirar continuam no ritmo de ~2,6s de antes */
       if(now<(bot._nextDecision||0))return;
       bot._nextDecision=now+2600;
@@ -3012,7 +3064,7 @@ function startBots(){
       if(Math.random()<cfg.shoot){
         var vis=targets.filter(function(p){
           if(!houseBot(bot))return true;
-          if(!houseLOS(bot,p))return false;
+          if(!houseCanShoot(bot,p))return false;
           var human2=players[me.id]||me;
           /* bot x bot longe do jogador não atira: sem farmar ponto */
           return p.id===me.id||Math.hypot(p.x-human2.x,p.y-human2.y)<.36||Math.hypot(bot.x-human2.x,bot.y-human2.y)<.36;
@@ -3035,7 +3087,7 @@ function startBots(){
           var facingBot=angDiff(nowHeading,angleTo(t,bot))<=80;
           var exposed=!turned&&facingBot;
           bot.heading=angleTo(bot,t);
-          if(houseBot(bot)&&!houseLOS(bot,t))exposed=false;
+          if(houseBot(bot)&&!houseCanShoot(bot,t))exposed=false;
           if(exposed&&Math.random()<cfg.hit){
             resolveShot(bot,bot.heading,{forceTarget:t.id});
           }else{
@@ -4358,6 +4410,14 @@ $("btnStart").addEventListener("click",function(){
     $("statusLobby").textContent="Precisa de 2 jogadores online ou um robô de treino.";
     renderLobby();return;
   }
+  /* v21dez-30: modo casa sem calibração confirmada nesta sessão =
+     o jogo não sabe em que cômodo ele está de verdade. Pede a
+     marcação ANTES de começar (e começa logo depois do PRONTO). */
+  if(houseMode()&&!houseCalSession){
+    houseStartPending=true;openHouseCalib();
+    toast("🏠 Antes de começar: toca no mapa onde você está AGORA e pra onde está olhando.");
+    return;
+  }
   /* v20dez-13: câmera abre NO clique de iniciar (getUserMedia aqui,
      dentro do gesto — a permissão é pedida neste toque, sem passo
      extra e antes da tela cheia, que podia atrapalhar o pedido) */
@@ -4515,21 +4575,21 @@ function renderHouseCalib(){
 }
 function openHouseCalib(){
   enableCompass(true);
-  houseCalibPending=houseCalibrated&&houseCal?{x:houseCal.x,y:houseCal.y}:{x:me.x,y:me.y};
+  houseCalibPending=houseCalSession?{x:me.x,y:me.y}:(houseCal&&isFinite(houseCal.x)?{x:houseCal.x,y:houseCal.y}:{x:me.x,y:me.y});
   houseCalibHeading=Math.round(me.heading/90)*90%360;
   $("houseFaceChips").querySelectorAll("button").forEach(function(b){
     b.classList.toggle("sel",Number(b.dataset.h)===houseCalibHeading)});
   $("houseCalib").classList.add("on");
   renderHouseCalib();
 }
-function closeHouseCalib(){$("houseCalib").classList.remove("on")}
+function closeHouseCalib(){$("houseCalib").classList.remove("on");houseStartPending=false}
 $("btnHouseCalib").addEventListener("click",openHouseCalib);
 $("btnHouseCalibPause").addEventListener("click",function(){$("pauseMenu").classList.remove("on");openHouseCalib()});
 $("btnHouseCalibClose").addEventListener("click",closeHouseCalib);
 $("houseCalibMap").addEventListener("click",function(e){
   var r=e.currentTarget.getBoundingClientRect();if(!r.width||!r.height)return;
   var x=.14+((e.clientX-r.left)/r.width)*.72,y=(e.clientY-r.top)/r.height;
-  houseCalibPending=houseNearestFree(x,y);renderHouseCalib();
+  houseCalibPending=houseNearestFreeInZone(x,y,houseZone(x,y))||houseNearestFree(x,y);renderHouseCalib();
 });
 $("houseFaceChips").querySelectorAll("button").forEach(function(b){
   b.addEventListener("click",function(){
@@ -4540,8 +4600,10 @@ $("houseFaceChips").querySelectorAll("button").forEach(function(b){
 });
 $("btnHouseCalibDone").addEventListener("click",function(){
   var pt=houseCalibPending||{x:me.x,y:me.y};
-  applyHouseCal(pt.x,pt.y,houseCalibHeading,true);
+  applyHouseCal(pt.x,pt.y,houseCalibHeading,true,true);
+  var startAfter=houseStartPending;houseStartPending=false;
   closeHouseCalib();
+  if(startAfter){startCamera();startGame();return}
   if(me.isHost)hostBroadcastState();else sendToHost(myPosMsg());
   updateCompass();renderBots();
 });
@@ -5231,6 +5293,8 @@ function exitFullscreen(){
 }
 $("btnPause").addEventListener("click",function(){
   $("btnEndGame").style.display=me.isHost?"block":"none";
+  var pr=$("pauseHouseRoom");
+  if(pr)pr.textContent=houseMode()?("🏠 No mapa você está: "+((houseRoomAt(me.x,me.y)||{}).name||"corredor")+(houseCalSession?" (calibrado nesta sessão)":" — SEM calibrar nesta sessão, recalibra aí em cima")):"";
   renderPausePlayers();
   $("pauseMenu").classList.add("on");
 });
@@ -5385,6 +5449,7 @@ function updateCompass(){
     var mine=players[me.id]||{x:me.x,y:me.y},mh="";
     playerList().forEach(function(t){
       if(t.id===me.id||!t.alive||(!t.bot&&!isOnlinePlayer(t)))return;
+      if(houseBot(t)&&!houseCanSee(mine,t))return;   /* v21dez-30: bússola não entrega quem está atrás de parede */
       var relM=(myGps&&typeof t.gx==="number")?relMeters(myGps,t):null;
       var d=signedDiff((relM&&relM.dist>=0.5)?normDeg(Math.atan2(relM.dx,relM.dy)*180/Math.PI):angleTo(mine,t),me.heading);
       var x=Math.min(97,Math.max(3,50+d/90*50));
@@ -5582,7 +5647,7 @@ function renderBots(){
      sobreporem. Fora da vista, as setas também ganham alturas
      diferentes em cada borda. */
   var aliveBots=playerList().filter(function(p){
-    return p.bot&&p.alive&&isFinite(p.x)&&isFinite(p.y)&&isFinite(mine.x)&&isFinite(mine.y)&&(!houseBot(p)||houseLOS(mine,p));
+    return p.bot&&p.alive&&isFinite(p.x)&&isFinite(p.y)&&isFinite(mine.x)&&isFinite(mine.y)&&(!houseBot(p)||houseCanSee(mine,p));
   });
   var labelLane={},edgeOffset={},edgeCount={left:0,right:0};
   aliveBots.map(function(bot){
